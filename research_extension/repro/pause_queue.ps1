@@ -15,7 +15,8 @@ $exp = ([regex]::Match($cmd, '--exp\s+(\S+)')).Groups[1].Value
 $glob = "$root\experiments\$exp\checkpoints\*_state.pt"
 if ($cmd -match 'run_fosp') {
     # FoSp (mmseg IterBasedRunner, auto_resume): checkpoint = work_dir\latest.pth, written every 3000 updates
-    $exp = 'FoSp_P_seed2077'
+    $exp = (Get-Content "$root\reports\queue_status.json" -Raw | ConvertFrom-Json).current_exp
+    if (-not $exp) { $exp = 'FoSp_P_seed2077' }
     $glob = "$root\experiments\$exp\latest.pth"
 }
 if (-not $Now -and $exp) {

@@ -1,0 +1,835 @@
+
+===== 2026-10-21 07:20:48 START D:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp BRRC_E1b_rho0.25_P_pidnet_s_seed42 --protocol P --data-dir D:/wildfire_research/data/protocol_P --manifest D:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 3 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --max-vram-gb 5 --cpu-threads 2 --seed 42 --br-rho 0.25 --resume
+research_extension/repro/train_repro.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ImageNet init: loaded 302 / 479 tensors from D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+{
+ "argv": {
+  "exp": "BRRC_E1b_rho0.25_P_pidnet_s_seed42",
+  "protocol": "P",
+  "data_dir": "D:/wildfire_research/data/protocol_P",
+  "manifest": "D:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 3,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.25,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "max_vram_gb": 5.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "D:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "2382c295ff3e6185d9b3ae82cfb200f8d23d8fa6",
+ "project_commit": "5e241b363acb5ff370c84eea4fe82d08c1f0ba4c-dirty",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.4.1+cu118",
+ "cuda": "11.8",
+ "cudnn": 90100,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "started": "2026-10-21T07:20:53",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "081aee1afb42bd0abd6feae112b5317833330cc871c864cd50bd69784500adf2"
+}
+epoch 0 batch 0/204 loss 52.5259 mean_w 0.9782 12s
+epoch 0 batch 20/204 loss 14.0075 mean_w 0.9995 76s
+epoch 0 batch 40/204 loss 6.8199 mean_w 0.9889 140s
+epoch 0 batch 60/204 loss 5.1185 mean_w 0.9690 204s
+epoch 0 batch 80/204 loss 6.5627 mean_w 0.9922 268s
+epoch 0 batch 100/204 loss 4.3207 mean_w 0.9988 332s
+epoch 0 batch 120/204 loss 6.2164 mean_w 0.9835 397s
+epoch 0 batch 140/204 loss 4.4944 mean_w 0.9897 461s
+epoch 0 batch 160/204 loss 3.5825 mean_w 0.9827 525s
+epoch 0 batch 180/204 loss 10.7329 mean_w 0.9766 589s
+epoch 0 batch 200/204 loss 3.5142 mean_w 0.9651 654s
+{"epoch": 0, "train_loss": 8.170356326024322, "val_loss": 0.17392706028609115, "val_iou": 0.30278869049983437, "val_sample_miou": 0.30386752581576126, "val_prec": 0.40831651366104116, "val_rec": 0.3751632920850005, "val_acc": 0.9680553850802508, "val_f1": 0.3707653567769078, "epoch_sec": 753.7, "peak_vram_gib": 3.65, "saved": "best_val_loss+best_val_miou"}
+epoch 1 batch 0/204 loss 2.7063 mean_w 0.9724 5s
+epoch 1 batch 20/204 loss 1.9040 mean_w 0.9961 69s
+epoch 1 batch 40/204 loss 1.8269 mean_w 0.9893 134s
+epoch 1 batch 60/204 loss 2.2228 mean_w 0.9989 198s
+epoch 1 batch 80/204 loss 2.2251 mean_w 0.9753 262s
+epoch 1 batch 100/204 loss 1.5098 mean_w 0.9811 326s
+epoch 1 batch 120/204 loss 3.2783 mean_w 0.9978 390s
+epoch 1 batch 140/204 loss 4.6492 mean_w 0.9992 454s
+epoch 1 batch 160/204 loss 5.7585 mean_w 0.9982 519s
+epoch 1 batch 180/204 loss 5.2413 mean_w 0.9665 583s
+epoch 1 batch 200/204 loss 2.5257 mean_w 0.9997 647s
+{"epoch": 1, "train_loss": 3.347602270689665, "val_loss": 0.173255019641312, "val_iou": 0.3377684981400803, "val_sample_miou": 0.33142060677248886, "val_prec": 0.4402169947755862, "val_rec": 0.4494919042997274, "val_acc": 0.9698718637228012, "val_f1": 0.42133083517546766, "epoch_sec": 743.8, "peak_vram_gib": 3.62, "saved": "best_val_loss+best_val_miou"}
+epoch 2 batch 0/204 loss 1.2713 mean_w 0.9889 5s
+epoch 2 batch 20/204 loss 2.5950 mean_w 0.9962 69s
+epoch 2 batch 40/204 loss 3.4897 mean_w 0.9906 133s
+epoch 2 batch 60/204 loss 2.4007 mean_w 0.9805 197s
+epoch 2 batch 80/204 loss 1.8353 mean_w 0.9838 261s
+epoch 2 batch 100/204 loss 2.4145 mean_w 0.9650 326s
+epoch 2 batch 120/204 loss 2.3063 mean_w 0.9665 390s
+epoch 2 batch 140/204 loss 3.3400 mean_w 0.9624 454s
+epoch 2 batch 160/204 loss 1.7851 mean_w 0.9963 518s
+epoch 2 batch 180/204 loss 1.3987 mean_w 0.9974 583s
+epoch 2 batch 200/204 loss 3.4025 mean_w 0.9870 647s
+{"epoch": 2, "train_loss": 2.77005513768424, "val_loss": 0.1807963999401016, "val_iou": 0.35765587212120986, "val_sample_miou": 0.35161618396679895, "val_prec": 0.6109263579445806, "val_rec": 0.42804816909417487, "val_acc": 0.9739662300456654, "val_f1": 0.4444856607832745, "epoch_sec": 743.2, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 3 batch 0/204 loss 2.6443 mean_w 0.9785 6s
+epoch 3 batch 20/204 loss 2.0746 mean_w 0.9797 70s
+epoch 3 batch 40/204 loss 2.5501 mean_w 0.9788 134s
+epoch 3 batch 60/204 loss 2.8398 mean_w 0.9848 198s
+epoch 3 batch 80/204 loss 2.8516 mean_w 0.9804 262s
+epoch 3 batch 100/204 loss 3.2003 mean_w 0.9785 327s
+epoch 3 batch 120/204 loss 1.7517 mean_w 0.9990 391s
+epoch 3 batch 140/204 loss 5.5463 mean_w 0.9865 455s
+epoch 3 batch 160/204 loss 5.4870 mean_w 0.9841 520s
+epoch 3 batch 180/204 loss 1.9116 mean_w 0.9797 584s
+epoch 3 batch 200/204 loss 4.0383 mean_w 0.9890 648s
+{"epoch": 3, "train_loss": 2.536459222655086, "val_loss": 0.17928328202106059, "val_iou": 0.3877826101524988, "val_sample_miou": 0.37896665315273037, "val_prec": 0.6154031025415118, "val_rec": 0.5002022770369711, "val_acc": 0.9723034487529234, "val_f1": 0.4870410303238631, "epoch_sec": 744.3, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 4 batch 0/204 loss 2.3750 mean_w 0.9806 5s
+epoch 4 batch 20/204 loss 1.1147 mean_w 0.9832 69s
+epoch 4 batch 40/204 loss 2.7245 mean_w 0.9851 133s
+epoch 4 batch 60/204 loss 1.5582 mean_w 0.9832 197s
+epoch 4 batch 80/204 loss 1.3202 mean_w 0.9981 262s
+epoch 4 batch 100/204 loss 1.7977 mean_w 0.9898 326s
+epoch 4 batch 120/204 loss 2.3738 mean_w 0.9989 390s
+epoch 4 batch 140/204 loss 3.5145 mean_w 0.9653 454s
+epoch 4 batch 160/204 loss 2.8733 mean_w 0.9584 519s
+epoch 4 batch 180/204 loss 3.4143 mean_w 0.9716 583s
+epoch 4 batch 200/204 loss 2.8010 mean_w 0.9713 647s
+{"epoch": 4, "train_loss": 2.5009498459232202, "val_loss": 0.15303053860870106, "val_iou": 0.3686255114576356, "val_sample_miou": 0.368257320405792, "val_prec": 0.6418153447183695, "val_rec": 0.4241430565545505, "val_acc": 0.975522752512585, "val_f1": 0.4568930340253494, "epoch_sec": 744.0, "peak_vram_gib": 3.62, "saved": "best_val_loss"}
+epoch 5 batch 0/204 loss 2.7086 mean_w 0.9821 5s
+epoch 5 batch 20/204 loss 2.5213 mean_w 0.9821 69s
+epoch 5 batch 40/204 loss 1.4526 mean_w 0.9991 133s
+epoch 5 batch 60/204 loss 3.3138 mean_w 0.9680 198s
+epoch 5 batch 80/204 loss 2.5533 mean_w 0.9776 263s
+epoch 5 batch 100/204 loss 1.3994 mean_w 0.9992 327s
+epoch 5 batch 120/204 loss 2.6092 mean_w 0.9967 391s
+epoch 5 batch 140/204 loss 2.7206 mean_w 0.9914 455s
+epoch 5 batch 160/204 loss 1.3997 mean_w 0.9973 520s
+epoch 5 batch 180/204 loss 1.7428 mean_w 0.9993 584s
+epoch 5 batch 200/204 loss 1.6537 mean_w 0.9763 648s
+{"epoch": 5, "train_loss": 2.3205141986848092, "val_loss": 0.19358817043195647, "val_iou": 0.47593589760468935, "val_sample_miou": 0.4611151798148156, "val_prec": 0.6317701803689654, "val_rec": 0.6214572915130041, "val_acc": 0.9757799492640928, "val_f1": 0.5893806101415645, "epoch_sec": 745.0, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 6 batch 0/204 loss 2.0533 mean_w 0.9615 5s
+epoch 6 batch 20/204 loss 1.3659 mean_w 0.9839 69s
+epoch 6 batch 40/204 loss 1.2434 mean_w 0.9984 134s
+epoch 6 batch 60/204 loss 2.2870 mean_w 0.9974 198s
+epoch 6 batch 80/204 loss 1.6030 mean_w 1.0000 262s
+epoch 6 batch 100/204 loss 1.6118 mean_w 0.9997 326s
+epoch 6 batch 120/204 loss 1.4959 mean_w 0.9900 390s
+epoch 6 batch 140/204 loss 2.4534 mean_w 0.9773 454s
+epoch 6 batch 160/204 loss 1.9399 mean_w 0.9797 519s
+epoch 6 batch 180/204 loss 2.7470 mean_w 0.9985 583s
+epoch 6 batch 200/204 loss 1.6378 mean_w 0.9945 647s
+{"epoch": 6, "train_loss": 2.179917538209873, "val_loss": 0.15687040825617837, "val_iou": 0.4535626551306367, "val_sample_miou": 0.43334305207636326, "val_prec": 0.6480327638035471, "val_rec": 0.5642224028055022, "val_acc": 0.9737401834943078, "val_f1": 0.5615864606965757, "epoch_sec": 744.1, "peak_vram_gib": 3.62, "saved": ""}
+epoch 7 batch 0/204 loss 2.0427 mean_w 0.9753 5s
+epoch 7 batch 20/204 loss 1.6839 mean_w 0.9907 69s
+epoch 7 batch 40/204 loss 1.2826 mean_w 0.9682 134s
+epoch 7 batch 60/204 loss 1.6986 mean_w 0.9829 198s
+epoch 7 batch 80/204 loss 1.7493 mean_w 0.9867 262s
+epoch 7 batch 100/204 loss 1.7694 mean_w 0.9994 326s
+epoch 7 batch 120/204 loss 1.2243 mean_w 0.9999 390s
+epoch 7 batch 140/204 loss 2.0212 mean_w 0.9769 455s
+epoch 7 batch 160/204 loss 2.1349 mean_w 0.9947 519s
+epoch 7 batch 180/204 loss 1.4329 mean_w 0.9850 583s
+epoch 7 batch 200/204 loss 2.7997 mean_w 0.9814 647s
+{"epoch": 7, "train_loss": 2.091163243148841, "val_loss": 0.1255640561311421, "val_iou": 0.45735018681311473, "val_sample_miou": 0.4448076067292499, "val_prec": 0.6515651883726771, "val_rec": 0.5833928001282568, "val_acc": 0.9746766591613943, "val_f1": 0.5668280178003691, "epoch_sec": 743.5, "peak_vram_gib": 3.62, "saved": "best_val_loss"}
+epoch 8 batch 0/204 loss 2.0419 mean_w 0.9704 5s
+epoch 8 batch 20/204 loss 1.7854 mean_w 0.9935 70s
+epoch 8 batch 40/204 loss 1.5791 mean_w 0.9924 134s
+epoch 8 batch 60/204 loss 1.4362 mean_w 0.9604 198s
+epoch 8 batch 80/204 loss 5.6853 mean_w 0.9617 262s
+epoch 8 batch 100/204 loss 2.5926 mean_w 0.9708 326s
+epoch 8 batch 120/204 loss 2.2992 mean_w 0.9603 390s
+epoch 8 batch 140/204 loss 1.2648 mean_w 0.9928 454s
+epoch 8 batch 160/204 loss 1.4319 mean_w 0.9819 519s
+epoch 8 batch 180/204 loss 1.8237 mean_w 0.9979 583s
+epoch 8 batch 200/204 loss 1.8079 mean_w 0.9802 647s
+{"epoch": 8, "train_loss": 2.1135722734764513, "val_loss": 0.12309176558946175, "val_iou": 0.4748175115409223, "val_sample_miou": 0.45327800101856336, "val_prec": 0.65131529759277, "val_rec": 0.6276878885586153, "val_acc": 0.9723726551641118, "val_f1": 0.5919181436977603, "epoch_sec": 743.7, "peak_vram_gib": 3.62, "saved": "best_val_loss"}
+epoch 9 batch 0/204 loss 1.8543 mean_w 0.9662 6s
+epoch 9 batch 20/204 loss 1.4374 mean_w 0.9820 70s
+epoch 9 batch 40/204 loss 1.2311 mean_w 0.9995 134s
+epoch 9 batch 60/204 loss 1.5552 mean_w 0.9870 198s
+epoch 9 batch 80/204 loss 2.1326 mean_w 0.9994 263s
+epoch 9 batch 100/204 loss 2.0129 mean_w 0.9526 327s
+epoch 9 batch 120/204 loss 1.8572 mean_w 0.9953 391s
+epoch 9 batch 140/204 loss 1.8186 mean_w 0.9744 455s
+epoch 9 batch 160/204 loss 1.4489 mean_w 0.9997 519s
+epoch 9 batch 180/204 loss 1.5693 mean_w 0.9653 583s
+epoch 9 batch 200/204 loss 1.7965 mean_w 0.9817 647s
+{"epoch": 9, "train_loss": 1.9589247645116319, "val_loss": 0.11334754553602332, "val_iou": 0.4819086500528184, "val_sample_miou": 0.4695042140090489, "val_prec": 0.727446816184304, "val_rec": 0.5970222495856102, "val_acc": 0.9758065207438036, "val_f1": 0.5916238737885248, "epoch_sec": 740.9, "peak_vram_gib": 3.62, "saved": "best_val_loss+best_val_miou"}
+epoch 10 batch 0/204 loss 1.8159 mean_w 0.9999 5s
+epoch 10 batch 20/204 loss 2.6413 mean_w 0.9603 69s
+epoch 10 batch 40/204 loss 4.9293 mean_w 0.9759 133s
+epoch 10 batch 60/204 loss 1.4312 mean_w 0.9974 196s
+epoch 10 batch 80/204 loss 1.4381 mean_w 0.9971 260s
+epoch 10 batch 100/204 loss 1.6492 mean_w 0.9973 324s
+epoch 10 batch 120/204 loss 1.8529 mean_w 0.9822 387s
+epoch 10 batch 140/204 loss 1.8088 mean_w 0.9835 451s
+epoch 10 batch 160/204 loss 1.4693 mean_w 0.9796 515s
+epoch 10 batch 180/204 loss 1.9364 mean_w 0.9990 579s
+epoch 10 batch 200/204 loss 2.7098 mean_w 0.9593 643s
+{"epoch": 10, "train_loss": 1.9337028076178302, "val_loss": 0.13398149754555727, "val_iou": 0.43778600749051705, "val_sample_miou": 0.427118974239894, "val_prec": 0.7057762891054153, "val_rec": 0.5251116348134185, "val_acc": 0.9740513481877067, "val_f1": 0.5416582666168158, "epoch_sec": 736.9, "peak_vram_gib": 3.62, "saved": ""}
+epoch 11 batch 0/204 loss 1.8866 mean_w 0.9874 6s
+epoch 11 batch 20/204 loss 1.9519 mean_w 0.9873 69s
+epoch 11 batch 40/204 loss 1.3751 mean_w 0.9998 133s
+epoch 11 batch 60/204 loss 1.1859 mean_w 0.9997 197s
+epoch 11 batch 80/204 loss 1.2997 mean_w 0.9988 261s
+epoch 11 batch 100/204 loss 1.4746 mean_w 0.9879 325s
+epoch 11 batch 120/204 loss 1.7616 mean_w 0.9998 388s
+epoch 11 batch 140/204 loss 1.2628 mean_w 0.9871 452s
+epoch 11 batch 160/204 loss 1.5063 mean_w 0.9716 516s
+epoch 11 batch 180/204 loss 1.2481 mean_w 0.9987 580s
+epoch 11 batch 200/204 loss 2.2053 mean_w 0.9707 644s
+{"epoch": 11, "train_loss": 1.9459191369732804, "val_loss": 0.1304299334693827, "val_iou": 0.4928538306531581, "val_sample_miou": 0.4674002309238871, "val_prec": 0.6307274191216989, "val_rec": 0.6749025604433634, "val_acc": 0.9736330698836934, "val_f1": 0.6166432190009139, "epoch_sec": 737.0, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 12 batch 0/204 loss 1.3167 mean_w 0.9597 6s
+epoch 12 batch 20/204 loss 2.2898 mean_w 0.9794 69s
+epoch 12 batch 40/204 loss 2.5629 mean_w 0.9821 133s
+epoch 12 batch 60/204 loss 1.7174 mean_w 0.9591 197s
+epoch 12 batch 80/204 loss 1.2061 mean_w 0.9994 261s
+epoch 12 batch 100/204 loss 2.4617 mean_w 0.9535 325s
+epoch 12 batch 120/204 loss 2.2190 mean_w 0.9997 389s
+epoch 12 batch 140/204 loss 1.1127 mean_w 0.9939 452s
+epoch 12 batch 160/204 loss 1.3850 mean_w 0.9658 516s
+epoch 12 batch 180/204 loss 1.4843 mean_w 0.9805 580s
+epoch 12 batch 200/204 loss 1.9725 mean_w 0.9625 644s
+{"epoch": 12, "train_loss": 1.9238631041976166, "val_loss": 0.13751251809828152, "val_iou": 0.46562637883603614, "val_sample_miou": 0.4545302410664515, "val_prec": 0.7151614108376882, "val_rec": 0.5693642488913611, "val_acc": 0.9739058708602731, "val_f1": 0.5807327885413542, "epoch_sec": 738.6, "peak_vram_gib": 3.62, "saved": ""}
+epoch 13 batch 0/204 loss 1.6281 mean_w 0.9671 5s
+epoch 13 batch 20/204 loss 1.6659 mean_w 0.9828 69s
+epoch 13 batch 40/204 loss 1.8412 mean_w 0.9375 132s
+epoch 13 batch 60/204 loss 2.2655 mean_w 0.9978 196s
+epoch 13 batch 80/204 loss 1.7037 mean_w 0.9997 260s
+epoch 13 batch 100/204 loss 1.1441 mean_w 0.9645 324s
+
+===== 2026-10-21 10:07:49 EXIT 1073807364
+
+===== 2026-10-21 11:22:54 START D:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp BRRC_E1b_rho0.25_P_pidnet_s_seed42 --protocol P --data-dir D:/wildfire_research/data/protocol_P --manifest D:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 3 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --max-vram-gb 5 --cpu-threads 2 --seed 42 --br-rho 0.25 --resume
+research_extension/repro/train_repro.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ImageNet init: loaded 302 / 479 tensors from D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+research_extension/repro/train_repro.py:220: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+RESUMED from epoch 12 (best_loss 0.113348, best_iou 0.492854)
+{
+ "argv": {
+  "exp": "BRRC_E1b_rho0.25_P_pidnet_s_seed42",
+  "protocol": "P",
+  "data_dir": "D:/wildfire_research/data/protocol_P",
+  "manifest": "D:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 3,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.25,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "max_vram_gb": 5.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "D:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "2382c295ff3e6185d9b3ae82cfb200f8d23d8fa6",
+ "project_commit": "5e241b363acb5ff370c84eea4fe82d08c1f0ba4c-dirty",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.4.1+cu118",
+ "cuda": "11.8",
+ "cudnn": 90100,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "started": "2026-10-21T11:23:01",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "081aee1afb42bd0abd6feae112b5317833330cc871c864cd50bd69784500adf2"
+}
+epoch 13 batch 0/204 loss 2.3259 mean_w 0.9890 13s
+epoch 13 batch 20/204 loss 1.6719 mean_w 0.9999 78s
+epoch 13 batch 40/204 loss 1.6359 mean_w 0.9891 143s
+epoch 13 batch 60/204 loss 1.3483 mean_w 1.0000 207s
+epoch 13 batch 80/204 loss 1.1877 mean_w 0.9848 270s
+epoch 13 batch 100/204 loss 2.0062 mean_w 0.9681 334s
+epoch 13 batch 120/204 loss 1.8062 mean_w 0.9920 398s
+epoch 13 batch 140/204 loss 2.4700 mean_w 0.9867 462s
+epoch 13 batch 160/204 loss 1.0765 mean_w 0.9989 526s
+epoch 13 batch 180/204 loss 1.2646 mean_w 0.9885 589s
+epoch 13 batch 200/204 loss 2.7782 mean_w 0.9804 653s
+{"epoch": 13, "train_loss": 1.849695002148841, "val_loss": 0.12704657564807514, "val_iou": 0.4855363975617696, "val_sample_miou": 0.47830020934173734, "val_prec": 0.7228587391701612, "val_rec": 0.5873351002387195, "val_acc": 0.9757892746816982, "val_f1": 0.6033294003414498, "epoch_sec": 751.7, "peak_vram_gib": 3.65, "saved": ""}
+epoch 14 batch 0/204 loss 2.0110 mean_w 0.9743 5s
+epoch 14 batch 20/204 loss 1.6076 mean_w 0.8806 69s
+epoch 14 batch 40/204 loss 1.5076 mean_w 0.9990 136s
+epoch 14 batch 60/204 loss 1.7143 mean_w 0.9688 214s
+epoch 14 batch 80/204 loss 4.5868 mean_w 0.9890 293s
+epoch 14 batch 100/204 loss 1.0430 mean_w 0.9828 371s
+epoch 14 batch 120/204 loss 3.8014 mean_w 0.9789 443s
+epoch 14 batch 140/204 loss 1.7458 mean_w 0.9987 513s
+epoch 14 batch 160/204 loss 2.7032 mean_w 0.9534 584s
+epoch 14 batch 180/204 loss 1.9367 mean_w 0.9598 660s
+epoch 14 batch 200/204 loss 1.0912 mean_w 0.9913 738s
+{"epoch": 14, "train_loss": 1.8887030354463588, "val_loss": 0.1193203415975652, "val_iou": 0.4853993246711484, "val_sample_miou": 0.4777378145609961, "val_prec": 0.7925447564233433, "val_rec": 0.5729409160472145, "val_acc": 0.9778846488757567, "val_f1": 0.5934301893033659, "epoch_sec": 853.4, "peak_vram_gib": 3.62, "saved": ""}
+epoch 15 batch 0/204 loss 2.0684 mean_w 0.9892 7s
+epoch 15 batch 20/204 loss 4.7689 mean_w 0.9543 85s
+epoch 15 batch 40/204 loss 1.9009 mean_w 0.9805 164s
+epoch 15 batch 60/204 loss 1.3164 mean_w 0.9901 242s
+epoch 15 batch 80/204 loss 1.3578 mean_w 0.9826 321s
+epoch 15 batch 100/204 loss 1.9987 mean_w 0.9980 399s
+epoch 15 batch 120/204 loss 1.1223 mean_w 0.9995 473s
+epoch 15 batch 140/204 loss 1.1767 mean_w 0.9668 545s
+epoch 15 batch 160/204 loss 1.4547 mean_w 0.9999 617s
+epoch 15 batch 180/204 loss 6.0699 mean_w 0.9855 695s
+epoch 15 batch 200/204 loss 1.7640 mean_w 0.9704 774s
+{"epoch": 15, "train_loss": 1.8916926559279947, "val_loss": 0.17336528707528487, "val_iou": 0.4984538430501495, "val_sample_miou": 0.4889035039007705, "val_prec": 0.7017963418356058, "val_rec": 0.6256635802406394, "val_acc": 0.9769823646003549, "val_f1": 0.6169789826592684, "epoch_sec": 887.7, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 16 batch 0/204 loss 1.6524 mean_w 0.9775 6s
+epoch 16 batch 20/204 loss 1.8298 mean_w 0.9744 77s
+epoch 16 batch 40/204 loss 4.2338 mean_w 0.9458 148s
+epoch 16 batch 60/204 loss 1.5940 mean_w 0.9839 220s
+epoch 16 batch 80/204 loss 1.9345 mean_w 0.9992 292s
+epoch 16 batch 100/204 loss 1.3436 mean_w 0.9836 363s
+epoch 16 batch 120/204 loss 1.3390 mean_w 0.9897 434s
+epoch 16 batch 140/204 loss 1.0844 mean_w 0.9892 512s
+epoch 16 batch 160/204 loss 1.2796 mean_w 0.9992 589s
+epoch 16 batch 180/204 loss 1.3245 mean_w 0.9870 661s
+epoch 16 batch 200/204 loss 1.1791 mean_w 0.9752 734s
+{"epoch": 16, "train_loss": 1.7156901823028046, "val_loss": 0.11690714684664272, "val_iou": 0.4838134870779785, "val_sample_miou": 0.48284477003112714, "val_prec": 0.7556358365850016, "val_rec": 0.5797012499533594, "val_acc": 0.9781185984611511, "val_f1": 0.5991345809941943, "epoch_sec": 846.6, "peak_vram_gib": 3.62, "saved": ""}
+epoch 17 batch 0/204 loss 1.6641 mean_w 0.9992 6s
+epoch 17 batch 20/204 loss 2.5369 mean_w 0.9999 79s
+epoch 17 batch 40/204 loss 1.1654 mean_w 0.9994 152s
+epoch 17 batch 60/204 loss 1.6937 mean_w 0.9625 225s
+epoch 17 batch 80/204 loss 1.9671 mean_w 0.9979 298s
+epoch 17 batch 100/204 loss 1.9682 mean_w 0.9954 370s
+epoch 17 batch 120/204 loss 4.3069 mean_w 0.9665 444s
+epoch 17 batch 140/204 loss 1.5189 mean_w 0.9834 517s
+epoch 17 batch 160/204 loss 1.4758 mean_w 0.9860 590s
+epoch 17 batch 180/204 loss 1.8651 mean_w 0.9822 663s
+epoch 17 batch 200/204 loss 2.8120 mean_w 0.9985 736s
+{"epoch": 17, "train_loss": 1.7694275162602757, "val_loss": 0.1212746834287166, "val_iou": 0.48416060254120646, "val_sample_miou": 0.47998733112006914, "val_prec": 0.7675930049947717, "val_rec": 0.5687749631403924, "val_acc": 0.9769449017264626, "val_f1": 0.5890900290634652, "epoch_sec": 851.7, "peak_vram_gib": 3.62, "saved": ""}
+epoch 18 batch 0/204 loss 4.2424 mean_w 0.9630 7s
+epoch 18 batch 20/204 loss 1.3301 mean_w 0.9871 81s
+epoch 18 batch 40/204 loss 1.5636 mean_w 0.9962 153s
+epoch 18 batch 60/204 loss 1.2908 mean_w 0.9745 225s
+epoch 18 batch 80/204 loss 1.3450 mean_w 0.9689 300s
+epoch 18 batch 100/204 loss 1.2221 mean_w 0.9820 376s
+epoch 18 batch 120/204 loss 2.0476 mean_w 0.9550 455s
+epoch 18 batch 140/204 loss 1.6920 mean_w 0.9921 533s
+epoch 18 batch 160/204 loss 1.5865 mean_w 0.9853 614s
+epoch 18 batch 180/204 loss 1.1454 mean_w 0.9846 691s
+epoch 18 batch 200/204 loss 1.3386 mean_w 0.9996 772s
+{"epoch": 18, "train_loss": 1.6716581205380898, "val_loss": 0.12912468557161363, "val_iou": 0.4590575255305422, "val_sample_miou": 0.4516812130412154, "val_prec": 0.6911238818006082, "val_rec": 0.5982998063131659, "val_acc": 0.9683454890142787, "val_f1": 0.5668765445324507, "epoch_sec": 889.3, "peak_vram_gib": 3.62, "saved": ""}
+epoch 19 batch 0/204 loss 1.5679 mean_w 0.9849 6s
+epoch 19 batch 20/204 loss 1.5377 mean_w 0.9865 87s
+epoch 19 batch 40/204 loss 1.1940 mean_w 0.9998 169s
+epoch 19 batch 60/204 loss 1.4596 mean_w 0.9871 352s
+epoch 19 batch 80/204 loss 1.4706 mean_w 0.9974 424s
+epoch 19 batch 100/204 loss 2.3396 mean_w 0.9986 496s
+epoch 19 batch 120/204 loss 5.3011 mean_w 0.9631 565s
+epoch 19 batch 140/204 loss 1.5060 mean_w 0.9592 638s
+epoch 19 batch 160/204 loss 1.0358 mean_w 0.9976 709s
+epoch 19 batch 180/204 loss 2.3505 mean_w 0.9320 778s
+epoch 19 batch 200/204 loss 1.1789 mean_w 0.9853 848s
+{"epoch": 19, "train_loss": 1.6664492837062068, "val_loss": 0.139469734784639, "val_iou": 0.4681624914784069, "val_sample_miou": 0.4600191475734735, "val_prec": 0.7089262509041212, "val_rec": 0.5829978806961497, "val_acc": 0.9734171019359068, "val_f1": 0.5794766134667125, "epoch_sec": 962.1, "peak_vram_gib": 3.62, "saved": ""}
+epoch 20 batch 0/204 loss 1.2639 mean_w 0.9890 7s
+
+===== 2026-10-21 13:03:58 EXIT 4294967295
+
+===== 2026-10-21 15:25:42 START D:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp BRRC_E1b_rho0.25_P_pidnet_s_seed42 --protocol P --data-dir D:/wildfire_research/data/protocol_P --manifest D:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 3 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --max-vram-gb 5 --cpu-threads 2 --seed 42 --br-rho 0.25 --resume
+research_extension/repro/train_repro.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ImageNet init: loaded 302 / 479 tensors from D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+research_extension/repro/train_repro.py:220: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+RESUMED from epoch 19 (best_loss 0.113348, best_iou 0.498454)
+{
+ "argv": {
+  "exp": "BRRC_E1b_rho0.25_P_pidnet_s_seed42",
+  "protocol": "P",
+  "data_dir": "D:/wildfire_research/data/protocol_P",
+  "manifest": "D:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 3,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.25,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "max_vram_gb": 5.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "D:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "2382c295ff3e6185d9b3ae82cfb200f8d23d8fa6",
+ "project_commit": "2ad3fd9fd8a2d8bcbe40ec744d0c1669777ddc9e-dirty",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.4.1+cu118",
+ "cuda": "11.8",
+ "cudnn": 90100,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "started": "2026-10-21T15:25:50",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "081aee1afb42bd0abd6feae112b5317833330cc871c864cd50bd69784500adf2"
+}
+epoch 20 batch 0/204 loss 1.4865 mean_w 0.9731 15s
+epoch 20 batch 20/204 loss 2.6661 mean_w 0.9970 80s
+epoch 20 batch 40/204 loss 1.4836 mean_w 0.9995 144s
+epoch 20 batch 60/204 loss 1.0675 mean_w 0.9818 208s
+epoch 20 batch 80/204 loss 1.3555 mean_w 0.9300 271s
+epoch 20 batch 100/204 loss 1.2340 mean_w 0.9637 335s
+epoch 20 batch 120/204 loss 1.0859 mean_w 0.9809 398s
+epoch 20 batch 140/204 loss 2.0565 mean_w 0.9992 462s
+epoch 20 batch 160/204 loss 1.4694 mean_w 0.9971 526s
+epoch 20 batch 180/204 loss 0.9615 mean_w 0.9993 589s
+epoch 20 batch 200/204 loss 1.5570 mean_w 0.9988 653s
+{"epoch": 20, "train_loss": 1.7369403694847636, "val_loss": 0.12351110850894739, "val_iou": 0.4727187963964587, "val_sample_miou": 0.4711103055630412, "val_prec": 0.7365713519128886, "val_rec": 0.5746095268563791, "val_acc": 0.9764713130213998, "val_f1": 0.5837528343227777, "epoch_sec": 749.4, "peak_vram_gib": 3.65, "saved": ""}
+epoch 21 batch 0/204 loss 1.6639 mean_w 0.9417 5s
+epoch 21 batch 20/204 loss 1.6312 mean_w 0.9803 69s
+epoch 21 batch 40/204 loss 0.9839 mean_w 0.9761 132s
+epoch 21 batch 60/204 loss 1.3639 mean_w 0.9850 196s
+epoch 21 batch 80/204 loss 1.3372 mean_w 0.9665 260s
+epoch 21 batch 100/204 loss 4.0491 mean_w 0.9901 323s
+epoch 21 batch 120/204 loss 1.1121 mean_w 0.9819 387s
+epoch 21 batch 140/204 loss 1.8275 mean_w 0.9892 451s
+epoch 21 batch 160/204 loss 1.2070 mean_w 0.9814 514s
+epoch 21 batch 180/204 loss 4.9812 mean_w 0.9840 578s
+epoch 21 batch 200/204 loss 1.7796 mean_w 0.9885 642s
+{"epoch": 21, "train_loss": 1.7176669429914624, "val_loss": 0.12790171149853533, "val_iou": 0.4916108447042378, "val_sample_miou": 0.47113346890953317, "val_prec": 0.6699768433516676, "val_rec": 0.6527812831442464, "val_acc": 0.9696337932890112, "val_f1": 0.6133646948093717, "epoch_sec": 733.6, "peak_vram_gib": 3.62, "saved": ""}
+epoch 22 batch 0/204 loss 1.5344 mean_w 0.9929 5s
+epoch 22 batch 20/204 loss 2.4026 mean_w 0.9795 69s
+epoch 22 batch 40/204 loss 0.9130 mean_w 0.9928 132s
+epoch 22 batch 60/204 loss 1.6250 mean_w 0.9993 196s
+epoch 22 batch 80/204 loss 1.8180 mean_w 0.9692 260s
+epoch 22 batch 100/204 loss 1.3911 mean_w 0.9890 324s
+epoch 22 batch 120/204 loss 2.3651 mean_w 0.9996 387s
+epoch 22 batch 140/204 loss 1.6408 mean_w 0.9982 451s
+epoch 22 batch 160/204 loss 1.4681 mean_w 0.9885 515s
+epoch 22 batch 180/204 loss 1.2074 mean_w 0.9772 578s
+epoch 22 batch 200/204 loss 1.2503 mean_w 0.9885 642s
+{"epoch": 22, "train_loss": 1.7134937513984887, "val_loss": 0.1854840886371676, "val_iou": 0.46560521769788465, "val_sample_miou": 0.46443719489875845, "val_prec": 0.7749428494822826, "val_rec": 0.5365242170322414, "val_acc": 0.9761151319200342, "val_f1": 0.5750147959201555, "epoch_sec": 733.7, "peak_vram_gib": 3.62, "saved": ""}
+epoch 23 batch 0/204 loss 1.3127 mean_w 0.9637 5s
+epoch 23 batch 20/204 loss 1.8459 mean_w 0.9963 69s
+epoch 23 batch 40/204 loss 2.2190 mean_w 0.9373 132s
+epoch 23 batch 60/204 loss 1.0315 mean_w 0.9807 196s
+epoch 23 batch 80/204 loss 1.4126 mean_w 0.9579 259s
+epoch 23 batch 100/204 loss 1.6820 mean_w 0.9981 323s
+epoch 23 batch 120/204 loss 2.0045 mean_w 0.9773 387s
+epoch 23 batch 140/204 loss 1.3131 mean_w 0.9978 450s
+epoch 23 batch 160/204 loss 1.1962 mean_w 0.9896 514s
+epoch 23 batch 180/204 loss 1.6654 mean_w 0.9878 578s
+epoch 23 batch 200/204 loss 1.1031 mean_w 0.9991 642s
+{"epoch": 23, "train_loss": 1.6831135338208838, "val_loss": 0.1194031317718327, "val_iou": 0.47637590872314334, "val_sample_miou": 0.46737433890242697, "val_prec": 0.7033349563029002, "val_rec": 0.6024945468102074, "val_acc": 0.97342918000438, "val_f1": 0.5934850570682267, "epoch_sec": 736.1, "peak_vram_gib": 3.62, "saved": ""}
+epoch 24 batch 0/204 loss 1.0483 mean_w 0.9881 5s
+
+===== 2026-10-21 16:15:16 EXIT 4294967295
+
+===== 2026-10-21 17:41:16 START D:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp BRRC_E1b_rho0.25_P_pidnet_s_seed42 --protocol P --data-dir D:/wildfire_research/data/protocol_P --manifest D:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 3 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --max-vram-gb 5 --cpu-threads 2 --seed 42 --br-rho 0.25 --resume
+research_extension/repro/train_repro.py:90: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+ImageNet init: loaded 302 / 479 tensors from D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+research_extension/repro/train_repro.py:220: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+RESUMED from epoch 23 (best_loss 0.113348, best_iou 0.498454)
+{
+ "argv": {
+  "exp": "BRRC_E1b_rho0.25_P_pidnet_s_seed42",
+  "protocol": "P",
+  "data_dir": "D:/wildfire_research/data/protocol_P",
+  "manifest": "D:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "D:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 3,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.25,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "max_vram_gb": 5.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "D:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "2382c295ff3e6185d9b3ae82cfb200f8d23d8fa6",
+ "project_commit": "a0eb14f44c0bd315a83c4c74b85d7298e67d8710-dirty",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.4.1+cu118",
+ "cuda": "11.8",
+ "cudnn": 90100,
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "started": "2026-10-21T17:41:24",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "081aee1afb42bd0abd6feae112b5317833330cc871c864cd50bd69784500adf2"
+}
+epoch 24 batch 0/204 loss 0.9952 mean_w 0.9602 14s
+epoch 24 batch 20/204 loss 2.0668 mean_w 0.9819 84s
+epoch 24 batch 40/204 loss 1.6733 mean_w 0.9835 153s
+epoch 24 batch 60/204 loss 1.0515 mean_w 0.9994 222s
+epoch 24 batch 80/204 loss 2.0101 mean_w 0.9252 290s
+epoch 24 batch 100/204 loss 1.4673 mean_w 0.9996 359s
+epoch 24 batch 120/204 loss 0.8952 mean_w 0.9895 428s
+epoch 24 batch 140/204 loss 1.7114 mean_w 0.9992 497s
+epoch 24 batch 160/204 loss 1.3293 mean_w 0.9885 566s
+epoch 24 batch 180/204 loss 1.0170 mean_w 0.9833 635s
+epoch 24 batch 200/204 loss 1.4303 mean_w 0.9562 703s
+{"epoch": 24, "train_loss": 1.6461361641539078, "val_loss": 0.12385067090243948, "val_iou": 0.4711797083251771, "val_sample_miou": 0.46384511699469366, "val_prec": 0.737137308852239, "val_rec": 0.6006237177802674, "val_acc": 0.969536313956434, "val_f1": 0.5864775218281217, "epoch_sec": 809.7, "peak_vram_gib": 3.65, "saved": ""}
+epoch 25 batch 0/204 loss 1.0998 mean_w 0.9820 5s
+epoch 25 batch 20/204 loss 1.2501 mean_w 0.9990 74s
+epoch 25 batch 40/204 loss 1.4150 mean_w 0.9995 143s
+epoch 25 batch 60/204 loss 1.1420 mean_w 0.9933 211s
+epoch 25 batch 80/204 loss 0.9553 mean_w 0.9999 280s
+epoch 25 batch 100/204 loss 1.4927 mean_w 0.9998 349s
+epoch 25 batch 120/204 loss 1.6588 mean_w 0.9995 417s
+epoch 25 batch 140/204 loss 2.2370 mean_w 0.9980 486s
+epoch 25 batch 160/204 loss 1.4041 mean_w 0.9792 555s
+epoch 25 batch 180/204 loss 1.9175 mean_w 0.9629 624s
+epoch 25 batch 200/204 loss 4.8396 mean_w 0.9990 693s
+{"epoch": 25, "train_loss": 1.628924042096033, "val_loss": 0.10787767574947793, "val_iou": 0.5053317922125147, "val_sample_miou": 0.4961861500328444, "val_prec": 0.7122491033620794, "val_rec": 0.6487454129806296, "val_acc": 0.9739172648299824, "val_f1": 0.6271803261585195, "epoch_sec": 793.1, "peak_vram_gib": 3.62, "saved": "best_val_loss+best_val_miou"}
+epoch 26 batch 0/204 loss 1.4666 mean_w 0.9812 5s
+epoch 26 batch 20/204 loss 1.6154 mean_w 0.9434 74s
+epoch 26 batch 40/204 loss 1.2929 mean_w 0.9910 143s
+epoch 26 batch 60/204 loss 1.2133 mean_w 0.9971 212s
+epoch 26 batch 80/204 loss 1.3276 mean_w 0.9725 281s
+epoch 26 batch 100/204 loss 0.8308 mean_w 0.9977 350s
+epoch 26 batch 120/204 loss 1.3093 mean_w 0.9542 418s
+epoch 26 batch 140/204 loss 1.3326 mean_w 0.9864 487s
+epoch 26 batch 160/204 loss 0.9369 mean_w 0.9927 556s
+epoch 26 batch 180/204 loss 1.8180 mean_w 0.9989 625s
+epoch 26 batch 200/204 loss 1.5158 mean_w 0.9870 694s
+{"epoch": 26, "train_loss": 1.645311166806256, "val_loss": 0.11072839159962976, "val_iou": 0.47831709941171785, "val_sample_miou": 0.4850639871883099, "val_prec": 0.7162190181287852, "val_rec": 0.5825952385996722, "val_acc": 0.9766140878200531, "val_f1": 0.5892105842517181, "epoch_sec": 794.1, "peak_vram_gib": 3.62, "saved": ""}
+epoch 27 batch 0/204 loss 2.2928 mean_w 0.9909 6s
+epoch 27 batch 20/204 loss 2.2113 mean_w 0.9974 74s
+epoch 27 batch 40/204 loss 1.4272 mean_w 0.9609 143s
+epoch 27 batch 60/204 loss 1.1944 mean_w 0.9951 212s
+epoch 27 batch 80/204 loss 2.8412 mean_w 0.9999 281s
+epoch 27 batch 100/204 loss 2.2148 mean_w 0.9803 349s
+epoch 27 batch 120/204 loss 1.0927 mean_w 0.9703 418s
+epoch 27 batch 140/204 loss 4.4858 mean_w 0.9926 487s
+epoch 27 batch 160/204 loss 1.7447 mean_w 0.9994 556s
+epoch 27 batch 180/204 loss 0.9382 mean_w 0.9622 625s
+epoch 27 batch 200/204 loss 1.1245 mean_w 0.9797 693s
+{"epoch": 27, "train_loss": 1.5729063350853383, "val_loss": 0.12554857184824703, "val_iou": 0.45232954854145646, "val_sample_miou": 0.45183064017888785, "val_prec": 0.7370172515511513, "val_rec": 0.5463001874106174, "val_acc": 0.9732558835636486, "val_f1": 0.5554322097027167, "epoch_sec": 799.7, "peak_vram_gib": 3.62, "saved": ""}
+epoch 28 batch 0/204 loss 1.1186 mean_w 0.9994 6s
+epoch 28 batch 20/204 loss 1.7159 mean_w 0.9995 72s
+epoch 28 batch 40/204 loss 1.1325 mean_w 0.9793 136s
+epoch 28 batch 60/204 loss 1.2265 mean_w 0.9770 205s
+epoch 28 batch 80/204 loss 1.2402 mean_w 0.9826 274s
+epoch 28 batch 100/204 loss 1.1818 mean_w 0.9771 343s
+epoch 28 batch 120/204 loss 1.6885 mean_w 0.9675 412s
+epoch 28 batch 140/204 loss 0.8693 mean_w 0.9995 480s
+epoch 28 batch 160/204 loss 1.5691 mean_w 0.9685 550s
+epoch 28 batch 180/204 loss 1.1633 mean_w 0.9990 620s
+epoch 28 batch 200/204 loss 1.5749 mean_w 0.9995 688s
+{"epoch": 28, "train_loss": 1.5534623119176603, "val_loss": 0.12422827919363044, "val_iou": 0.47305587494999846, "val_sample_miou": 0.457642087645691, "val_prec": 0.7188743913376873, "val_rec": 0.5810376015407118, "val_acc": 0.9727619385177438, "val_f1": 0.5881702590903098, "epoch_sec": 786.8, "peak_vram_gib": 3.62, "saved": ""}
+epoch 29 batch 0/204 loss 1.9048 mean_w 0.9996 6s
+epoch 29 batch 20/204 loss 2.0220 mean_w 0.9162 70s
+epoch 29 batch 40/204 loss 1.5024 mean_w 0.9890 135s
+epoch 29 batch 60/204 loss 4.8680 mean_w 0.9659 200s
+epoch 29 batch 80/204 loss 1.1256 mean_w 0.9852 264s
+epoch 29 batch 100/204 loss 1.3144 mean_w 0.9817 329s
+epoch 29 batch 120/204 loss 1.2720 mean_w 0.9850 394s
+epoch 29 batch 140/204 loss 1.1123 mean_w 0.9989 466s
+epoch 29 batch 160/204 loss 1.1288 mean_w 0.9742 542s
+epoch 29 batch 180/204 loss 1.8190 mean_w 0.9781 617s
+epoch 29 batch 200/204 loss 1.0281 mean_w 0.9850 695s
+{"epoch": 29, "train_loss": 1.5266863916653628, "val_loss": 0.1292266574349593, "val_iou": 0.46485306635837664, "val_sample_miou": 0.454211319339022, "val_prec": 0.7202791930599646, "val_rec": 0.5852075105279007, "val_acc": 0.9714730260047045, "val_f1": 0.5807013541290705, "epoch_sec": 811.3, "peak_vram_gib": 3.62, "saved": ""}
+epoch 30 batch 0/204 loss 1.3584 mean_w 0.9917 8s
+epoch 30 batch 20/204 loss 0.9147 mean_w 0.9996 91s
+epoch 30 batch 40/204 loss 1.0054 mean_w 0.9874 175s
+epoch 30 batch 60/204 loss 1.9295 mean_w 0.9763 250s
+epoch 30 batch 80/204 loss 1.5727 mean_w 0.9989 326s
+epoch 30 batch 100/204 loss 1.4999 mean_w 0.9839 407s
+epoch 30 batch 120/204 loss 1.0689 mean_w 0.9993 488s
+epoch 30 batch 140/204 loss 1.5710 mean_w 0.9597 568s
+epoch 30 batch 160/204 loss 1.7812 mean_w 0.9133 652s
+epoch 30 batch 180/204 loss 1.0899 mean_w 0.9690 732s
+epoch 30 batch 200/204 loss 1.2967 mean_w 0.9743 803s
+{"epoch": 30, "train_loss": 1.569790197828529, "val_loss": 0.1277026480013526, "val_iou": 0.5165076054717329, "val_sample_miou": 0.5121529858099335, "val_prec": 0.7052780320359902, "val_rec": 0.6401522447439757, "val_acc": 0.9759764522314072, "val_f1": 0.638938651166179, "epoch_sec": 917.7, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 31 batch 0/204 loss 1.4245 mean_w 0.9701 6s
+epoch 31 batch 20/204 loss 1.1866 mean_w 0.9991 76s
+epoch 31 batch 40/204 loss 1.2063 mean_w 0.9917 146s
+epoch 31 batch 60/204 loss 1.5524 mean_w 0.9297 217s
+epoch 31 batch 80/204 loss 1.1780 mean_w 0.9989 286s
+epoch 31 batch 100/204 loss 1.5275 mean_w 0.9414 359s
+epoch 31 batch 120/204 loss 1.1503 mean_w 0.9842 434s
+epoch 31 batch 140/204 loss 1.7963 mean_w 0.9664 508s
+epoch 31 batch 160/204 loss 2.9843 mean_w 0.9989 582s
+epoch 31 batch 180/204 loss 1.2081 mean_w 0.9703 656s
+epoch 31 batch 200/204 loss 2.5657 mean_w 0.9885 730s
+{"epoch": 31, "train_loss": 1.5326066252355481, "val_loss": 0.14900409008524465, "val_iou": 0.43779289989139547, "val_sample_miou": 0.44710372550497246, "val_prec": 0.7830401543866504, "val_rec": 0.5194076605310495, "val_acc": 0.9722111726349051, "val_f1": 0.544958112592047, "epoch_sec": 838.9, "peak_vram_gib": 3.62, "saved": ""}
+epoch 32 batch 0/204 loss 2.0802 mean_w 0.9389 7s
+epoch 32 batch 20/204 loss 1.6443 mean_w 0.9922 80s
+epoch 32 batch 40/204 loss 0.9468 mean_w 0.9998 154s
+epoch 32 batch 60/204 loss 3.2441 mean_w 0.9971 228s
+epoch 32 batch 80/204 loss 1.5542 mean_w 0.9925 302s
+epoch 32 batch 100/204 loss 1.3158 mean_w 0.9648 376s
+epoch 32 batch 120/204 loss 2.2601 mean_w 0.9677 450s
+epoch 32 batch 140/204 loss 1.5538 mean_w 0.9993 524s
+epoch 32 batch 160/204 loss 1.0694 mean_w 0.9626 598s
+epoch 32 batch 180/204 loss 1.2073 mean_w 0.9811 672s
+epoch 32 batch 200/204 loss 1.8400 mean_w 0.9846 745s
+{"epoch": 32, "train_loss": 1.4965173225192463, "val_loss": 0.12653707129224626, "val_iou": 0.46495512616820633, "val_sample_miou": 0.47391542954868005, "val_prec": 0.7572884137149561, "val_rec": 0.5758752521466125, "val_acc": 0.9712536605921659, "val_f1": 0.5743904132607647, "epoch_sec": 853.8, "peak_vram_gib": 3.62, "saved": ""}
+epoch 33 batch 0/204 loss 0.9485 mean_w 0.9987 6s
+epoch 33 batch 20/204 loss 0.9565 mean_w 0.9926 80s
+epoch 33 batch 40/204 loss 1.6260 mean_w 0.9631 154s
+epoch 33 batch 60/204 loss 1.0981 mean_w 0.9989 228s
+epoch 33 batch 80/204 loss 1.8000 mean_w 0.9730 302s
+epoch 33 batch 100/204 loss 1.4458 mean_w 0.9981 376s
+epoch 33 batch 120/204 loss 1.0115 mean_w 0.9932 450s
+epoch 33 batch 140/204 loss 2.0970 mean_w 0.9821 524s
+epoch 33 batch 160/204 loss 1.0991 mean_w 0.9751 598s
+epoch 33 batch 180/204 loss 0.8701 mean_w 0.9989 672s
+epoch 33 batch 200/204 loss 1.3166 mean_w 0.9652 746s
+{"epoch": 33, "train_loss": 1.4399333828877585, "val_loss": 0.1527097916960801, "val_iou": 0.46619429132922297, "val_sample_miou": 0.46048036601646036, "val_prec": 0.7432256831935692, "val_rec": 0.5923829938044285, "val_acc": 0.9667676009915092, "val_f1": 0.5840552583772065, "epoch_sec": 854.9, "peak_vram_gib": 3.62, "saved": ""}
+epoch 34 batch 0/204 loss 0.9514 mean_w 0.9975 7s
+epoch 34 batch 20/204 loss 0.9694 mean_w 0.9828 81s
+epoch 34 batch 40/204 loss 1.5506 mean_w 1.0000 155s
+epoch 34 batch 60/204 loss 1.0489 mean_w 0.9880 229s
+epoch 34 batch 80/204 loss 1.3202 mean_w 0.9970 303s
+epoch 34 batch 100/204 loss 0.9625 mean_w 0.9835 377s
+epoch 34 batch 120/204 loss 1.1978 mean_w 0.9743 452s
+epoch 34 batch 140/204 loss 1.0307 mean_w 0.9894 526s
+epoch 34 batch 160/204 loss 1.1336 mean_w 0.9857 600s
+epoch 34 batch 180/204 loss 1.5709 mean_w 0.9661 673s
+epoch 34 batch 200/204 loss 2.1482 mean_w 0.9648 747s
+{"epoch": 34, "train_loss": 1.4883181465534019, "val_loss": 0.10918606902123429, "val_iou": 0.49216286397793074, "val_sample_miou": 0.479462618908742, "val_prec": 0.6807411438362165, "val_rec": 0.6313904467970133, "val_acc": 0.9720916910604998, "val_f1": 0.6089172733693637, "epoch_sec": 856.8, "peak_vram_gib": 3.62, "saved": ""}
+epoch 35 batch 0/204 loss 1.4473 mean_w 0.9913 7s
+epoch 35 batch 20/204 loss 2.0861 mean_w 0.9587 80s
+epoch 35 batch 40/204 loss 1.5463 mean_w 0.9852 154s
+epoch 35 batch 60/204 loss 1.0524 mean_w 0.9991 228s
+epoch 35 batch 80/204 loss 1.4156 mean_w 0.9800 302s
+epoch 35 batch 100/204 loss 2.3306 mean_w 0.9032 376s
+epoch 35 batch 120/204 loss 1.4529 mean_w 0.9747 450s
+epoch 35 batch 140/204 loss 1.2822 mean_w 0.9911 525s
+epoch 35 batch 160/204 loss 1.1396 mean_w 0.9777 599s
+epoch 35 batch 180/204 loss 1.3788 mean_w 0.9601 673s
+epoch 35 batch 200/204 loss 2.3890 mean_w 0.9854 747s
+{"epoch": 35, "train_loss": 1.5650030258750798, "val_loss": 0.15071885339090263, "val_iou": 0.4675125040812418, "val_sample_miou": 0.47835841449736827, "val_prec": 0.7556231447749517, "val_rec": 0.560531853444197, "val_acc": 0.97233001481403, "val_f1": 0.5772283547663722, "epoch_sec": 857.0, "peak_vram_gib": 3.62, "saved": ""}
+epoch 36 batch 0/204 loss 1.4250 mean_w 0.9874 6s
+epoch 36 batch 20/204 loss 1.0469 mean_w 0.9732 80s
+epoch 36 batch 40/204 loss 1.3633 mean_w 0.9865 154s
+epoch 36 batch 60/204 loss 1.5086 mean_w 0.9804 228s
+epoch 36 batch 80/204 loss 1.0566 mean_w 0.9798 302s
+epoch 36 batch 100/204 loss 1.3611 mean_w 0.9982 376s
+epoch 36 batch 120/204 loss 1.9885 mean_w 0.9754 450s
+epoch 36 batch 140/204 loss 1.0340 mean_w 0.9969 524s
+epoch 36 batch 160/204 loss 1.2072 mean_w 0.9874 598s
+epoch 36 batch 180/204 loss 1.2437 mean_w 0.9929 672s
+epoch 36 batch 200/204 loss 1.0709 mean_w 0.9772 746s
+{"epoch": 36, "train_loss": 1.5090715065598488, "val_loss": 0.1303161398973316, "val_iou": 0.4894792169163173, "val_sample_miou": 0.49305027839264404, "val_prec": 0.7157181345603683, "val_rec": 0.6098380694589154, "val_acc": 0.9748312370343641, "val_f1": 0.610325437547131, "epoch_sec": 855.4, "peak_vram_gib": 3.62, "saved": ""}
+epoch 37 batch 0/204 loss 2.8961 mean_w 0.9926 7s
+epoch 37 batch 20/204 loss 1.8941 mean_w 0.9766 80s
+epoch 37 batch 40/204 loss 0.9519 mean_w 0.9992 154s
+epoch 37 batch 60/204 loss 1.4274 mean_w 0.9827 228s
+epoch 37 batch 80/204 loss 1.0690 mean_w 0.9997 302s
+epoch 37 batch 100/204 loss 3.1139 mean_w 0.9648 376s
+epoch 37 batch 120/204 loss 2.1973 mean_w 0.9992 450s
+epoch 37 batch 140/204 loss 1.4119 mean_w 0.9782 524s
+epoch 37 batch 160/204 loss 1.6294 mean_w 0.9875 598s
+epoch 37 batch 180/204 loss 1.4187 mean_w 0.9760 672s
+epoch 37 batch 200/204 loss 0.9231 mean_w 0.9979 745s
+{"epoch": 37, "train_loss": 1.4483616052597177, "val_loss": 0.12297812268926381, "val_iou": 0.5046185865066946, "val_sample_miou": 0.5034913027476036, "val_prec": 0.7554659972136671, "val_rec": 0.6044285410845821, "val_acc": 0.9778605536981062, "val_f1": 0.617968044751747, "epoch_sec": 854.9, "peak_vram_gib": 3.62, "saved": ""}
+epoch 38 batch 0/204 loss 1.1338 mean_w 0.9553 7s
+epoch 38 batch 20/204 loss 1.2059 mean_w 0.9918 80s
+epoch 38 batch 40/204 loss 1.6239 mean_w 0.9737 154s
+epoch 38 batch 60/204 loss 1.0013 mean_w 0.9918 228s
+epoch 38 batch 80/204 loss 1.0038 mean_w 0.9993 302s
+epoch 38 batch 100/204 loss 1.7727 mean_w 0.9974 375s
+epoch 38 batch 120/204 loss 1.1374 mean_w 0.9974 449s
+epoch 38 batch 140/204 loss 3.0785 mean_w 0.9746 523s
+epoch 38 batch 160/204 loss 1.0581 mean_w 0.9905 596s
+epoch 38 batch 180/204 loss 1.1203 mean_w 0.9999 670s
+epoch 38 batch 200/204 loss 1.1155 mean_w 0.9908 744s
+{"epoch": 38, "train_loss": 1.4127893867518972, "val_loss": 0.14850438126384027, "val_iou": 0.44954016423699533, "val_sample_miou": 0.45452631636131197, "val_prec": 0.7397353012453426, "val_rec": 0.5484806521880355, "val_acc": 0.9722204506397247, "val_f1": 0.5680115272037007, "epoch_sec": 852.3, "peak_vram_gib": 3.62, "saved": ""}
+epoch 39 batch 0/204 loss 0.9943 mean_w 0.9841 6s
+epoch 39 batch 20/204 loss 3.9420 mean_w 0.9898 80s
+epoch 39 batch 40/204 loss 1.2477 mean_w 0.9983 154s
+epoch 39 batch 60/204 loss 1.1620 mean_w 0.9998 227s
+epoch 39 batch 80/204 loss 1.9001 mean_w 0.9777 300s
+epoch 39 batch 100/204 loss 0.8950 mean_w 0.9945 373s
+epoch 39 batch 120/204 loss 0.9218 mean_w 0.9998 446s
+epoch 39 batch 140/204 loss 1.7500 mean_w 0.9684 518s
+epoch 39 batch 160/204 loss 2.3396 mean_w 0.9952 591s
+epoch 39 batch 180/204 loss 2.6360 mean_w 0.9561 664s
+epoch 39 batch 200/204 loss 1.6930 mean_w 0.9787 736s
+{"epoch": 39, "train_loss": 1.5165104402923117, "val_loss": 0.1469513350642625, "val_iou": 0.4866497395983474, "val_sample_miou": 0.47675573465678867, "val_prec": 0.7480714111165567, "val_rec": 0.6033122013534673, "val_acc": 0.9725163131952286, "val_f1": 0.6016628130085089, "epoch_sec": 844.7, "peak_vram_gib": 3.62, "saved": ""}
+epoch 40 batch 0/204 loss 1.1330 mean_w 0.9598 6s
+epoch 40 batch 20/204 loss 1.1389 mean_w 0.9868 79s
+epoch 40 batch 40/204 loss 1.1940 mean_w 0.9863 151s
+epoch 40 batch 60/204 loss 2.1822 mean_w 0.9522 223s
+epoch 40 batch 80/204 loss 1.3190 mean_w 0.9711 296s
+epoch 40 batch 100/204 loss 2.2388 mean_w 0.9703 369s
+epoch 40 batch 120/204 loss 1.7699 mean_w 0.9914 442s
+epoch 40 batch 140/204 loss 0.9749 mean_w 0.9706 514s
+epoch 40 batch 160/204 loss 0.8874 mean_w 0.9848 587s
+epoch 40 batch 180/204 loss 0.9342 mean_w 0.9955 661s
+epoch 40 batch 200/204 loss 1.0428 mean_w 0.9760 733s
+{"epoch": 40, "train_loss": 1.4245990347117186, "val_loss": 0.11972231917686506, "val_iou": 0.5203350537525363, "val_sample_miou": 0.5128491755608272, "val_prec": 0.7453207354489926, "val_rec": 0.6260423017506995, "val_acc": 0.9765392189676111, "val_f1": 0.6367087002991784, "epoch_sec": 842.6, "peak_vram_gib": 3.62, "saved": "best_val_miou"}
+epoch 41 batch 0/204 loss 1.2767 mean_w 0.9789 6s
+epoch 41 batch 20/204 loss 1.1694 mean_w 0.9853 79s
+epoch 41 batch 40/204 loss 1.3206 mean_w 0.9864 152s
+epoch 41 batch 60/204 loss 1.3846 mean_w 0.9602 224s
+epoch 41 batch 80/204 loss 1.4675 mean_w 0.9999 297s
+epoch 41 batch 100/204 loss 1.3375 mean_w 0.9624 370s
+epoch 41 batch 120/204 loss 2.2868 mean_w 0.9767 443s
+epoch 41 batch 140/204 loss 1.2194 mean_w 0.9990 516s
+epoch 41 batch 160/204 loss 1.7764 mean_w 0.9822 590s
+epoch 41 batch 180/204 loss 0.9801 mean_w 0.9840 665s
+epoch 41 batch 200/204 loss 1.2640 mean_w 0.9997 739s
+{"epoch": 41, "train_loss": 1.4212422698517055, "val_loss": 0.13387708878673782, "val_iou": 0.5055735279112757, "val_sample_miou": 0.4912015522996734, "val_prec": 0.7390600874258036, "val_rec": 0.6208270245300479, "val_acc": 0.975375774231824, "val_f1": 0.6232537382099756, "epoch_sec": 853.7, "peak_vram_gib": 3.62, "saved": ""}
+epoch 42 batch 0/204 loss 1.2074 mean_w 0.9910 6s
+epoch 42 batch 20/204 loss 1.5308 mean_w 0.9994 81s
+epoch 42 batch 40/204 loss 1.4160 mean_w 0.9705 155s
+epoch 42 batch 60/204 loss 1.2061 mean_w 0.9890 229s
+epoch 42 batch 80/204 loss 0.9422 mean_w 0.9910 303s
+epoch 42 batch 100/204 loss 1.3220 mean_w 0.9892 378s
+epoch 42 batch 120/204 loss 1.2941 mean_w 0.9975 452s
+epoch 42 batch 140/204 loss 1.4013 mean_w 0.9903 526s
+epoch 42 batch 160/204 loss 1.3871 mean_w 0.9849 600s
+epoch 42 batch 180/204 loss 1.2052 mean_w 0.9818 675s
+epoch 42 batch 200/204 loss 1.0384 mean_w 0.9965 749s
+{"epoch": 42, "train_loss": 1.365693790728555, "val_loss": 0.134840412746681, "val_iou": 0.4625725938240066, "val_sample_miou": 0.46654694467788915, "val_prec": 0.770258036188104, "val_rec": 0.5329813518434424, "val_acc": 0.9776311462575739, "val_f1": 0.5734597089732151, "epoch_sec": 864.2, "peak_vram_gib": 3.62, "saved": ""}
+epoch 43 batch 0/204 loss 1.6955 mean_w 0.9855 6s
+epoch 43 batch 20/204 loss 1.3132 mean_w 0.9777 80s
+epoch 43 batch 40/204 loss 0.8979 mean_w 0.9768 154s
+epoch 43 batch 60/204 loss 1.4499 mean_w 0.9827 229s
+epoch 43 batch 80/204 loss 1.3064 mean_w 0.9996 303s
+epoch 43 batch 100/204 loss 1.5541 mean_w 0.9773 377s
+epoch 43 batch 120/204 loss 3.1285 mean_w 0.9807 451s
+epoch 43 batch 140/204 loss 0.9216 mean_w 0.9842 525s
+epoch 43 batch 160/204 loss 1.6457 mean_w 0.9815 600s
+epoch 43 batch 180/204 loss 2.0868 mean_w 0.9562 674s
+epoch 43 batch 200/204 loss 1.2429 mean_w 0.9942 748s
+{"epoch": 43, "train_loss": 1.3862132011164052, "val_loss": 0.13255851744510105, "val_iou": 0.487062711247497, "val_sample_miou": 0.4844941055123155, "val_prec": 0.7470744570547884, "val_rec": 0.604239796965637, "val_acc": 0.973126229914752, "val_f1": 0.6003869155591185, "epoch_sec": 863.5, "peak_vram_gib": 3.62, "saved": ""}
+epoch 44 batch 0/204 loss 1.0299 mean_w 0.9866 7s
+epoch 44 batch 20/204 loss 1.2300 mean_w 0.9808 80s
+epoch 44 batch 40/204 loss 1.1457 mean_w 0.9839 155s
+epoch 44 batch 60/204 loss 1.6477 mean_w 0.9740 229s
+epoch 44 batch 80/204 loss 1.7331 mean_w 0.9783 303s
+epoch 44 batch 100/204 loss 1.1078 mean_w 0.9862 377s
+epoch 44 batch 120/204 loss 1.1496 mean_w 0.9993 451s
+epoch 44 batch 140/204 loss 1.5728 mean_w 0.9674 525s
+epoch 44 batch 160/204 loss 0.8818 mean_w 0.9994 599s
+epoch 44 batch 180/204 loss 1.1255 mean_w 0.9839 673s
+epoch 44 batch 200/204 loss 1.2351 mean_w 0.9875 748s
+{"epoch": 44, "train_loss": 1.3627805609036894, "val_loss": 0.1436810555261962, "val_iou": 0.5105294320409567, "val_sample_miou": 0.5077868077327294, "val_prec": 0.7445879226169464, "val_rec": 0.6388838389856656, "val_acc": 0.9763042317195372, "val_f1": 0.6283457027483647, "epoch_sec": 861.6, "peak_vram_gib": 3.62, "saved": ""}
+epoch 45 batch 0/204 loss 1.0267 mean_w 0.9760 6s
+epoch 45 batch 20/204 loss 1.2400 mean_w 0.9716 80s
+epoch 45 batch 40/204 loss 1.1170 mean_w 0.9924 154s
+epoch 45 batch 60/204 loss 3.1491 mean_w 0.9930 229s
+epoch 45 batch 80/204 loss 1.0006 mean_w 0.9996 303s
+epoch 45 batch 100/204 loss 1.0060 mean_w 0.9762 377s
+epoch 45 batch 120/204 loss 1.5816 mean_w 0.9667 451s
+epoch 45 batch 140/204 loss 0.9297 mean_w 0.9982 526s
+epoch 45 batch 160/204 loss 2.2119 mean_w 0.9924 600s
+epoch 45 batch 180/204 loss 1.0875 mean_w 0.9962 674s
+epoch 45 batch 200/204 loss 1.1550 mean_w 0.9999 749s
+{"epoch": 45, "train_loss": 1.3059643280199345, "val_loss": 0.13472669828810135, "val_iou": 0.505295408974317, "val_sample_miou": 0.4932811017129647, "val_prec": 0.8018422269008376, "val_rec": 0.6115929524160244, "val_acc": 0.9750802774320949, "val_f1": 0.6207379327070984, "epoch_sec": 863.1, "peak_vram_gib": 3.62, "saved": ""}
+epoch 46 batch 0/204 loss 1.3781 mean_w 0.9509 6s
+epoch 46 batch 20/204 loss 1.2176 mean_w 0.9587 79s
+epoch 46 batch 40/204 loss 1.1307 mean_w 0.9997 151s
+epoch 46 batch 60/204 loss 1.8387 mean_w 0.9613 220s
+epoch 46 batch 80/204 loss 1.2672 mean_w 0.9847 290s
+epoch 46 batch 100/204 loss 1.0608 mean_w 0.9775 359s
+epoch 46 batch 120/204 loss 1.5451 mean_w 0.9596 428s
+epoch 46 batch 140/204 loss 0.8938 mean_w 0.9966 497s
+epoch 46 batch 160/204 loss 2.5341 mean_w 0.9585 566s
+epoch 46 batch 180/204 loss 1.4706 mean_w 0.9689 635s
+epoch 46 batch 200/204 loss 0.9912 mean_w 0.9841 704s
+{"epoch": 46, "train_loss": 1.3613973771970647, "val_loss": 0.12403563955872828, "val_iou": 0.5002708677414127, "val_sample_miou": 0.4825187804346139, "val_prec": 0.7375548840923742, "val_rec": 0.6318533216306771, "val_acc": 0.9734034497629512, "val_f1": 0.6191317373463376, "epoch_sec": 816.0, "peak_vram_gib": 3.62, "saved": ""}
+epoch 47 batch 0/204 loss 1.4234 mean_w 0.9776 6s
+epoch 47 batch 20/204 loss 1.1368 mean_w 0.9956 77s
+epoch 47 batch 40/204 loss 1.6045 mean_w 0.9595 147s
+epoch 47 batch 60/204 loss 1.7085 mean_w 0.9994 217s
+epoch 47 batch 80/204 loss 1.4068 mean_w 0.9646 287s
+epoch 47 batch 100/204 loss 1.2654 mean_w 0.9830 356s
+epoch 47 batch 120/204 loss 1.1929 mean_w 0.9725 426s
+epoch 47 batch 140/204 loss 2.6455 mean_w 0.9014 496s
+epoch 47 batch 160/204 loss 0.8604 mean_w 0.9969 566s
+epoch 47 batch 180/204 loss 3.7408 mean_w 0.9717 636s
+epoch 47 batch 200/204 loss 1.5892 mean_w 0.9726 706s
+{"epoch": 47, "train_loss": 1.3387677653090042, "val_loss": 0.14243835195851384, "val_iou": 0.46877914443823765, "val_sample_miou": 0.4587411399936927, "val_prec": 0.7423456287519499, "val_rec": 0.5805560096738521, "val_acc": 0.9720377461476759, "val_f1": 0.5827206720344045, "epoch_sec": 821.3, "peak_vram_gib": 3.62, "saved": ""}
+epoch 48 batch 0/204 loss 1.1210 mean_w 0.9719 6s
+epoch 48 batch 20/204 loss 1.0809 mean_w 0.9862 72s
+epoch 48 batch 40/204 loss 2.0495 mean_w 0.9995 137s
+epoch 48 batch 60/204 loss 1.0179 mean_w 0.9990 202s
+epoch 48 batch 80/204 loss 1.1178 mean_w 0.9998 268s
+epoch 48 batch 100/204 loss 1.2722 mean_w 0.9760 333s
+epoch 48 batch 120/204 loss 0.8337 mean_w 0.9984 399s
+epoch 48 batch 140/204 loss 1.2567 mean_w 0.9997 470s
+epoch 48 batch 160/204 loss 1.4655 mean_w 0.9495 542s
+epoch 48 batch 180/204 loss 0.9645 mean_w 0.9991 613s
+epoch 48 batch 200/204 loss 0.8709 mean_w 0.9930 685s
+{"epoch": 48, "train_loss": 1.3220030662475848, "val_loss": 0.14641704251698684, "val_iou": 0.4640750592489811, "val_sample_miou": 0.4642940238686296, "val_prec": 0.6939704052426598, "val_rec": 0.6188660609027878, "val_acc": 0.962805914607915, "val_f1": 0.5804775340313261, "epoch_sec": 799.5, "peak_vram_gib": 3.62, "saved": ""}
+epoch 49 batch 0/204 loss 1.0689 mean_w 0.9849 6s
+epoch 49 batch 20/204 loss 1.2545 mean_w 0.9429 77s
+epoch 49 batch 40/204 loss 1.1850 mean_w 0.9725 148s
+epoch 49 batch 60/204 loss 1.2573 mean_w 0.9950 220s
+epoch 49 batch 80/204 loss 1.5856 mean_w 0.9621 291s
+epoch 49 batch 100/204 loss 0.9864 mean_w 0.9952 362s
+epoch 49 batch 120/204 loss 0.9710 mean_w 0.9819 433s
+epoch 49 batch 140/204 loss 1.0148 mean_w 0.9999 505s
+epoch 49 batch 160/204 loss 1.4226 mean_w 0.9884 579s
+epoch 49 batch 180/204 loss 1.3852 mean_w 0.9997 655s
+epoch 49 batch 200/204 loss 0.9781 mean_w 0.9906 731s
+{"epoch": 49, "train_loss": 1.2991784961492407, "val_loss": 0.16037370603060647, "val_iou": 0.5034667977703396, "val_sample_miou": 0.4979068711042782, "val_prec": 0.677810001864352, "val_rec": 0.6599737350320951, "val_acc": 0.9663849960673939, "val_f1": 0.6244058906608685, "epoch_sec": 846.2, "peak_vram_gib": 3.62, "saved": ""}
+{"best_val_loss": 0.10787767574947793, "best_val_iou": 0.5203350537525363, "train_hours": 6.059, "finished": "2026-10-21T23:44:57"}
+
+===== 2026-10-21 23:45:04 EXIT 0

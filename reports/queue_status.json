@@ -1,0 +1,311 @@
+{
+ "events": [
+  "[2026-10-17 22:34:53] queue runner started (pid 17008), 12 jobs",
+  "[2026-10-17 22:34:53] wait_E0IN: waiting for experiments/E0IN_P_pidnet_s_seed42/summary.json",
+  "[2026-10-17 23:44:54] wait_E0IN: experiments/E0IN_P_pidnet_s_seed42/summary.json present",
+  "[2026-10-17 23:46:24] eval_E0IN: locked test evaluation done -> S1c_E0IN.json",
+  "[2026-10-17 23:46:25] train_E0IN_m3: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-18 06:48:02] train_E0IN_m3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-18 06:48:02] queue paused; runner exits",
+  "[2026-10-18 07:18:07] queue runner started (pid 19392), 12 jobs",
+  "[2026-10-18 07:18:07] train_E0IN_m3: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-18 07:21:51] queue runner started (pid 12124), 12 jobs",
+  "[2026-10-18 07:21:51] train_E0IN_m3: start attempt 0 (resume)",
+  "[2026-10-18 07:33:21] train_E0IN_m3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-18 07:33:21] queue paused; runner exits",
+  "[2026-10-18 07:34:27] queue runner started (pid 20788), 21 jobs",
+  "[2026-10-18 07:34:27] train_E0IN_m3: start attempt 0 (resume)",
+  "[2026-10-18 09:35:32] train_E0IN_m3: training finished OK",
+  "[2026-10-18 09:36:57] eval_E0IN_m3: locked test evaluation done -> S2_E0IN_m3.json",
+  "[2026-10-18 09:36:57] train_SegFormerB2: start attempt 0 (resume)",
+  "[2026-10-18 13:18:35] train_SegFormerB2: training finished OK",
+  "[2026-10-18 13:19:13] eval_SegFormerB2: locked test evaluation done -> S2_SegFormerB2.json",
+  "[2026-10-18 13:19:13] train_DSA_m3: start attempt 0 (resume)",
+  "[2026-10-18 16:32:38] train_DSA_m3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-18 16:32:38] queue paused; runner exits",
+  "[2026-10-19 15:10:05] queue runner started (pid 18764), 22 jobs",
+  "[2026-10-19 15:10:05] train_DSA_m3: start attempt 0 (resume)",
+  "[2026-10-19 20:46:31] train_DSA_m3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-19 20:46:31] queue paused; runner exits",
+  "[2026-10-19 22:58:36] queue runner started (pid 19372), 22 jobs",
+  "[2026-10-19 22:58:36] train_DSA_m3: start attempt 0 (resume)",
+  "[2026-10-20 01:37:21] train_DSA_m3: training finished OK",
+  "[2026-10-20 01:39:13] eval_DSA_m3: locked test evaluation done -> S2_DSA_m3.json",
+  "[2026-10-20 01:39:13] train_BRRC_E1a: start attempt 0 (resume)",
+  "[2026-10-20 06:19:37] train_BRRC_E1a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-20 06:19:37] queue paused; runner exits",
+  "[2026-10-20 14:36:06] queue runner started (pid 2080), 22 jobs",
+  "[2026-10-20 14:36:06] train_BRRC_E1a: start attempt 0 (resume)",
+  "[2026-10-20 14:36:40] train_BRRC_E1a: CRASH exit 1073807364 (attempt 1/3); log tail saved",
+  "[2026-10-20 23:55:56] queue runner started (pid 26752), 22 jobs",
+  "[2026-10-20 23:55:56] train_BRRC_E1a: start attempt 1 (resume)",
+  "[2026-10-21 00:44:40] train_BRRC_E1a: CRASH exit 1073807364 (attempt 2/3); log tail saved",
+  "[2026-10-21 02:12:00] train_BRRC_E1a: exits 1073807364 (0x40010004) at 2026-10-20 14:36:40 and 2026-10-21 00:44:40 were host shutdowns/restarts (last boot 00:44:58), not training failures; retry counter reset (manual note)",
+  "[2026-10-21 02:10:23] queue runner started (pid 23364), 22 jobs",
+  "[2026-10-21 02:10:23] train_BRRC_E1a: start attempt 0 (resume)",
+  "[2026-10-21 07:20:47] train_BRRC_E1a: training finished OK",
+  "[2026-10-21 07:20:48] train_BRRC_E1b: start attempt 0 (resume)",
+  "[2026-10-21 10:07:49] train_BRRC_E1b: stopped (exit 1073807364) while QUEUE_PAUSE set -> paused",
+  "[2026-10-21 10:07:49] queue paused; runner exits",
+  "[2026-10-21 11:22:54] queue runner started (pid 11744), 22 jobs",
+  "[2026-10-21 11:22:54] train_BRRC_E1b: start attempt 0 (resume)",
+  "[2026-10-21 13:03:58] train_BRRC_E1b: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-21 13:03:58] queue paused; runner exits",
+  "[2026-10-21 15:25:42] queue runner started (pid 11312), 22 jobs",
+  "[2026-10-21 15:25:42] train_BRRC_E1b: start attempt 0 (resume)",
+  "[2026-10-21 16:15:16] train_BRRC_E1b: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-21 16:15:16] queue paused; runner exits",
+  "[2026-10-21 17:41:16] queue runner started (pid 3292), 22 jobs",
+  "[2026-10-21 17:41:16] train_BRRC_E1b: start attempt 0 (resume)",
+  "[2026-10-21 23:45:04] train_BRRC_E1b: training finished OK",
+  "[2026-10-21 23:45:05] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-21 23:53:36] train_BRRC_E2a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-21 23:53:36] queue paused; runner exits",
+  "[2026-10-22 05:48:25] queue runner started (pid 36908), 22 jobs",
+  "[2026-10-22 05:48:25] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 05:54:51] train_BRRC_E2a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-22 05:54:51] queue paused; runner exits",
+  "[2026-10-22 05:57:40] queue runner started (pid 30912), 22 jobs",
+  "[2026-10-22 05:57:40] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 13:09:54] train_BRRC_E2a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-22 13:09:54] queue paused; runner exits",
+  "[2026-10-22 15:42:19] queue runner started (pid 22124), 22 jobs",
+  "[2026-10-22 15:42:19] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 16:32:54] train_BRRC_E2a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-22 16:32:54] queue paused; runner exits",
+  "[2026-10-22 18:00:42] queue runner started (pid 28556), 22 jobs",
+  "[2026-10-22 18:00:42] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 18:13:23] train_BRRC_E2a: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-22 18:13:23] queue paused; runner exits",
+  "[2026-10-22 18:25:26] queue runner started (pid 37112), 22 jobs",
+  "[2026-10-22 18:25:26] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 19:17:33] train_BRRC_E2a: stopped (exit 1073807364) while QUEUE_PAUSE set -> paused",
+  "[2026-10-22 19:17:33] queue paused; runner exits",
+  "[2026-10-22 21:21:57] queue runner started (pid 24116), 22 jobs",
+  "[2026-10-22 21:21:57] train_BRRC_E2a: start attempt 0 (resume)",
+  "[2026-10-22 21:57:58] train_BRRC_E2a: training finished OK",
+  "[2026-10-22 21:57:58] train_BRRC_E2b: start attempt 0 (resume)",
+  "[2026-10-23 06:21:26] train_BRRC_E2b: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 06:21:26] queue paused; runner exits",
+  "[2026-10-23 07:10:04] queue runner started (pid 12752), 22 jobs",
+  "[2026-10-23 07:10:04] train_BRRC_E2b: start attempt 0 (resume)",
+  "[2026-10-23 07:11:17] train_BRRC_E2b: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 07:11:17] queue paused; runner exits",
+  "[2026-10-23 09:56:31] queue runner started (pid 9832), 22 jobs",
+  "[2026-10-23 09:56:31] train_BRRC_E2b: start attempt 0 (resume)",
+  "[2026-10-23 11:02:57] train_BRRC_E2b: training finished OK",
+  "[2026-10-23 11:02:58] train_Mask2Former: paused by QUEUE_PAUSE flag",
+  "[2026-10-23 11:02:58] queue paused; runner exits",
+  "[2026-10-23 14:24:30] queue runner started (pid 2672), 22 jobs",
+  "[2026-10-23 14:24:30] train_Mask2Former: start attempt 0 (resume)",
+  "[2026-10-23 15:26:13] train_Mask2Former: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 15:26:13] queue paused; runner exits",
+  "[2026-10-23 16:32:42] queue runner started (pid 13196), 22 jobs",
+  "[2026-10-23 16:32:42] train_Mask2Former: start attempt 0 (resume)",
+  "[2026-10-23 17:11:23] train_Mask2Former: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 17:11:23] queue paused; runner exits",
+  "[2026-10-23 20:50:58] queue runner started (pid 16568), 22 jobs",
+  "[2026-10-23 20:50:58] train_Mask2Former: start attempt 0 (resume)",
+  "[2026-10-23 21:09:18] train_Mask2Former: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 21:09:18] queue paused; runner exits",
+  "[2026-10-23 22:31:00] queue runner started (pid 20920), 22 jobs",
+  "[2026-10-23 22:31:00] train_Mask2Former: start attempt 0 (resume)",
+  "[2026-10-23 22:41:58] train_Mask2Former: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-23 22:41:58] queue paused; runner exits",
+  "[2026-10-24 00:56:18] queue runner started (pid 23964), 22 jobs",
+  "[2026-10-24 00:56:18] train_Mask2Former: start attempt 0 (resume)",
+  "[2026-10-24 04:29:57] train_Mask2Former: training finished OK",
+  "[2026-10-24 04:30:44] eval_Mask2Former: locked test evaluation done -> S2_Mask2FormerSwinT.json",
+  "[2026-10-24 04:30:45] train_FoSp: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-24 11:31:50] train_FoSp: stopped (exit 1073807364) while QUEUE_PAUSE set -> paused",
+  "[2026-10-24 11:31:50] queue paused; runner exits",
+  "[2026-10-24 21:59:45] queue runner started (pid 13832), 22 jobs",
+  "[2026-10-24 21:59:45] train_FoSp: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-24 22:02:29] train_FoSp: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-24 22:02:29] queue paused; runner exits",
+  "[2026-10-24 22:03:57] queue runner started (pid 10780), 22 jobs",
+  "[2026-10-24 22:03:57] train_FoSp: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-25 14:07:37] train_FoSp: training finished OK",
+  "[2026-10-25 14:08:34] eval_FoSp: locked test evaluation done -> S2_FoSp.json",
+  "[2026-10-25 14:08:34] train_BRRC_E3: select BR_RHO -> BRRC_E1b_rho0.25_P_pidnet_s_seed42 (0.5203); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363}",
+  "[2026-10-25 14:08:34] train_BRRC_E3: select RC_LAM -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759}",
+  "[2026-10-25 14:08:34] train_BRRC_E3: start attempt 0 (resume)",
+  "[2026-10-25 20:19:48] train_BRRC_E3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-25 20:19:48] queue paused; runner exits",
+  "[2026-10-26 05:50:52] queue runner started (pid 31880), 22 jobs",
+  "[2026-10-26 05:50:52] train_BRRC_E3: select BR_RHO -> BRRC_E1b_rho0.25_P_pidnet_s_seed42 (0.5203); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363}",
+  "[2026-10-26 05:50:52] train_BRRC_E3: select RC_LAM -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759}",
+  "[2026-10-26 05:50:52] train_BRRC_E3: start attempt 0 (resume)",
+  "[2026-10-26 09:49:12] train_BRRC_E3: training finished OK",
+  "[2026-10-26 09:49:12] train_E0IN_m3_seed7: start attempt 0 (resume)",
+  "[2026-10-26 12:50:35] train_E0IN_m3_seed7: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-26 12:50:35] queue paused; runner exits",
+  "[2026-10-26 16:25:31] queue runner started (pid 7272), 22 jobs",
+  "[2026-10-26 16:25:31] train_E0IN_m3_seed7: start attempt 0 (resume)",
+  "[2026-10-26 22:18:51] train_E0IN_m3_seed7: training finished OK",
+  "[2026-10-26 22:18:52] train_E0IN_m3_seed2026: start attempt 0 (resume)",
+  "[2026-10-27 06:24:38] train_E0IN_m3_seed2026: stopped by host shutdown/restart (exit 0x40010004); not counted as a crash",
+  "[2026-10-27 06:24:38] queue paused; runner exits",
+  "[2026-10-28 11:58:50] queue runner started (pid 9676), 22 jobs",
+  "[2026-10-28 11:58:50] train_E0IN_m3_seed2026: start attempt 0 (resume)",
+  "[2026-10-28 13:07:01] train_E0IN_m3_seed2026: training finished OK",
+  "[2026-10-28 13:07:01] train_BRRC_best_seed7: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-28 13:07:01] train_BRRC_best_seed7: start attempt 0 (resume)",
+  "[2026-10-28 14:55:05] train_BRRC_best_seed7: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-28 14:55:05] queue paused; runner exits",
+  "[2026-10-29 00:35:17] queue runner started (pid 28828), 22 jobs",
+  "[2026-10-29 00:35:17] train_BRRC_best_seed7: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-29 00:35:17] train_BRRC_best_seed7: start attempt 0 (resume)",
+  "[2026-10-29 01:42:25] train_BRRC_best_seed7: stopped (exit 1073807364) while QUEUE_PAUSE set -> paused",
+  "[2026-10-29 01:42:25] queue paused; runner exits",
+  "[2026-10-29 01:50:45] queue runner started (pid 20352), 22 jobs",
+  "[2026-10-29 01:50:45] train_BRRC_best_seed7: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-29 01:50:45] train_BRRC_best_seed7: start attempt 0 (resume)",
+  "[2026-10-29 08:43:39] train_BRRC_best_seed7: training finished OK",
+  "[2026-10-29 08:43:39] train_BRRC_best_seed2026: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-29 08:43:39] train_BRRC_best_seed2026: start attempt 0 (resume)",
+  "[2026-10-29 13:42:26] train_BRRC_best_seed2026: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-29 13:42:26] queue paused; runner exits",
+  "[2026-10-29 21:43:08] queue runner started (pid 32024), 22 jobs",
+  "[2026-10-29 21:43:08] train_BRRC_best_seed2026: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-29 21:43:08] train_BRRC_best_seed2026: start attempt 0 (resume)",
+  "[2026-10-29 22:39:39] train_BRRC_best_seed2026: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-29 22:39:39] queue paused; runner exits",
+  "[2026-10-29 23:24:16] queue runner started (pid 36852), 22 jobs",
+  "[2026-10-29 23:24:16] train_BRRC_best_seed2026: select BEST -> BRRC_E2b_lam5_P_pidnet_s_seed42 (0.5867); candidates {'BRRC_E1a_rho0.10_P_pidnet_s_seed42': 0.5065302108837799, 'BRRC_E1b_rho0.25_P_pidnet_s_seed42': 0.5203350537525363, 'BRRC_E2a_lam1_P_pidnet_s_seed42': 0.5532480133697391, 'BRRC_E2b_lam5_P_pidnet_s_seed42': 0.5867090684107759, 'BRRC_E3_best_P_pidnet_s_seed42': 0.5605093181471933}",
+  "[2026-10-29 23:24:16] train_BRRC_best_seed2026: start attempt 0 (resume)",
+  "[2026-10-30 02:47:07] train_BRRC_best_seed2026: training finished OK",
+  "[2026-10-30 02:58:44] eval_FINAL: locked test evaluation done -> FINAL_BRRC.json",
+  "[2026-10-30 02:58:44] queue finished",
+  "[2026-10-30 07:45:53] queue runner started (pid 12836), 22 jobs",
+  "[2026-10-30 07:45:53] queue finished",
+  "[2026-10-30 08:38:24] queue runner started (pid 13896), 23 jobs",
+  "[2026-10-30 08:38:24] train_FoSp_SmokeSeg: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-30 08:44:46] train_FoSp_SmokeSeg: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-30 08:44:46] queue paused; runner exits",
+  "[2026-10-30 08:44:56] queue runner started (pid 13960), 24 jobs",
+  "[2026-10-30 08:44:56] train_FoSp_SmokeSeg: start attempt 0 (fresh/auto-resume)",
+  "[2026-10-30 09:19:40] train_FoSp_SmokeSeg: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
+  "[2026-10-30 09:19:40] queue paused; runner exits"
+ ],
+ "jobs": {
+  "wait_E0IN": {
+   "status": "done",
+   "attempts": 0
+  },
+  "eval_E0IN": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_E0IN_m3": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_E0IN_m3": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_SegFormerB2": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_SegFormerB2": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_DSA_m3": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_DSA_m3": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_BRRC_E1a": {
+   "status": "trained",
+   "attempts": 0,
+   "errors": [],
+   "host_shutdown_exits": [
+    {
+     "time": "2026-10-20 14:36:40",
+     "exit": 1073807364,
+     "tail": "  \"rc_alpha\": 0.3,\n  \"rc_beta\": 0.7,\n  \"max_vram_gb\": 5.0,\n  \"cpu_threads\": 2,\n  \"seed\": 42,\n  \"max_train_batches\": 0,\n  \"max_val_batches\": 0,\n  \"out_root\": \"D:\\\\wildfire_research\\\\experiments\"\n },\n \"repo_commit\": \"2382c295ff3e6185d9b3ae82cfb200f8d23d8fa6\",\n \"project_commit\": \"d5cd5573e9a5cc60581707119413928f8512d6e2-dirty\",\n \"manifest_sha256\": \"1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708\",\n \"n_train\": 3252,\n \"n_valid\": 701,\n \"torch\": \"2.4.1+cu118\",\n \"cuda\": \"11.8\",\n \"cudnn\": 90100,\n \"gpu\": \"NVIDIA GeForce RTX 3050 6GB Laptop GPU\",\n \"started\": \"2026-10-20T14:36:14\",\n \"init_imagenet_sha256\": \"d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231\",\n \"config_sha256\": \"08ad9d12e49bd35f2ac87779fdcf5a8faff111c15ed28bb6c7f9d383ceff74eb\"\n}\nepoch 22 batch 0/204 loss 1.4114 mean_w 0.9733 17s\n\n===== 2026-10-20 14:36:40 EXIT 1073807364"
+    },
+    {
+     "time": "2026-10-21 00:44:40",
+     "exit": 1073807364,
+     "tail": "epoch 23 batch 200/204 loss 2.1687 mean_w 0.9888 696s\n{\"epoch\": 23, \"train_loss\": 1.7199886027066147, \"val_loss\": 0.12385506819489157, \"val_iou\": 0.47578338299750944, \"val_sample_miou\": 0.47367590094306894, \"val_prec\": 0.6750414299736307, \"val_rec\": 0.6608075902543284, \"val_acc\": 0.9682426113973964, \"val_f1\": 0.5985271034508266, \"epoch_sec\": 796.8, \"peak_vram_gib\": 3.62, \"saved\": \"\"}\nepoch 24 batch 0/204 loss 1.4947 mean_w 0.9965 6s\nepoch 24 batch 20/204 loss 1.4467 mean_w 0.9796 71s\nepoch 24 batch 40/204 loss 0.8905 mean_w 0.9962 136s\nepoch 24 batch 60/204 loss 1.6810 mean_w 0.9997 201s\nepoch 24 batch 80/204 loss 1.7141 mean_w 0.9702 266s\nepoch 24 batch 100/204 loss 1.4061 mean_w 0.9892 331s\nepoch 24 batch 120/204 loss 2.6011 mean_w 0.9998 395s\nepoch 24 batch 140/204 loss 1.6086 mean_w 0.9994 460s\nepoch 24 batch 160/204 loss 1.3863 mean_w 0.9938 525s\nepoch 24 batch 180/204 loss 1.2240 mean_w 0.9776 590s\nepoch 24 batch 200/204 loss 1.5132 mean_w 0.9896 655s\n{\"epoch\": 24, \"train_loss\": 1.7476120242008977, \"val_loss\": 0.1672046404194341, \"val_iou\": 0.45915116717250465, \"val_sample_miou\": 0.4577754156766291, \"val_prec\": 0.7873551235957579, \"val_rec\": 0.5469243820288366, \"val_acc\": 0.9751134961843491, \"val_f1\": 0.5673211008185965, \"epoch_sec\": 756.1, \"peak_vram_gib\": 3.62, \"saved\": \"\"}\nepoch 25 batch 0/204 loss 1.3171 mean_w 0.9641 6s\nepoch 25 batch 20/204 loss 2.3582 mean_w 0.9986 71s\nepoch 25 batch 40/204 loss 2.3228 mean_w 0.9373 136s\nepoch 25 batch 60/204 loss 1.0478 mean_w 0.9808 201s\nepoch 25 batch 80/204 loss 1.2760 mean_w 0.9579 266s\nepoch 25 batch 100/204 loss 1.4440 mean_w 0.9994 331s\nepoch 25 batch 120/204 loss 1.8569 mean_w 0.9791 396s\nepoch 25 batch 140/204 loss 1.1973 mean_w 0.9992 462s\nepoch 25 batch 160/204 loss 1.2186 mean_w 0.9917 529s\n\n===== 2026-10-21 00:44:40 EXIT 1073807364"
+    }
+   ]
+  },
+  "train_BRRC_E1b": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_BRRC_E2a": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_BRRC_E2b": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_Mask2Former": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_Mask2Former": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_FoSp": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_FoSp": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_BRRC_E3": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_E0IN_m3_seed7": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_E0IN_m3_seed2026": {
+   "status": "trained",
+   "attempts": 0,
+   "host_shutdown_exits": [
+    {
+     "time": "2026-10-27 06:24:38",
+     "exit": 1073807364
+    }
+   ]
+  },
+  "train_BRRC_best_seed7": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "train_BRRC_best_seed2026": {
+   "status": "trained",
+   "attempts": 0
+  },
+  "eval_FINAL": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_FoSp_SmokeSeg": {
+   "status": "paused",
+   "attempts": 0
+  }
+ },
+ "runner_pid": 13960,
+ "updated": "2026-10-30 09:19:40",
+ "pending": [
+  "train_FoSp_SmokeSeg",
+  "test_FoSp_SmokeSeg"
+ ],
+ "current_exp": null
+}

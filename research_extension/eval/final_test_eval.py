@@ -18,8 +18,8 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "repro"))
 from common import REPO, ROOT, git_commit, sha256_file  # noqa: E402
-from evaluator_core import (build_model, chdir_repo, evaluate_model, evaluate_predictor,  # noqa: E402
-                            evaluate_sam_vs_manual, make_dataset)
+from evaluator_core import (build_model, chdir_repo, evaluate_model, evaluate_model_thresholds,  # noqa: E402
+                            evaluate_predictor, evaluate_sam_vs_manual, make_dataset)
 
 CODE_FILES = {
     "evaluator_core": HERE / "evaluator_core.py",
@@ -83,12 +83,14 @@ def main():
             if m.get("kind", "pidnet") == "pidnet":
                 fm = build_model(m["size"], m["checkpoint"], a.device)
                 entry["models"][m["name"]] = evaluate_model(fm, ds, args, a.device, m["name"])
+                if m.get("thresholds"):
+                    entry["models"][m["name"]].update(evaluate_model_thresholds(fm, ds, a.device, m["thresholds"]))
                 del fm
             else:
                 sys.path.insert(0, str(HERE.parent / "compare"))
                 from predictors import make_predictor
                 predict, n_params = make_predictor(m, a.device)
-                res = evaluate_predictor(predict, ds, tuple(m.get("thresholds", [0.5])))
+                res = evaluate_predictor(predict, ds, tuple(m.get("thresholds", [0.5])), m.get("np_seed"))
                 res["n_trainable_params"] = n_params
                 entry["models"][m["name"]] = res
                 del predict

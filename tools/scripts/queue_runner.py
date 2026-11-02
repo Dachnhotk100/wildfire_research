@@ -57,6 +57,8 @@ def report_and_commit(msg):
     env = dict(os.environ)
     subprocess.run([str(PY["docs"]), "-I", str(ROOT / "tools" / "scripts" / "status_report.py")],
                    cwd=ROOT, env=env, creationflags=BELOW_NORMAL)
+    if not (GIT.exists() and (ROOT / ".git").exists()):   # portable copy without git: reports are still written
+        return
     subprocess.run([str(GIT), "add", "-A"], cwd=ROOT, capture_output=True)
     subprocess.run([str(GIT), "commit", "-q", "-m", f"[queue] {msg}"], cwd=ROOT, capture_output=True)
 
@@ -267,6 +269,26 @@ def do_eval(st, job):
     return "ok"
 
 
+def do_script(st, job):
+    """One-shot script (e.g. a self-locking test evaluator): done when job['done_file'] exists; never retried."""
+    js = st["jobs"].setdefault(job["id"], {"status": "pending", "attempts": 0})
+    if (ROOT / job["done_file"]).exists():
+        js["status"] = "done"
+        return "ok"
+    log = ROOT / job["log"]
+    log.parent.mkdir(parents=True, exist_ok=True)
+    code = run([PY[job.get("env", "cmp")], *[ROOT / job["cmd"][0], *job["cmd"][1:]]], log)
+    if code != 0 or not (ROOT / job["done_file"]).exists():
+        js["status"] = "FAILED"
+        js.setdefault("errors", []).append({"time": now(), "exit": code, "tail": tail(log)})
+        event(st, f"{job['id']}: FAILED (exit {code}); not re-run automatically")
+        return "failed"
+    js["status"] = "done"
+    event(st, f"{job['id']}: done -> {job['done_file']}")
+    report_and_commit(f"{job['id']} done")
+    return "ok"
+
+
 def main():
     st = load_status()
     st["runner_pid"] = os.getpid()
@@ -299,6 +321,12 @@ def main():
                 event(st, f"{job['id']}: skipped, prerequisite file {needs[4:]} missing")
                 continue
             r = do_eval(st, job)
+        elif job["kind"] == "script":
+            if needs and st["jobs"].get(needs, {}).get("status") not in ("trained", "done"):
+                js["status"] = "skipped"
+                event(st, f"{job['id']}: skipped because prerequisite {needs} did not succeed")
+                continue
+            r = do_script(st, job)
         else:
             if train_done(job):
                 js["status"] = "trained"

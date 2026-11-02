@@ -1,0 +1,14 @@
+﻿python.exe : Traceback (most recent call last):
+At line:1 char:452
++ ... { "=== $l"; & $py -W ignore research_extension\eval\final_test_eval.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "research_extension\eval\final_test_eval.py", line 90, in <module>
+    main()
+  File "research_extension\eval\final_test_eval.py", line 70, in main
+    results = {"lock_id": lock["lock_id"], "lock_sha256": sha256_file(lock_path),
+  File "D:\wildfire_research\research_extension\repro\common.py", line 46, in sha256_file
+    with open(path, "rb") as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'reports\\locks\\S1b_E0.json'

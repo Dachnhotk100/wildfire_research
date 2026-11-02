@@ -52,6 +52,8 @@ def main():
             entry["config"], entry["config_sha256"] = cfgp, sha256_file(cfgp)
         if d.get("thresholds"):
             entry["thresholds"] = [float(t) for t in d["thresholds"].split(";")]
+        if d.get("np_seed"):
+            entry["np_seed"] = int(d["np_seed"])
         models.append(entry)
     test_sets = {k: str((ROOT / v).resolve()) for k, v in (t.split("=", 1) for t in a.test_set)}
     manifests = {}

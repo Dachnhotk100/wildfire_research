@@ -1,0 +1,1279 @@
+
+===== 2026-10-30 08:38:24 START D:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config D:/wildfire_research/configs/fosp_SmokeSeg.py --seed 2077 --max-vram-gb 5 --cpu-threads 2
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-10-30 08:38:26,751 - mmseg - INFO - OpenCV num_threads is `16
+2026-10-30 08:38:26,751 - mmseg - INFO - OMP num threads is 2
+2026-10-30 08:38:26,751 - mmseg - INFO - MKL num threads is 2
+2026-10-30 08:38:29,413 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: win32
+Python: 3.8.20 (default, Oct  2 2024, 15:21:04) [MSC v.1929 64 bit (AMD64)]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1
+NVCC: Cuda compilation tools, release 12.1, V12.1.66
+MSVC: Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36256 for x64
+GCC: n/a
+PyTorch: 2.4.1+cu118
+PyTorch compiling details: PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 192930154
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2.1-Product Build 20240722 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.4.2 (Git Hash 1137e04ec0b5251ca2b4400a4fd3c667ce843d67)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX512
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 90.1
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=9.1.0, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /Zc:__cplusplus /bigobj /FS /utf-8 -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=2.4.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=OFF, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+TorchVision: 0.19.1+cu118
+OpenCV: 4.10.0
+MMCV: 1.6.2
+MMCV Compiler: n/a
+MMCV CUDA Compiler: n/a
+MMSegmentation: 0.27.0+unknown
+------------------------------------------------------------
+
+2026-10-30 08:38:29,413 - mmseg - INFO - Distributed training: False
+2026-10-30 08:38:29,523 - mmseg - INFO - Config:
+CUM = 3
+MICRO = 2
+norm_cfg = dict(type='BN', requires_grad=True)
+model = dict(
+    type='EncoderDecoderFOSP',
+    pretrained=
+    'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth',
+    backbone=dict(
+        type='MixVisionTransformer',
+        in_channels=3,
+        embed_dims=64,
+        num_stages=4,
+        num_layers=[3, 4, 18, 3],
+        num_heads=[1, 2, 5, 8],
+        patch_sizes=[7, 3, 3, 3],
+        sr_ratios=[8, 4, 2, 1],
+        out_indices=(0, 1, 2, 3),
+        mlp_ratio=4,
+        qkv_bias=True,
+        drop_rate=0.0,
+        attn_drop_rate=0.0,
+        drop_path_rate=0.1),
+    decode_head=dict(
+        type='FOSP',
+        in_channels=[64, 128, 320, 512],
+        in_index=[0, 1, 2, 3],
+        channels=256,
+        dropout_ratio=0.1,
+        num_classes=2,
+        out_channels=1,
+        threshold=0.4,
+        norm_cfg=dict(type='BN', requires_grad=True),
+        align_corners=False,
+        loss_decode=dict(
+            type='CrossEntropyLoss', use_sigmoid=True, loss_weight=1.0)),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'SmokeDataset'
+data_root = 'D:/wildfire_research/data/views/fosp_smokeseg'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(type='PhotoMetricDistortion'),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(512, 512),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=2,
+    train=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/train.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(type='PhotoMetricDistortion'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ]),
+    val=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/test.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]))
+log_config = dict(
+    interval=150, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict(
+    type='GradientCumulativeOptimizerHook', cumulative_iters=3)
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=4500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=120000)
+checkpoint_config = dict(by_epoch=False, interval=3000, max_keep_ckpts=2)
+evaluation = dict(
+    interval=3000, metric='SmokeSeg', pre_eval=True, rule='greater')
+work_dir = 'D:/wildfire_research/experiments/FoSp_SmokeSeg_seed2077'
+gpu_ids = [0]
+auto_resume = True
+
+2026-10-30 08:38:29,523 - mmseg - INFO - Set random seed to 2077, deterministic: False
+D:\wildfire_research\third_party\FoSp\mmseg\models\backbones\mit.py:365: UserWarning: DeprecationWarning: pretrained is deprecated, please use "init_cfg" instead
+  warnings.warn('DeprecationWarning: pretrained is deprecated, '
+D:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+2026-10-30 08:38:30,290 - mmseg - INFO - initialize MixVisionTransformer with init_cfg {'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+2026-10-30 08:38:30,290 - mmcv - INFO - load model from: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-10-30 08:38:30,290 - mmcv - INFO - load checkpoint from http path: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-10-30 08:38:30,601 - mmseg - INFO - initialize FOSP with init_cfg {'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+D:\wildfire_research\third_party\FoSp\tools\train.py:209: UserWarning: SyncBN is only supported with DDP. To be compatible with DP, we convert SyncBN to BN. Please use dist_train.sh which can avoid this error.
+  warnings.warn(
+2026-10-30 08:38:30,633 - mmseg - INFO - EncoderDecoderFOSP(
+  (backbone): MixVisionTransformer(
+    (layers): ModuleList(
+      (0): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(3, 64, kernel_size=(7, 7), stride=(4, 4), padding=(3, 3))
+          (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(64, 64, kernel_size=(8, 8), stride=(8, 8))
+              (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      )
+      (1): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-3): 4 x TransformerEncoderLayer(
+            (norm1): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(128, 128, kernel_size=(4, 4), stride=(4, 4))
+              (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=512)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+      )
+      (2): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(128, 320, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-17): 18 x TransformerEncoderLayer(
+            (norm1): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=320, out_features=320, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(320, 320, kernel_size=(2, 2), stride=(2, 2))
+              (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(320, 1280, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1280)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(1280, 320, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+      )
+      (3): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(320, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+            )
+            (norm2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(2048, 2048, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2048)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+      )
+    )
+  )
+  init_cfg={'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+  (decode_head): FOSP(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): CrossEntropyLoss(avg_non_ignore=False)
+    (conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (reconstra_conv_seg): Conv2d(3, 2, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (foreground_channel_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_foreground_inputs_conv): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(896, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(896, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_final_conv): ConvModule(
+      (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cls_seg_1_4): Conv2d(64, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_8): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_16): Conv2d(640, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_32): Conv2d(512, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_bothway_mask): Conv2d(2, 1, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_4_8): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_32_16): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1))
+    (G): Generator(
+      (synthesis): SynthesisNet(
+        (enc): Encoder(
+          (EncConv_Block_512x512): EncFromRGB(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_256x256): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_128x128): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_64x64): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_32x32): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_16x16): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+        )
+        (to_square): FullyConnectedLayer()
+        (to_style): ToStyle(
+          (conv): Sequential(
+            (0): Conv2dLayer()
+            (1): Conv2dLayer()
+            (2): Conv2dLayer()
+          )
+          (pool): AdaptiveAvgPool2d(output_size=1)
+          (fc): FullyConnectedLayer()
+        )
+        (dec): Decoder(
+          (Dec_16x16): DecBlockFirstV2(
+            (conv0): Conv2dLayer()
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_32x32): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_64x64): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_128x128): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+        )
+      )
+      (mapping): MappingNet(
+        (fc0): FullyConnectedLayer()
+        (fc1): FullyConnectedLayer()
+        (fc2): FullyConnectedLayer()
+        (fc3): FullyConnectedLayer()
+        (fc4): FullyConnectedLayer()
+        (fc5): FullyConnectedLayer()
+        (fc6): FullyConnectedLayer()
+        (fc7): FullyConnectedLayer()
+      )
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2026-10-30 08:38:30,640 - mmseg - INFO - Loaded 5344 images
+2026-10-30 08:38:31,249 - mmseg - INFO - Loaded 300 images
+D:\wildfire_research\third_party\FoSp\mmseg\utils\misc.py:28: UserWarning: The are no checkpoints in the path
+  warnings.warn('The are no checkpoints in the path')
+2026-10-30 08:38:31,250 - mmseg - INFO - Start running, host: Dawn@DESKTOP-BFSLD2J, work_dir: D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077
+2026-10-30 08:38:31,250 - mmseg - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) GradientCumulativeOptimizerHook    
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2026-10-30 08:38:31,250 - mmseg - INFO - workflow: [('train', 1)], max: 120000 iters
+2026-10-30 08:38:31,250 - mmseg - INFO - Checkpoints will be saved to D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077 by HardDiskBackend.
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-10-30 08:38:42,622 - mmseg - WARNING - GradientCumulativeOptimizerHook may slightly decrease performance if the model has BatchNorm layers.
+2026-10-30 08:41:09,847 - mmseg - INFO - Iter [150/120000]	lr: 1.984e-06, eta: 1 day, 10:07:56, time: 1.025, data_time: 0.004, memory: 4860, decode.loss_ce: 0.5612, decode.acc_seg: 97.9310, loss: 0.5612
+2026-10-30 08:43:26,501 - mmseg - INFO - Iter [300/120000]	lr: 3.977e-06, eta: 1 day, 8:11:25, time: 0.911, data_time: 0.004, memory: 4860, decode.loss_ce: 0.4771, decode.acc_seg: 98.5573, loss: 0.4771
+
+===== 2026-10-30 08:44:46 EXIT 4294967295
+
+===== 2026-10-30 08:44:56 START D:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config D:/wildfire_research/configs/fosp_SmokeSeg.py --seed 2077 --max-vram-gb 5 --cpu-threads 2
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-10-30 08:44:59,143 - mmseg - INFO - OpenCV num_threads is `16
+2026-10-30 08:44:59,144 - mmseg - INFO - OMP num threads is 2
+2026-10-30 08:44:59,144 - mmseg - INFO - MKL num threads is 2
+2026-10-30 08:45:01,559 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: win32
+Python: 3.8.20 (default, Oct  2 2024, 15:21:04) [MSC v.1929 64 bit (AMD64)]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 3050 6GB Laptop GPU
+CUDA_HOME: C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.1
+NVCC: Cuda compilation tools, release 12.1, V12.1.66
+MSVC: Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36256 for x64
+GCC: n/a
+PyTorch: 2.4.1+cu118
+PyTorch compiling details: PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 192930154
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2.1-Product Build 20240722 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.4.2 (Git Hash 1137e04ec0b5251ca2b4400a4fd3c667ce843d67)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX512
+  - CUDA Runtime 11.8
+  - NVCC architecture flags: -gencode;arch=compute_37,code=sm_37;-gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_37,code=compute_37
+  - CuDNN 90.1
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=11.8, CUDNN_VERSION=9.1.0, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/builder/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /GR /EHsc /Zc:__cplusplus /bigobj /FS /utf-8 -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_VERSION=2.4.1, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=OFF, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, 
+
+TorchVision: 0.19.1+cu118
+OpenCV: 4.10.0
+MMCV: 1.6.2
+MMCV Compiler: n/a
+MMCV CUDA Compiler: n/a
+MMSegmentation: 0.27.0+unknown
+------------------------------------------------------------
+
+2026-10-30 08:45:01,559 - mmseg - INFO - Distributed training: False
+2026-10-30 08:45:01,661 - mmseg - INFO - Config:
+CUM = 3
+MICRO = 2
+norm_cfg = dict(type='BN', requires_grad=True)
+model = dict(
+    type='EncoderDecoderFOSP',
+    pretrained=
+    'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth',
+    backbone=dict(
+        type='MixVisionTransformer',
+        in_channels=3,
+        embed_dims=64,
+        num_stages=4,
+        num_layers=[3, 4, 18, 3],
+        num_heads=[1, 2, 5, 8],
+        patch_sizes=[7, 3, 3, 3],
+        sr_ratios=[8, 4, 2, 1],
+        out_indices=(0, 1, 2, 3),
+        mlp_ratio=4,
+        qkv_bias=True,
+        drop_rate=0.0,
+        attn_drop_rate=0.0,
+        drop_path_rate=0.1),
+    decode_head=dict(
+        type='FOSP',
+        in_channels=[64, 128, 320, 512],
+        in_index=[0, 1, 2, 3],
+        channels=256,
+        dropout_ratio=0.1,
+        num_classes=2,
+        out_channels=1,
+        threshold=0.4,
+        norm_cfg=dict(type='BN', requires_grad=True),
+        align_corners=False,
+        loss_decode=dict(
+            type='CrossEntropyLoss', use_sigmoid=True, loss_weight=1.0)),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'SmokeDataset'
+data_root = 'D:/wildfire_research/data/views/fosp_smokeseg'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(type='PhotoMetricDistortion'),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(512, 512),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=2,
+    train=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/train.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(type='PhotoMetricDistortion'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ]),
+    val=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='SmokeDataset',
+        data_root='D:/wildfire_research/data/views/fosp_smokeseg',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/test.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]))
+log_config = dict(
+    interval=150, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict(
+    type='GradientCumulativeOptimizerHook', cumulative_iters=3)
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=4500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=120000)
+checkpoint_config = dict(by_epoch=False, interval=3000, max_keep_ckpts=2)
+evaluation = dict(
+    interval=3000, metric='SmokeSeg', pre_eval=True, rule='greater')
+work_dir = 'D:/wildfire_research/experiments/FoSp_SmokeSeg_seed2077'
+gpu_ids = [0]
+auto_resume = True
+
+2026-10-30 08:45:01,661 - mmseg - INFO - Set random seed to 2077, deterministic: False
+D:\wildfire_research\third_party\FoSp\mmseg\models\backbones\mit.py:365: UserWarning: DeprecationWarning: pretrained is deprecated, please use "init_cfg" instead
+  warnings.warn('DeprecationWarning: pretrained is deprecated, '
+D:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+2026-10-30 08:45:02,318 - mmseg - INFO - initialize MixVisionTransformer with init_cfg {'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+2026-10-30 08:45:02,318 - mmcv - INFO - load model from: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-10-30 08:45:02,318 - mmcv - INFO - load checkpoint from http path: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-10-30 08:45:02,426 - mmseg - INFO - initialize FOSP with init_cfg {'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+D:\wildfire_research\third_party\FoSp\tools\train.py:209: UserWarning: SyncBN is only supported with DDP. To be compatible with DP, we convert SyncBN to BN. Please use dist_train.sh which can avoid this error.
+  warnings.warn(
+2026-10-30 08:45:02,449 - mmseg - INFO - EncoderDecoderFOSP(
+  (backbone): MixVisionTransformer(
+    (layers): ModuleList(
+      (0): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(3, 64, kernel_size=(7, 7), stride=(4, 4), padding=(3, 3))
+          (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(64, 64, kernel_size=(8, 8), stride=(8, 8))
+              (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      )
+      (1): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-3): 4 x TransformerEncoderLayer(
+            (norm1): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(128, 128, kernel_size=(4, 4), stride=(4, 4))
+              (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=512)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+      )
+      (2): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(128, 320, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-17): 18 x TransformerEncoderLayer(
+            (norm1): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=320, out_features=320, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(320, 320, kernel_size=(2, 2), stride=(2, 2))
+              (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(320, 1280, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1280)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(1280, 320, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+      )
+      (3): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(320, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+            )
+            (norm2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(2048, 2048, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2048)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+      )
+    )
+  )
+  init_cfg={'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+  (decode_head): FOSP(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): CrossEntropyLoss(avg_non_ignore=False)
+    (conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (reconstra_conv_seg): Conv2d(3, 2, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (foreground_channel_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_foreground_inputs_conv): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(896, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(896, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_final_conv): ConvModule(
+      (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cls_seg_1_4): Conv2d(64, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_8): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_16): Conv2d(640, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_32): Conv2d(512, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_bothway_mask): Conv2d(2, 1, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_4_8): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_32_16): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1))
+    (G): Generator(
+      (synthesis): SynthesisNet(
+        (enc): Encoder(
+          (EncConv_Block_512x512): EncFromRGB(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_256x256): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_128x128): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_64x64): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_32x32): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_16x16): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+        )
+        (to_square): FullyConnectedLayer()
+        (to_style): ToStyle(
+          (conv): Sequential(
+            (0): Conv2dLayer()
+            (1): Conv2dLayer()
+            (2): Conv2dLayer()
+          )
+          (pool): AdaptiveAvgPool2d(output_size=1)
+          (fc): FullyConnectedLayer()
+        )
+        (dec): Decoder(
+          (Dec_16x16): DecBlockFirstV2(
+            (conv0): Conv2dLayer()
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_32x32): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_64x64): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_128x128): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+        )
+      )
+      (mapping): MappingNet(
+        (fc0): FullyConnectedLayer()
+        (fc1): FullyConnectedLayer()
+        (fc2): FullyConnectedLayer()
+        (fc3): FullyConnectedLayer()
+        (fc4): FullyConnectedLayer()
+        (fc5): FullyConnectedLayer()
+        (fc6): FullyConnectedLayer()
+        (fc7): FullyConnectedLayer()
+      )
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2026-10-30 08:45:02,456 - mmseg - INFO - Loaded 5344 images
+2026-10-30 08:45:03,012 - mmseg - INFO - Loaded 300 images
+D:\wildfire_research\third_party\FoSp\mmseg\utils\misc.py:28: UserWarning: The are no checkpoints in the path
+  warnings.warn('The are no checkpoints in the path')
+2026-10-30 08:45:03,013 - mmseg - INFO - Start running, host: Dawn@DESKTOP-BFSLD2J, work_dir: D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077
+2026-10-30 08:45:03,013 - mmseg - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) PolyLrUpdaterHook                  
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+ -------------------- 
+after_train_iter:
+(ABOVE_NORMAL) GradientCumulativeOptimizerHook    
+(NORMAL      ) CheckpointHook                     
+(LOW         ) IterTimerHook                      
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) CheckpointHook                     
+(LOW         ) EvalHook                           
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_epoch:
+(LOW         ) IterTimerHook                      
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+before_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(LOW         ) IterTimerHook                      
+ -------------------- 
+after_val_epoch:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+after_run:
+(VERY_LOW    ) TextLoggerHook                     
+ -------------------- 
+2026-10-30 08:45:03,013 - mmseg - INFO - workflow: [('train', 1)], max: 120000 iters
+2026-10-30 08:45:03,013 - mmseg - INFO - Checkpoints will be saved to D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077 by HardDiskBackend.
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-10-30 08:45:11,700 - mmseg - WARNING - GradientCumulativeOptimizerHook may slightly decrease performance if the model has BatchNorm layers.
+2026-10-30 08:46:53,215 - mmseg - INFO - Iter [150/120000]	lr: 1.984e-06, eta: 23:26:17, time: 0.704, data_time: 0.004, memory: 4860, decode.loss_ce: 0.5612, decode.acc_seg: 97.9310, loss: 0.5612
+2026-10-30 08:48:32,438 - mmseg - INFO - Iter [300/120000]	lr: 3.977e-06, eta: 22:42:05, time: 0.661, data_time: 0.004, memory: 4860, decode.loss_ce: 0.4771, decode.acc_seg: 98.5573, loss: 0.4771
+2026-10-30 08:50:44,291 - mmseg - INFO - Iter [450/120000]	lr: 5.964e-06, eta: 1 day, 0:50:43, time: 0.879, data_time: 0.004, memory: 4860, decode.loss_ce: 0.4042, decode.acc_seg: 98.2529, loss: 0.4042
+2026-10-30 08:52:21,694 - mmseg - INFO - Iter [600/120000]	lr: 7.947e-06, eta: 23:59:41, time: 0.649, data_time: 0.003, memory: 4860, decode.loss_ce: 0.3639, decode.acc_seg: 98.6309, loss: 0.3639
+2026-10-30 08:53:56,605 - mmseg - INFO - Iter [750/120000]	lr: 9.924e-06, eta: 23:21:49, time: 0.633, data_time: 0.004, memory: 4860, decode.loss_ce: 0.2987, decode.acc_seg: 97.9997, loss: 0.2987
+2026-10-30 08:55:31,216 - mmseg - INFO - Iter [900/120000]	lr: 1.190e-05, eta: 22:55:23, time: 0.631, data_time: 0.003, memory: 4860, decode.loss_ce: 0.2683, decode.acc_seg: 98.4852, loss: 0.2683
+2026-10-30 08:57:04,728 - mmseg - INFO - Iter [1050/120000]	lr: 1.386e-05, eta: 22:33:58, time: 0.623, data_time: 0.003, memory: 4860, decode.loss_ce: 0.2453, decode.acc_seg: 98.1838, loss: 0.2453
+2026-10-30 08:58:38,273 - mmseg - INFO - Iter [1200/120000]	lr: 1.583e-05, eta: 22:17:35, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.2148, decode.acc_seg: 98.6996, loss: 0.2148
+2026-10-30 09:00:11,910 - mmseg - INFO - Iter [1350/120000]	lr: 1.778e-05, eta: 22:04:37, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.2141, decode.acc_seg: 98.3030, loss: 0.2141
+2026-10-30 09:01:47,786 - mmseg - INFO - Iter [1500/120000]	lr: 1.974e-05, eta: 21:56:53, time: 0.639, data_time: 0.004, memory: 4860, decode.loss_ce: 0.2015, decode.acc_seg: 97.9164, loss: 0.2015
+2026-10-30 09:03:21,443 - mmseg - INFO - Iter [1650/120000]	lr: 2.168e-05, eta: 21:47:36, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1940, decode.acc_seg: 98.3763, loss: 0.1940
+2026-10-30 09:04:55,116 - mmseg - INFO - Iter [1800/120000]	lr: 2.363e-05, eta: 21:39:38, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1882, decode.acc_seg: 98.0860, loss: 0.1882
+2026-10-30 09:06:28,806 - mmseg - INFO - Iter [1950/120000]	lr: 2.556e-05, eta: 21:32:41, time: 0.625, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1871, decode.acc_seg: 98.1236, loss: 0.1871
+2026-10-30 09:08:02,414 - mmseg - INFO - Iter [2100/120000]	lr: 2.750e-05, eta: 21:26:24, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1724, decode.acc_seg: 98.2957, loss: 0.1724
+2026-10-30 09:09:36,073 - mmseg - INFO - Iter [2250/120000]	lr: 2.942e-05, eta: 21:20:49, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1670, decode.acc_seg: 98.2696, loss: 0.1670
+2026-10-30 09:11:09,767 - mmseg - INFO - Iter [2400/120000]	lr: 3.135e-05, eta: 21:15:45, time: 0.625, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1701, decode.acc_seg: 97.8519, loss: 0.1701
+2026-10-30 09:12:43,385 - mmseg - INFO - Iter [2550/120000]	lr: 3.326e-05, eta: 21:11:02, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1491, decode.acc_seg: 98.4376, loss: 0.1491
+2026-10-30 09:14:19,232 - mmseg - INFO - Iter [2700/120000]	lr: 3.518e-05, eta: 21:08:17, time: 0.639, data_time: 0.017, memory: 4860, decode.loss_ce: 0.1371, decode.acc_seg: 98.5556, loss: 0.1371
+2026-10-30 09:15:52,764 - mmseg - INFO - Iter [2850/120000]	lr: 3.708e-05, eta: 21:04:05, time: 0.624, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1188, decode.acc_seg: 98.7105, loss: 0.1188
+2026-10-30 09:17:26,351 - mmseg - INFO - Saving checkpoint at 3000 iterations
+2026-10-30 09:17:28,919 - mmseg - INFO - Exp name: fosp_SmokeSeg.py
+2026-10-30 09:17:28,919 - mmseg - INFO - Iter [3000/120000]	lr: 3.899e-05, eta: 21:01:50, time: 0.641, data_time: 0.003, memory: 4860, decode.loss_ce: 0.1097, decode.acc_seg: 98.0563, loss: 0.1097
+[                                                  ] 0/300, elapsed: 0s, ETA:D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+D:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+[                                 ] 1/300, 0.2 task/s, elapsed: 6s, ETA:  1805s[                                 ] 2/300, 0.3 task/s, elapsed: 6s, ETA:   900s[                                 ] 3/300, 0.5 task/s, elapsed: 6s, ETA:   616s[                                 ] 4/300, 0.6 task/s, elapsed: 6s, ETA:   460s[                                 ] 5/300, 0.8 task/s, elapsed: 6s, ETA:   378s[                                 ] 6/300, 0.9 task/s, elapsed: 6s, ETA:   314s[                                 ] 7/300, 1.1 task/s, elapsed: 7s, ETA:   276s[                                 ] 8/300, 1.2 task/s, elapsed: 7s, ETA:   240s[                                 ] 9/300, 1.3 task/s, elapsed: 7s, ETA:   219s[>                               ] 10/300, 1.5 task/s, elapsed: 7s, ETA:   196s[>                               ] 11/300, 1.6 task/s, elapsed: 7s, ETA:   183s[>                               ] 12/300, 1.7 task/s, elapsed: 7s, ETA:   167s[>                               ] 13/300, 1.8 task/s, elapsed: 7s, ETA:   158s[>                               ] 14/300, 2.0 task/s, elapsed: 7s, ETA:   146s[>                               ] 15/300, 2.0 task/s, elapsed: 7s, ETA:   139s[>                               ] 16/300, 2.2 task/s, elapsed: 7s, ETA:   130s[>                               ] 17/300, 2.3 task/s, elapsed: 8s, ETA:   125s[>                               ] 18/300, 2.4 task/s, elapsed: 8s, ETA:   118s[>>                              ] 19/300, 2.5 task/s, elapsed: 8s, ETA:   114s[>>                              ] 20/300, 2.6 task/s, elapsed: 8s, ETA:   108s[>>                              ] 21/300, 2.7 task/s, elapsed: 8s, ETA:   105s[>>                              ] 22/300, 2.8 task/s, elapsed: 8s, ETA:    99s[>>                              ] 23/300, 2.9 task/s, elapsed: 8s, ETA:    97s[>>                              ] 24/300, 3.0 task/s, elapsed: 8s, ETA:    93s[>>                              ] 25/300, 3.0 task/s, elapsed: 8s, ETA:    91s[>>                              ] 26/300, 3.2 task/s, elapsed: 8s, ETA:    87s[>>                              ] 27/300, 3.2 task/s, elapsed: 8s, ETA:    85s[>>                              ] 28/300, 3.3 task/s, elapsed: 8s, ETA:    82s[>>>                             ] 29/300, 3.4 task/s, elapsed: 9s, ETA:    80s[>>>                             ] 30/300, 3.5 task/s, elapsed: 9s, ETA:    77s[>>>                             ] 31/300, 3.5 task/s, elapsed: 9s, ETA:    76s[>>>                             ] 32/300, 3.6 task/s, elapsed: 9s, ETA:    74s[>>>                             ] 33/300, 3.7 task/s, elapsed: 9s, ETA:    73s[>>>                             ] 34/300, 3.8 task/s, elapsed: 9s, ETA:    70s[>>>                             ] 35/300, 3.8 task/s, elapsed: 9s, ETA:    69s[>>>                             ] 36/300, 3.9 task/s, elapsed: 9s, ETA:    67s[>>>                             ] 37/300, 4.0 task/s, elapsed: 9s, ETA:    66s[>>>>                            ] 38/300, 4.1 task/s, elapsed: 9s, ETA:    64s[>>>>                           ] 39/300, 4.1 task/s, elapsed: 10s, ETA:    64s[>>>>                           ] 40/300, 4.2 task/s, elapsed: 10s, ETA:    62s[>>>>                           ] 41/300, 4.2 task/s, elapsed: 10s, ETA:    61s[>>>>                           ] 42/300, 4.3 task/s, elapsed: 10s, ETA:    60s[>>>>                           ] 43/300, 4.4 task/s, elapsed: 10s, ETA:    59s[>>>>                           ] 44/300, 4.5 task/s, elapsed: 10s, ETA:    57s[>>>>                           ] 45/300, 4.5 task/s, elapsed: 10s, ETA:    57s[>>>>                           ] 46/300, 4.6 task/s, elapsed: 10s, ETA:    56s[>>>>                           ] 47/300, 4.6 task/s, elapsed: 10s, ETA:    55s[>>>>                           ] 48/300, 4.7 task/s, elapsed: 10s, ETA:    54s[>>>>>                          ] 49/300, 4.7 task/s, elapsed: 10s, ETA:    53s[>>>>>                          ] 50/300, 4.8 task/s, elapsed: 10s, ETA:    52s[>>>>>                          ] 51/300, 4.8 task/s, elapsed: 11s, ETA:    52s[>>>>>                          ] 52/300, 4.9 task/s, elapsed: 11s, ETA:    51s[>>>>>                          ] 53/300, 4.9 task/s, elapsed: 11s, ETA:    50s[>>>>>                          ] 54/300, 5.0 task/s, elapsed: 11s, ETA:    49s[>>>>>                          ] 55/300, 5.0 task/s, elapsed: 11s, ETA:    49s[>>>>>                          ] 56/300, 5.1 task/s, elapsed: 11s, ETA:    48s[>>>>>                          ] 57/300, 5.1 task/s, elapsed: 11s, ETA:    48s[>>>>>                          ] 58/300, 5.2 task/s, elapsed: 11s, ETA:    47s[>>>>>>                         ] 59/300, 5.2 task/s, elapsed: 11s, ETA:    46s[>>>>>>                         ] 60/300, 5.3 task/s, elapsed: 11s, ETA:    45s[>>>>>>                         ] 61/300, 5.3 task/s, elapsed: 12s, ETA:    45s[>>>>>>                         ] 62/300, 5.4 task/s, elapsed: 12s, ETA:    44s[>>>>>>                         ] 63/300, 5.4 task/s, elapsed: 12s, ETA:    44s[>>>>>>                         ] 64/300, 5.5 task/s, elapsed: 12s, ETA:    43s[>>>>>>                         ] 65/300, 5.5 task/s, elapsed: 12s, ETA:    43s[>>>>>>                         ] 66/300, 5.6 task/s, elapsed: 12s, ETA:    42s[>>>>>>                         ] 67/300, 5.6 task/s, elapsed: 12s, ETA:    42s[>>>>>>>                        ] 68/300, 5.6 task/s, elapsed: 12s, ETA:    41s[>>>>>>>                        ] 69/300, 5.6 task/s, elapsed: 12s, ETA:    41s[>>>>>>>                        ] 70/300, 5.7 task/s, elapsed: 12s, ETA:    40s[>>>>>>>                        ] 71/300, 5.7 task/s, elapsed: 12s, ETA:    40s[>>>>>>>                        ] 72/300, 5.8 task/s, elapsed: 12s, ETA:    39s[>>>>>>>                        ] 73/300, 5.8 task/s, elapsed: 13s, ETA:    39s[>>>>>>>                        ] 74/300, 5.9 task/s, elapsed: 13s, ETA:    39s[>>>>>>>                        ] 75/300, 5.9 task/s, elapsed: 13s, ETA:    38s[>>>>>>>                        ] 76/300, 5.9 task/s, elapsed: 13s, ETA:    38s[>>>>>>>                        ] 77/300, 5.9 task/s, elapsed: 13s, ETA:    38s[>>>>>>>>                       ] 78/300, 6.0 task/s, elapsed: 13s, ETA:    37s[>>>>>>>>                       ] 79/300, 6.0 task/s, elapsed: 13s, ETA:    37s[>>>>>>>>                       ] 80/300, 6.1 task/s, elapsed: 13s, ETA:    36s[>>>>>>>>                       ] 81/300, 6.1 task/s, elapsed: 13s, ETA:    36s[>>>>>>>>                       ] 82/300, 6.1 task/s, elapsed: 13s, ETA:    35s[>>>>>>>>                       ] 83/300, 6.1 task/s, elapsed: 14s, ETA:    35s[>>>>>>>>                       ] 84/300, 6.2 task/s, elapsed: 14s, ETA:    35s[>>>>>>>>                       ] 85/300, 6.2 task/s, elapsed: 14s, ETA:    35s[>>>>>>>>                       ] 86/300, 6.3 task/s, elapsed: 14s, ETA:    34s[>>>>>>>>                       ] 87/300, 6.3 task/s, elapsed: 14s, ETA:    34s[>>>>>>>>>                      ] 88/300, 6.3 task/s, elapsed: 14s, ETA:    33s[>>>>>>>>>                      ] 89/300, 6.3 task/s, elapsed: 14s, ETA:    33s[>>>>>>>>>                      ] 90/300, 6.4 task/s, elapsed: 14s, ETA:    33s[>>>>>>>>>                      ] 91/300, 6.4 task/s, elapsed: 14s, ETA:    33s[>>>>>>>>>                      ] 92/300, 6.4 task/s, elapsed: 14s, ETA:    32s[>>>>>>>>>                      ] 93/300, 6.4 task/s, elapsed: 14s, ETA:    32s[>>>>>>>>>                      ] 94/300, 6.5 task/s, elapsed: 14s, ETA:    32s[>>>>>>>>>                      ] 95/300, 6.5 task/s, elapsed: 15s, ETA:    32s[>>>>>>>>>                      ] 96/300, 6.6 task/s, elapsed: 15s, ETA:    31s[>>>>>>>>>>                     ] 97/300, 6.5 task/s, elapsed: 15s, ETA:    31s[>>>>>>>>>>                     ] 98/300, 6.6 task/s, elapsed: 15s, ETA:    31s[>>>>>>>>>>                     ] 99/300, 6.6 task/s, elapsed: 15s, ETA:    30s[>>>>>>>>>>                    ] 100/300, 6.7 task/s, elapsed: 15s, ETA:    30s[>>>>>>>>>>                    ] 101/300, 6.7 task/s, elapsed: 15s, ETA:    30s[>>>>>>>>>>                    ] 102/300, 6.7 task/s, elapsed: 15s, ETA:    29s[>>>>>>>>>>                    ] 103/300, 6.7 task/s, elapsed: 15s, ETA:    29s[>>>>>>>>>>                    ] 104/300, 6.8 task/s, elapsed: 15s, ETA:    29s[>>>>>>>>>>                    ] 105/300, 6.8 task/s, elapsed: 16s, ETA:    29s[>>>>>>>>>>                    ] 106/300, 6.8 task/s, elapsed: 16s, ETA:    28s[>>>>>>>>>>                    ] 107/300, 6.8 task/s, elapsed: 16s, ETA:    28s[>>>>>>>>>>                    ] 108/300, 6.9 task/s, elapsed: 16s, ETA:    28s[>>>>>>>>>>                    ] 109/300, 6.9 task/s, elapsed: 16s, ETA:    28s[>>>>>>>>>>>                   ] 110/300, 6.9 task/s, elapsed: 16s, ETA:    27s[>>>>>>>>>>>                   ] 111/300, 6.9 task/s, elapsed: 16s, ETA:    27s[>>>>>>>>>>>                   ] 112/300, 7.0 task/s, elapsed: 16s, ETA:    27s[>>>>>>>>>>>                   ] 113/300, 6.9 task/s, elapsed: 16s, ETA:    27s[>>>>>>>>>>>                   ] 114/300, 7.0 task/s, elapsed: 16s, ETA:    27s[>>>>>>>>>>>                   ] 115/300, 7.0 task/s, elapsed: 16s, ETA:    26s[>>>>>>>>>>>                   ] 116/300, 7.0 task/s, elapsed: 16s, ETA:    26s[>>>>>>>>>>>                   ] 117/300, 7.0 task/s, elapsed: 17s, ETA:    26s[>>>>>>>>>>>                   ] 118/300, 7.1 task/s, elapsed: 17s, ETA:    26s[>>>>>>>>>>>                   ] 119/300, 7.1 task/s, elapsed: 17s, ETA:    26s[>>>>>>>>>>>>                  ] 120/300, 7.1 task/s, elapsed: 17s, ETA:    25s[>>>>>>>>>>>>                  ] 121/300, 7.1 task/s, elapsed: 17s, ETA:    25s[>>>>>>>>>>>>                  ] 122/300, 7.2 task/s, elapsed: 17s, ETA:    25s[>>>>>>>>>>>>                  ] 123/300, 7.2 task/s, elapsed: 17s, ETA:    25s[>>>>>>>>>>>>                  ] 124/300, 7.2 task/s, elapsed: 17s, ETA:    24s[>>>>>>>>>>>>                  ] 125/300, 7.2 task/s, elapsed: 17s, ETA:    24s[>>>>>>>>>>>>                  ] 126/300, 7.3 task/s, elapsed: 17s, ETA:    24s[>>>>>>>>>>>>                  ] 127/300, 7.2 task/s, elapsed: 18s, ETA:    24s[>>>>>>>>>>>>                  ] 128/300, 7.3 task/s, elapsed: 18s, ETA:    24s[>>>>>>>>>>>>                  ] 129/300, 7.3 task/s, elapsed: 18s, ETA:    24s[>>>>>>>>>>>>>                 ] 130/300, 7.3 task/s, elapsed: 18s, ETA:    23s[>>>>>>>>>>>>>                 ] 131/300, 7.3 task/s, elapsed: 18s, ETA:    23s[>>>>>>>>>>>>>                 ] 132/300, 7.4 task/s, elapsed: 18s, ETA:    23s[>>>>>>>>>>>>>                 ] 133/300, 7.3 task/s, elapsed: 18s, ETA:    23s[>>>>>>>>>>>>>                 ] 134/300, 7.4 task/s, elapsed: 18s, ETA:    22s[>>>>>>>>>>>>>                 ] 135/300, 7.4 task/s, elapsed: 18s, ETA:    22s[>>>>>>>>>>>>>                 ] 136/300, 7.4 task/s, elapsed: 18s, ETA:    22s[>>>>>>>>>>>>>                 ] 137/300, 7.4 task/s, elapsed: 18s, ETA:    22s[>>>>>>>>>>>>>                 ] 138/300, 7.5 task/s, elapsed: 18s, ETA:    22s[>>>>>>>>>>>>>                 ] 139/300, 7.5 task/s, elapsed: 19s, ETA:    22s[>>>>>>>>>>>>>>                ] 140/300, 7.5 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 141/300, 7.5 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 142/300, 7.5 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 143/300, 7.5 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 144/300, 7.6 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 145/300, 7.6 task/s, elapsed: 19s, ETA:    21s[>>>>>>>>>>>>>>                ] 146/300, 7.6 task/s, elapsed: 19s, ETA:    20s[>>>>>>>>>>>>>>                ] 147/300, 7.6 task/s, elapsed: 19s, ETA:    20s[>>>>>>>>>>>>>>                ] 148/300, 7.6 task/s, elapsed: 19s, ETA:    20s[>>>>>>>>>>>>>>                ] 149/300, 7.6 task/s, elapsed: 20s, ETA:    20s[>>>>>>>>>>>>>>>               ] 150/300, 7.7 task/s, elapsed: 20s, ETA:    20s[>>>>>>>>>>>>>>>               ] 151/300, 7.6 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 152/300, 7.7 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 153/300, 7.7 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 154/300, 7.7 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 155/300, 7.7 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 156/300, 7.8 task/s, elapsed: 20s, ETA:    19s[>>>>>>>>>>>>>>>               ] 157/300, 7.7 task/s, elapsed: 20s, ETA:    18s[>>>>>>>>>>>>>>>               ] 158/300, 7.8 task/s, elapsed: 20s, ETA:    18s[>>>>>>>>>>>>>>>               ] 159/300, 7.8 task/s, elapsed: 20s, ETA:    18s[>>>>>>>>>>>>>>>>              ] 160/300, 7.8 task/s, elapsed: 20s, ETA:    18s[>>>>>>>>>>>>>>>>              ] 161/300, 7.8 task/s, elapsed: 21s, ETA:    18s[>>>>>>>>>>>>>>>>              ] 162/300, 7.8 task/s, elapsed: 21s, ETA:    18s[>>>>>>>>>>>>>>>>              ] 163/300, 7.8 task/s, elapsed: 21s, ETA:    18s[>>>>>>>>>>>>>>>>              ] 164/300, 7.9 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>              ] 165/300, 7.8 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>              ] 166/300, 7.9 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>              ] 167/300, 7.9 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>              ] 168/300, 7.9 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>              ] 169/300, 7.9 task/s, elapsed: 21s, ETA:    17s[>>>>>>>>>>>>>>>>>             ] 170/300, 7.9 task/s, elapsed: 21s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 171/300, 7.9 task/s, elapsed: 22s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 172/300, 8.0 task/s, elapsed: 22s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 173/300, 7.9 task/s, elapsed: 22s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 174/300, 8.0 task/s, elapsed: 22s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 175/300, 8.0 task/s, elapsed: 22s, ETA:    16s[>>>>>>>>>>>>>>>>>             ] 176/300, 8.0 task/s, elapsed: 22s, ETA:    15s[>>>>>>>>>>>>>>>>>             ] 177/300, 8.0 task/s, elapsed: 22s, ETA:    15s[>>>>>>>>>>>>>>>>>             ] 178/300, 8.0 task/s, elapsed: 22s, ETA:    15s[>>>>>>>>>>>>>>>>>             ] 179/300, 8.0 task/s, elapsed: 22s, ETA:    15s[>>>>>>>>>>>>>>>>>>            ] 180/300, 8.1 task/s, elapsed: 22s, ETA:    15s[>>>>>>>>>>>>>>>>>>            ] 181/300, 8.0 task/s, elapsed: 23s, ETA:    15s[>>>>>>>>>>>>>>>>>>            ] 182/300, 8.1 task/s, elapsed: 23s, ETA:    15s[>>>>>>>>>>>>>>>>>>            ] 183/300, 8.1 task/s, elapsed: 23s, ETA:    15s[>>>>>>>>>>>>>>>>>>            ] 184/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>            ] 185/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>            ] 186/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>            ] 187/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>            ] 188/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>            ] 189/300, 8.1 task/s, elapsed: 23s, ETA:    14s[>>>>>>>>>>>>>>>>>>>           ] 190/300, 8.2 task/s, elapsed: 23s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 191/300, 8.1 task/s, elapsed: 23s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 192/300, 8.2 task/s, elapsed: 23s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 193/300, 8.2 task/s, elapsed: 24s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 194/300, 8.2 task/s, elapsed: 24s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 195/300, 8.2 task/s, elapsed: 24s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 196/300, 8.2 task/s, elapsed: 24s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 197/300, 8.2 task/s, elapsed: 24s, ETA:    13s[>>>>>>>>>>>>>>>>>>>           ] 198/300, 8.2 task/s, elapsed: 24s, ETA:    12s[>>>>>>>>>>>>>>>>>>>           ] 199/300, 8.2 task/s, elapsed: 24s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 200/300, 8.3 task/s, elapsed: 24s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 201/300, 8.2 task/s, elapsed: 24s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 202/300, 8.3 task/s, elapsed: 24s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 203/300, 8.3 task/s, elapsed: 25s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 204/300, 8.3 task/s, elapsed: 25s, ETA:    12s[>>>>>>>>>>>>>>>>>>>>          ] 205/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>          ] 206/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>          ] 207/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>          ] 208/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>          ] 209/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>>         ] 210/300, 8.4 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>>         ] 211/300, 8.3 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>>         ] 212/300, 8.4 task/s, elapsed: 25s, ETA:    11s[>>>>>>>>>>>>>>>>>>>>>         ] 213/300, 8.4 task/s, elapsed: 25s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 214/300, 8.4 task/s, elapsed: 25s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 215/300, 8.4 task/s, elapsed: 26s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 216/300, 8.4 task/s, elapsed: 26s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 217/300, 8.4 task/s, elapsed: 26s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 218/300, 8.4 task/s, elapsed: 26s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>         ] 219/300, 8.4 task/s, elapsed: 26s, ETA:    10s[>>>>>>>>>>>>>>>>>>>>>>        ] 220/300, 8.5 task/s, elapsed: 26s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 221/300, 8.4 task/s, elapsed: 26s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 222/300, 8.5 task/s, elapsed: 26s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 223/300, 8.4 task/s, elapsed: 26s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 224/300, 8.5 task/s, elapsed: 26s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 225/300, 8.5 task/s, elapsed: 27s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 226/300, 8.5 task/s, elapsed: 27s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 227/300, 8.5 task/s, elapsed: 27s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>>>        ] 228/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>        ] 229/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 230/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 231/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 232/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 233/300, 8.5 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 234/300, 8.6 task/s, elapsed: 27s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 235/300, 8.5 task/s, elapsed: 28s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>>>       ] 236/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>       ] 237/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>       ] 238/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>       ] 239/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 240/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 241/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 242/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 243/300, 8.6 task/s, elapsed: 28s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 244/300, 8.6 task/s, elapsed: 28s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 245/300, 8.6 task/s, elapsed: 28s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 246/300, 8.7 task/s, elapsed: 28s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 247/300, 8.6 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 248/300, 8.7 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>      ] 249/300, 8.6 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 250/300, 8.7 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 251/300, 8.7 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 252/300, 8.7 task/s, elapsed: 29s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 253/300, 8.7 task/s, elapsed: 29s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 254/300, 8.7 task/s, elapsed: 29s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 255/300, 8.7 task/s, elapsed: 29s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 256/300, 8.7 task/s, elapsed: 29s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 257/300, 8.7 task/s, elapsed: 30s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 258/300, 8.7 task/s, elapsed: 30s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>     ] 259/300, 8.7 task/s, elapsed: 30s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 260/300, 8.7 task/s, elapsed: 30s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 261/300, 8.7 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 262/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 263/300, 8.7 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 264/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 265/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 266/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 267/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 268/300, 8.8 task/s, elapsed: 30s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>    ] 269/300, 8.8 task/s, elapsed: 31s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 270/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 271/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 272/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 273/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 274/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 275/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 276/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 277/300, 8.8 task/s, elapsed: 31s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 278/300, 8.9 task/s, elapsed: 31s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 279/300, 8.8 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 280/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 281/300, 8.8 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 282/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 283/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 284/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 285/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 286/300, 8.9 task/s, elapsed: 32s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 287/300, 8.9 task/s, elapsed: 32s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 288/300, 8.9 task/s, elapsed: 32s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 289/300, 8.9 task/s, elapsed: 32s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 290/300, 8.9 task/s, elapsed: 32s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 291/300, 8.9 task/s, elapsed: 33s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 292/300, 8.9 task/s, elapsed: 33s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 293/300, 8.9 task/s, elapsed: 33s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 294/300, 8.9 task/s, elapsed: 33s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 295/300, 8.9 task/s, elapsed: 33s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 296/300, 9.0 task/s, elapsed: 33s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 297/300, 8.9 task/s, elapsed: 33s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 298/300, 9.0 task/s, elapsed: 33s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 299/300, 8.9 task/s, elapsed: 33s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 300/300, 9.0 task/s, elapsed: 33s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 301/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 302/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 303/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 304/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 305/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 306/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 307/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 308/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 309/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 310/300, 9.0 task/s, elapsed: 34s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 311/300, 9.0 task/s, elapsed: 35s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 312/300, 9.0 task/s, elapsed: 35s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 313/300, 9.0 task/s, elapsed: 35s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 314/300, 9.0 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 315/300, 9.0 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 316/300, 9.1 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 317/300, 9.0 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 318/300, 9.1 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 319/300, 9.0 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 320/300, 9.1 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 321/300, 9.1 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 322/300, 9.1 task/s, elapsed: 35s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 323/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 324/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 325/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 326/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 327/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 328/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 329/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 330/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 331/300, 9.1 task/s, elapsed: 36s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 332/300, 9.1 task/s, elapsed: 36s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 333/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 334/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 335/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 336/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 337/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 338/300, 9.2 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 339/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 340/300, 9.2 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 341/300, 9.1 task/s, elapsed: 37s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 342/300, 9.2 task/s, elapsed: 37s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 343/300, 9.1 task/s, elapsed: 37s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 344/300, 9.2 task/s, elapsed: 37s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 345/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 346/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 347/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 348/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 349/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 350/300, 9.2 task/s, elapsed: 38s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 351/300, 9.2 task/s, elapsed: 38s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 352/300, 9.2 task/s, elapsed: 38s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 353/300, 9.2 task/s, elapsed: 38s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 354/300, 9.2 task/s, elapsed: 38s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 355/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 356/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 357/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 358/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 359/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 360/300, 9.2 task/s, elapsed: 39s, ETA:    -5s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 361/300, 9.2 task/s, elapsed: 39s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 362/300, 9.2 task/s, elapsed: 39s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 363/300, 9.2 task/s, elapsed: 39s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 364/300, 9.3 task/s, elapsed: 39s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 365/300, 9.2 task/s, elapsed: 40s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 366/300, 9.3 task/s, elapsed: 40s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 367/300, 9.2 task/s, elapsed: 40s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 368/300, 9.3 task/s, elapsed: 40s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 369/300, 9.3 task/s, elapsed: 40s, ETA:    -6s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 370/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 371/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 372/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 373/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 374/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 375/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 376/300, 9.3 task/s, elapsed: 40s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 377/300, 9.3 task/s, elapsed: 41s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 378/300, 9.3 task/s, elapsed: 41s, ETA:    -7s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 379/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 380/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 381/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 382/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 383/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 384/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 385/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 386/300, 9.3 task/s, elapsed: 41s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 387/300, 9.3 task/s, elapsed: 42s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 388/300, 9.3 task/s, elapsed: 42s, ETA:    -8s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 389/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 390/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 391/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 392/300, 9.4 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 393/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 394/300, 9.4 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 395/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 396/300, 9.4 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 397/300, 9.3 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 398/300, 9.4 task/s, elapsed: 42s, ETA:    -9s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 399/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 400/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 401/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 402/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 403/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 404/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 405/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 406/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 407/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 408/300, 9.4 task/s, elapsed: 43s, ETA:   -10s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 409/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 410/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 411/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 412/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 413/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 414/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 415/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 416/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 417/300, 9.4 task/s, elapsed: 44s, ETA:   -11s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 418/300, 9.4 task/s, elapsed: 44s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 419/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 420/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 421/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 422/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 423/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 424/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 425/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 426/300, 9.5 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 427/300, 9.4 task/s, elapsed: 45s, ETA:   -12s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 428/300, 9.5 task/s, elapsed: 45s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 429/300, 9.4 task/s, elapsed: 45s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 430/300, 9.5 task/s, elapsed: 45s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 431/300, 9.4 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 432/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 433/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 434/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 435/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 436/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 437/300, 9.5 task/s, elapsed: 46s, ETA:   -13s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 438/300, 9.5 task/s, elapsed: 46s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 439/300, 9.5 task/s, elapsed: 46s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 440/300, 9.5 task/s, elapsed: 46s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 441/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 442/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 443/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 444/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 445/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 446/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 447/300, 9.5 task/s, elapsed: 47s, ETA:   -14s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 448/300, 9.5 task/s, elapsed: 47s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 449/300, 9.5 task/s, elapsed: 47s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 450/300, 9.5 task/s, elapsed: 47s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 451/300, 9.5 task/s, elapsed: 47s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 452/300, 9.5 task/s, elapsed: 47s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 453/300, 9.5 task/s, elapsed: 48s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 454/300, 9.5 task/s, elapsed: 48s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 455/300, 9.5 task/s, elapsed: 48s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 456/300, 9.5 task/s, elapsed: 48s, ETA:   -15s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 457/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 458/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 459/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 460/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 461/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 462/300, 9.5 task/s, elapsed: 48s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 463/300, 9.5 task/s, elapsed: 49s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 464/300, 9.6 task/s, elapsed: 49s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 465/300, 9.5 task/s, elapsed: 49s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 466/300, 9.6 task/s, elapsed: 49s, ETA:   -16s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 467/300, 9.5 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 468/300, 9.6 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 469/300, 9.5 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 470/300, 9.6 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 471/300, 9.5 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 472/300, 9.6 task/s, elapsed: 49s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 473/300, 9.6 task/s, elapsed: 50s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 474/300, 9.6 task/s, elapsed: 50s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 475/300, 9.6 task/s, elapsed: 50s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 476/300, 9.6 task/s, elapsed: 50s, ETA:   -17s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 477/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 478/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 479/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 480/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 481/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 482/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 483/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 484/300, 9.6 task/s, elapsed: 50s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 485/300, 9.6 task/s, elapsed: 51s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 486/300, 9.6 task/s, elapsed: 51s, ETA:   -18s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 487/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 488/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 489/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 490/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 491/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 492/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 493/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 494/300, 9.6 task/s, elapsed: 51s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 495/300, 9.6 task/s, elapsed: 52s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 496/300, 9.6 task/s, elapsed: 52s, ETA:   -19s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 497/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 498/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 499/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 500/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 501/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 502/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 503/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 504/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 505/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 506/300, 9.6 task/s, elapsed: 52s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 507/300, 9.6 task/s, elapsed: 53s, ETA:   -20s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 508/300, 9.6 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 509/300, 9.6 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 510/300, 9.7 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 511/300, 9.6 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 512/300, 9.7 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 513/300, 9.6 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 514/300, 9.7 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 515/300, 9.6 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 516/300, 9.7 task/s, elapsed: 53s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 517/300, 9.7 task/s, elapsed: 54s, ETA:   -21s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 518/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 519/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 520/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 521/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 522/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 523/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 524/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 525/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 526/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 527/300, 9.7 task/s, elapsed: 54s, ETA:   -22s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 528/300, 9.7 task/s, elapsed: 54s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 529/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 530/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 531/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 532/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 533/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 534/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 535/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 536/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 537/300, 9.7 task/s, elapsed: 55s, ETA:   -23s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 538/300, 9.7 task/s, elapsed: 55s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 539/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 540/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 541/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 542/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 543/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 544/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 545/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 546/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 547/300, 9.7 task/s, elapsed: 56s, ETA:   -24s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 548/300, 9.7 task/s, elapsed: 56s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 549/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 550/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 551/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 552/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 553/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 554/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 555/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 556/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 557/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 558/300, 9.7 task/s, elapsed: 57s, ETA:   -25s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 559/300, 9.7 task/s, elapsed: 57s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 560/300, 9.7 task/s, elapsed: 57s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 561/300, 9.7 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 562/300, 9.7 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 563/300, 9.7 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 564/300, 9.8 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 565/300, 9.7 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 566/300, 9.8 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 567/300, 9.7 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 568/300, 9.8 task/s, elapsed: 58s, ETA:   -26s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 569/300, 9.7 task/s, elapsed: 58s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 570/300, 9.8 task/s, elapsed: 58s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 571/300, 9.7 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 572/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 573/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 574/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 575/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 576/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 577/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 578/300, 9.8 task/s, elapsed: 59s, ETA:   -27s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 579/300, 9.8 task/s, elapsed: 59s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 580/300, 9.8 task/s, elapsed: 59s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 581/300, 9.8 task/s, elapsed: 59s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 582/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 583/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 584/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 585/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 586/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 587/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 588/300, 9.8 task/s, elapsed: 60s, ETA:   -28s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 589/300, 9.8 task/s, elapsed: 60s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 590/300, 9.8 task/s, elapsed: 60s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 591/300, 9.8 task/s, elapsed: 60s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 592/300, 9.8 task/s, elapsed: 60s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 593/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 594/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 595/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 596/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 597/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 598/300, 9.8 task/s, elapsed: 61s, ETA:   -29s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 599/300, 9.8 task/s, elapsed: 61s, ETA:   -30s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 600/300, 9.8 task/s, elapsed: 61s, ETA:   -30s2026-10-30 09:18:32,209 - mmseg - INFO - Summary:
+2026-10-30 09:18:32,228 - mmseg - INFO - 
++-------+--------------+-------------+--------------+---------------+--------------+---------+
+|  aAcc | IoU_by_pixel | F1_by_pixel | Acc_by_pixel | mIoU_by_image | mF1_by_image | mf_beta |
++-------+--------------+-------------+--------------+---------------+--------------+---------+
+| 99.07 |    74.02     |    82.64    |    84.28     |     28.07     |    37.58     |  37.58  |
++-------+--------------+-------------+--------------+---------------+--------------+---------+
+2026-10-30 09:18:34,567 - mmseg - INFO - Now best checkpoint is saved as best_mf_beta_iter_3000.pth.
+2026-10-30 09:18:34,567 - mmseg - INFO - Best mf_beta is 0.3758 at 3000 iter.
+2026-10-30 09:18:34,567 - mmseg - INFO - Exp name: fosp_SmokeSeg.py
+2026-10-30 09:18:34,567 - mmseg - INFO - Iter(val) [300]	aAcc: 0.9907, IoU_by_pixel: 0.7402, F1_by_pixel: 0.8264, Acc_by_pixel: 0.8428, mIoU_by_image: 0.2807, mF1_by_image: 0.3758, mf_beta: 0.3758
+
+===== 2026-10-30 09:19:40 EXIT 4294967295

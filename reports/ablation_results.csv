@@ -1,7 +1,12 @@
 ﻿experiment,seed,br_rho,rc_lambda,aux,micro_batch,epochs_done,best_val_batch_mIoU,best_val_epoch,status,test_P_all_primary_mIoU,test_P_all_primary_recall,test_lock_primary,test_BFF_primary_mIoU,test_AIFM_primary_mIoU,test_P_all_secondary_mIoU,test_P_all_secondary_recall,test_lock_secondary,test_BFF_secondary_mIoU,test_AIFM_secondary_mIoU
-BRRC_E1a_rho0.10_P_pidnet_s_seed42,42,0.1,0.0,none,3,50,0.5065,46,DONE,,,,,,,,,,
-BRRC_E1b_rho0.25_P_pidnet_s_seed42,42,0.25,0.0,none,3,50,0.5203,40,DONE,,,,,,,,,,
-BRRC_E2a_lam1_P_pidnet_s_seed42,42,0.0,1.0,none,3,50,0.5532,27,DONE,,,,,,,,,,
-BRRC_E2b_lam5_P_pidnet_s_seed42,42,0.0,5.0,none,3,50,0.5867,25,DONE,,,,,,,,,,
+BRRC_best_P_pidnet_s_seed2026,2026,0.0,5.0,none,3,50,0.5575,41,DONE,0.6164,0.6427,FINAL_BRRC,0.6886,0.5443,0.6049,0.6404,FINAL_BRRC,0.7321,0.4777
+BRRC_best_P_pidnet_s_seed7,7,0.0,5.0,none,3,50,0.5748,12,DONE,0.5949,0.6611,FINAL_BRRC,0.6807,0.5092,0.6276,0.6889,FINAL_BRRC,0.7113,0.5439
+BRRC_E1a_rho0.10_P_pidnet_s_seed42,42,0.1,0.0,none,3,50,0.5065,46,DONE,0.6169,0.6827,FINAL_BRRC,0.7124,0.5214,0.5566,0.6178,FINAL_BRRC,0.7409,0.3723
+BRRC_E1b_rho0.25_P_pidnet_s_seed42,42,0.25,0.0,none,3,50,0.5203,40,DONE,0.6084,0.7134,FINAL_BRRC,0.6977,0.519,0.5815,0.7244,FINAL_BRRC,0.7121,0.4509
+BRRC_E2a_lam1_P_pidnet_s_seed42,42,0.0,1.0,none,3,50,0.5532,27,DONE,0.5709,0.6377,FINAL_BRRC,0.6283,0.5136,0.6067,0.6765,FINAL_BRRC,0.7379,0.4755
+BRRC_E2b_lam5_P_pidnet_s_seed42,42,0.0,5.0,none,3,50,0.5867,25,DONE,0.624,0.6721,FINAL_BRRC,0.6887,0.5594,0.6077,0.6454,FINAL_BRRC,0.6877,0.5277
+BRRC_E3_best_P_pidnet_s_seed42,42,0.25,5.0,none,3,50,0.5605,23,DONE,0.6139,0.6732,FINAL_BRRC,0.6734,0.5543,0.6139,0.6732,FINAL_BRRC,0.6734,0.5543
 DSA_m3_P_pidnet_s_seed42,42,0.0,0.0,dsa,3,50,0.5421,26,DONE,0.5944,0.6661,S2_DSA_m3,0.6931,0.4958,0.6017,0.6657,S2_DSA_m3,0.7121,0.4914
+E0IN_m3_P_pidnet_s_seed2026,2026,0.0,0.0,none,3,50,0.5289,35,DONE,0.5924,0.6893,FINAL_BRRC,0.7245,0.4602,0.5831,0.6163,FINAL_BRRC,0.6956,0.4707
 E0IN_m3_P_pidnet_s_seed42,42,0,0,none,3,50,0.5269,32,DONE,0.5837,0.6326,S2_E0IN_m3,0.6653,0.5022,0.5414,0.5865,S2_E0IN_m3,0.7208,0.3621
+E0IN_m3_P_pidnet_s_seed7,7,0.0,0.0,none,3,50,0.5266,22,DONE,0.5877,0.6519,FINAL_BRRC,0.6859,0.4895,0.5946,0.6292,FINAL_BRRC,0.7019,0.4872

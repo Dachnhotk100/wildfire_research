@@ -82,13 +82,32 @@ def evaluate_model(fm, dataset, args, device, exp_name, subset=None):
 
 
 @torch.no_grad()
-def evaluate_predictor(predict, dataset, thresholds=(0.5,)):
+def evaluate_model_thresholds(fm, dataset, device, thresholds):
+    """PIDNet at several decision thresholds (independent per-image metrics; same forward/upsampling as
+    evaluate_model, whose 0.5 numbers remain the official upstream ones)."""
+    loader = torch.utils.data.DataLoader(dataset, batch_size=1, shuffle=False, num_workers=0)
+    rows = {t: [] for t in thresholds}
+    for batch in loader:
+        out = fm.model(batch["img"].to(device))
+        prob = torch.sigmoid(torch.nn.functional.interpolate(out[1], size=batch["img"].shape[-2:], mode="bilinear",
+                                                             align_corners=True))[0, 0].cpu().numpy()
+        gt = (batch["mask"][0, 0] > 0.5).numpy()
+        for t in thresholds:
+            rows[t].append(per_image_metrics(prob > t, gt))
+    return {"n_images": len(dataset), "by_threshold": {str(t): aggregate(r) for t, r in rows.items()}}
+
+
+@torch.no_grad()
+def evaluate_predictor(predict, dataset, thresholds=(0.5,), np_seed=None):
     """Comparison methods: `predict(image_path) -> prob [1080,1920]`; ground truth is the same upstream WFSeg
     manual-mask tensor as for PIDNet (resize 1080x1920 + round). Metrics: the independent per-image
-    implementation (validated equal to the upstream torchmetrics/torcheval functions, reports/evaluator_tests.json)."""
+    implementation (validated equal to the upstream torchmetrics/torcheval functions, reports/evaluator_tests.json).
+    np_seed: re-seed numpy before every image (FoSp samples np.random.randn at inference)."""
     rows = {t: [] for t in thresholds}
     for i in range(len(dataset)):
         gt = (dataset[i]["mask"][0] > 0.5).numpy()
+        if np_seed is not None:
+            np.random.seed(np_seed)
         prob = predict(Path(dataset.img_dir) / dataset.img_list[i]).numpy()
         assert prob.shape == gt.shape, (prob.shape, gt.shape)
         for t in thresholds:

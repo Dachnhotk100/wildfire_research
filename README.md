@@ -1,135 +1,152 @@
-# Wildfire Smoke Segmentation on UAV Imagery — Reproduction & Loss Design
+# Wildfire Smoke Segmentation on UAV Imagery — Reproduction, Benchmark & Loss Design
 
-Independent research project: **faithful reproduction** of the WACV 2025 paper
-*"Detecting Wildfires on UAVs with Real-Time Segmentation Trained by Larger Teacher Models"* (Pesonen et al.),
-a **benchmark of 5 segmentation methods** under one locked protocol, and a **pre-registered loss-function study (BRRC)**
-for smoke segmentation trained on SAM pseudo-labels. Everything runs on a single laptop GPU (RTX 3050, 6 GB).
+Independent research project on real-time wildfire **smoke segmentation** from UAV and tower-camera images:
 
-> Status (Oct 2026): reproduction complete; 4 of 5 comparison methods tested; BRRC ablation runs in progress.
-> The test set is evaluated **once**, at the end, under a hash-locked evaluation (see [Evaluation discipline](#evaluation-discipline)).
+1. a **faithful reproduction** of the WACV 2025 paper *"Detecting Wildfires on UAVs with Real-Time Segmentation
+   Trained by Larger Teacher Models"* (Pesonen et al.), including checkpoint forensics that explain why the released
+   code does not reproduce the paper;
+2. a **benchmark of 5 methods** under one locked protocol: same split, same labels, same evaluator;
+3. **BRRC**, a pre-registered loss-function study (Tversky term on SAM pseudo-labels), with 3 seeds and a one-shot,
+   hash-locked test;
+4. **validation-only threshold calibration**, a training-free improvement.
+
+Everything was run on a single laptop GPU (RTX 3050, 6 GB; capped at 5 GB VRAM).
+
+> Full report (Vietnamese, 21 pages, with figures and an examiner Q&A appendix):
+> [`reports/BaoCao_WildfireResearch.docx`](reports/BaoCao_WildfireResearch.docx).
+> Technical report: [`reports/final_report.md`](reports/final_report.md).
+> Plain-language summary: [`TONG_HOP_DU_AN.md`](TONG_HOP_DU_AN.md).
 
 ---
 
-## Highlights
+## Key results
 
-- **Reproduced the paper's main result**: PIDNet-S student, test mIoU **0.608** vs **0.594** reported
-  (Boreal 0.697 vs 0.689; AIFM 0.518 vs 0.498), within run-to-run noise.
-  Re-evaluating the authors' 4 released checkpoints matches Tables 2, 4 and 8 **to 3 decimals**.
-- **Found why the released code does not reproduce the paper** (0.474 instead of 0.594), using checkpoint forensics:
-  - ImageNet initialisation is disabled in the released code (`if False:`), but the authors' checkpoints were
-    ImageNet-initialised (cosine 0.964 to converted PIDNet-S ImageNet weights).
-  - The real learning rate is **1e-4** (the paper says 1e-3), proven by a **bit-exact float32 replay** of AdamW's
-    decoupled weight decay on zero-gradient parameters; the replay also recovers the selected epoch (S = 37).
-  - The boundary loss is identically **zero** in both the code and the released checkpoints (labels divided by 255).
-  - A companion dataset paper reports 80-image numbers as if they were 40-image numbers.
-- **Benchmarked 5 methods on the same split, labels and evaluator** (PIDNet-S, DSA, Mask2Former, SegFormer-B2, FoSp),
-  including running FoSp's official mmseg code on a modern PyTorch stack.
-- **Designed and pre-registered BRRC** (Boundary-Reliability & Recall-Calibrated loss) before any training,
-  with a fixed ablation grid, a validation-only selection rule and a seed-noise criterion for claiming improvement.
-- **Engineering under constraints**: 5 GB VRAM cap with exact gradient accumulation; an unattended job queue with
-  safe pause/resume across reboots; and a measured speed-up of ~20 % per epoch from a data-loader change that leaves every metric identical.
+### 1. Reproduction of WACV 2025
 
-## Results (test set, 80 manually annotated images)
+The test set has 80 manually annotated images. The metric is per-image mIoU of the smoke class (paper Eq. 1) at threshold 0.5.
 
-Metric: per-image mean IoU of the smoke class (paper Eq. 1, threshold 0.5). Protocol P = the paper's exact split.
-
-| Model | Source | mIoU (80) | Boreal (40) | AIFM (40) | Recall | Precision | F1 |
+| Model | Source | mIoU | Boreal (40) | AIFM (40) | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|---|
-| PIDNet-S, WACV 2025 paper | reported | 0.594 | 0.689 | 0.498 | 0.645 | 0.891 | 0.707 |
-| Authors' checkpoints (S/M/L, ablation) | re-evaluated | exact match | | | | | |
-| E0: released code as-is | trained | 0.474 | 0.738 | 0.210 | 0.524 | 0.678 | 0.561 |
-| **E0-IN: reproduction** (+ ImageNet init) | trained | **0.608** | 0.697 | **0.518** | 0.656 | 0.877 | **0.719** |
-| PIDNet-S baseline under 5 GB cap | trained | 0.584 | 0.665 | 0.502 | 0.633 | 0.851 | 0.698 |
-| DSA (ECCV 2024) on PIDNet-S | trained | 0.594 | 0.693 | 0.496 | 0.666 | 0.829 | 0.706 |
-| Mask2Former Swin-T | trained | 0.571 | 0.694 | 0.448 | 0.604 | 0.850 | 0.674 |
-| SegFormer-B2 | trained | 0.485 | 0.672 | 0.298 | 0.522 | 0.811 | 0.590 |
-| FoSp (AAAI 2024, official code) | training | – | | | | | |
-| BRRC (proposed) | final test pending | – | | | | | |
+| PIDNet-S (paper) | reported | 0.594 | 0.689 | 0.498 | 0.891 | 0.645 | 0.707 |
+| Authors' 4 checkpoints | re-evaluated | **exact match (3 decimals)** | | | | | |
+| E0: released code as-is | trained | 0.474 | 0.738 | 0.210 | 0.678 | 0.524 | 0.561 |
+| **E0-IN: + ImageNet init (what the authors actually did)** | trained | **0.608** | 0.697 | 0.518 | 0.877 | 0.656 | 0.719 |
 
-Single seed for every trained row. Seed noise for this model is at least ~0.04 test mIoU (estimated from the authors'
-own runs), so differences smaller than that are not claimed as real.
+**Forensic findings.** All were verified by running code and analysing weights:
+- **ImageNet initialisation is disabled** in the released code (`if False:`). The authors' checkpoint has cosine similarity 0.964 to the ImageNet weights; a run trained from scratch gives 0.0006.
+- **The real learning rate is 1e-4.** The paper says 1e-3. A float32 replay of AdamW weight decay on parameters that receive no gradient matches the authors' checkpoint **bit-exactly**, and also recovers that it was selected at epoch 37.
+- **The boundary loss is identically zero**, both in the code and in the authors' checkpoints: the boundary labels are scaled by 1/255. As a result, the paper's "full" and "w/o boundary loss" rows are the same computation (0.594 vs 0.633). That gap is therefore **run-to-run noise of about 0.04**.
+- The companion *Scientific Data* paper reports the 80-image SAM numbers as if they were 40-image numbers. On the 40 Boreal images the value is 0.646, not 0.636.
 
-### BRRC ablation (validation only; the test set is still locked)
+### 2. Benchmark (same protocol, 1 seed each, default thresholds)
 
-| Run | Change vs. baseline | best val mIoU | Recall | Precision | F1 |
+| Method | mIoU | Boreal | AIFM | Params | Inference (RTX 3050, fp32) |
 |---|---|---|---|---|---|
-| Baseline (5 GB) | – | 0.527 | 0.616 | 0.763 | 0.644 |
-| E1a | one-sided boundary down-weighting, ρ = 0.10 | 0.507 | 0.632 | 0.803 | 0.629 |
-| E1b | one-sided boundary down-weighting, ρ = 0.25 | 0.520 | 0.626 | 0.745 | 0.637 |
-| E2a | recall-calibrated Tversky term, λ = 1 | 0.553 | 0.696 | 0.760 | 0.682 |
-| **E2b** | recall-calibrated Tversky term, λ = 5 | **0.587** | **0.700** | **0.788** | **0.711** |
+| FoSp (AAAI 2024, official code, thr 0.4) | 0.613 | 0.674 | 0.551 | 47.3 M | 407 ms (pipeline) |
+| PIDNet-S reproduction (E0-IN) | 0.608 | 0.697 | 0.518 | 7.7 M | **61 ms** (network, 1080×1920) |
+| PIDNet-S baseline, 5 GB budget | 0.584 | 0.665 | 0.502 | 7.7 M | 61 ms |
+| Mask2Former Swin-T | 0.571 | 0.694 | 0.448 | 47.4 M | 270 ms |
+| SegFormer-B2 | 0.485 | 0.672 | 0.298 | 27.3 M | 169 ms |
+| *DSA (ECCV 2024, re-implemented; excluded from the main comparison)* | *0.594* | *0.693* | *0.496* | 7.7 M | 61 ms |
 
-The Tversky component helps on validation. Boundary down-weighting alone does not; this negative result is reported, not dropped.
-Still to run: the combined run E3, plus 2 extra seeds for both the baseline and the best BRRC variant, then the one-time locked test.
+### 3. BRRC (Tversky term, λ = 5) vs. the same-budget baseline, 3 seeds each
 
-## Method: BRRC loss
+| | Baseline (s42/7/2026) | BRRC (s42/7/2026) | Δ | Welch p |
+|---|---|---|---|---|
+| Test mIoU @ 0.5 | 0.588 ± 0.004 | 0.612 ± 0.015 | +0.024 | 0.10 |
+| Test mIoU @ validation-calibrated threshold | 0.597 ± 0.003 | **0.624 ± 0.006** | **+0.027** | **0.005** |
+| F1 @ calibrated threshold | 0.709 ± 0.003 | 0.739 ± 0.003 | +0.030 | < 0.001 |
+| Precision / Recall @ calibrated threshold | 0.788 / 0.709 | 0.896 / 0.678 | +0.109 / −0.031 | 0.03 / 0.33 |
 
-SAM pseudo-labels generated from bounding boxes are conservative: in the paper, precision is 0.91 and recall is 0.69 against manual masks.
-BRRC adds two weight-only terms to the unchanged PIDNet-S objective (labels are never modified):
+- **Where the gain comes from:** precision and the small-smoke AIFM images, **not** recall as originally hypothesised. The boundary down-weighting component (BR) gave a **negative result** and is reported as such.
+- **Threshold calibration** used validation only, with a pre-registered rule. It cut BRRC's seed spread from 0.015 to 0.006 and helped every method: SegFormer +0.076, Mask2Former +0.054.
+  The 80-image test set had already been seen in round 1, so these numbers are a **reused-test evaluation**.
+- **Inference cost is unchanged:** BRRC changes only the training loss, so the network, size and speed are identical to PIDNet-S.
 
-1. **Boundary reliability (BR)**: background pixels just outside each SAM mask get a reduced weight. The weight ramps linearly over a
-   radius that scales with smoke size, `r = clip(ρ·√A, 3, 40)` px. Distances are computed on the GPU with iterated max-pool dilation.
-2. **Recall calibration (RC)**: a per-image soft Tversky loss (α = 0.3, β = 0.7) on the main head, which penalises
-   false negatives more than false positives.
+![Test results](reports/figures/report_test_bars.png)
 
-This is a combination of known ideas (label-noise down-weighting near boundaries; the Tversky loss), and it is not claimed as a
-new algorithm. Design and decision rules are in [`reports/BRRC_DESIGN_PREREGISTRATION.md`](reports/BRRC_DESIGN_PREREGISTRATION.md);
-the implementation is [`research_extension/methods/brrc.py`](research_extension/methods/brrc.py), with unit tests showing it reduces exactly to the baseline loss when switched off.
+---
 
 ## Evaluation discipline
 
-- **Locked protocol**: [`reports/PROTOCOL_LOCK.md`](reports/PROTOCOL_LOCK.md) fixes the data, splits, metric and checkpoint rules up front.
-  - Every deviation (hardware-forced micro-batching, library versions, resume events) is logged there with its reason.
-- **Data integrity**: all 4,392 files of Boreal Forest Fire Subset C are verified against the publisher's SHA-256 checksums.
-  - Fixed manifests define each split; no samples are added, removed or re-split.
-- **Test-set lock**: during development, no test image, mask or statistic is read.
-  - Each test run is preceded by a lock file that records SHA-256 hashes of the code, configs, checkpoints and manifests.
-  - A separate evaluator refuses to run if anything changed, and refuses to run twice.
-  - An early lock was voided after a path bug; the incident is documented in [`reports/STAGE1_TEST_LOCK.md`](reports/STAGE1_TEST_LOCK.md).
-- **Selection on validation only**: checkpoints and hyperparameters are chosen on validation; every run is logged, failed and crashed ones included
-  ([`reports/EXPERIMENT_LEDGER.csv`](reports/EXPERIMENT_LEDGER.csv)).
+- **Locked protocol:** [`reports/PROTOCOL_LOCK.md`](reports/PROTOCOL_LOCK.md) records every configuration and every deviation from the paper, with reasons.
+- **Data integrity:** all 4,392 Boreal Subset C files are verified against the publisher's SHA-256 checksums.
+  - The split manifests are in [`data/manifests/`](data/manifests/).
+  - No samples were added, removed or re-split.
+- **Test lock:**
+  - Test images and masks are only hashed until evaluation.
+  - Every test run is preceded by a lock file recording the SHA-256 of code, checkpoints, configs and manifests ([`reports/locks/`](reports/locks/)).
+  - The evaluator refuses to run if anything changed, and refuses to run twice.
+  - An early lock was voided after a path bug that occurred before any test data was read. This is documented in [`reports/STAGE1_TEST_LOCK.md`](reports/STAGE1_TEST_LOCK.md).
+- **Pre-registration:** [`BRRC_DESIGN_PREREGISTRATION.md`](reports/BRRC_DESIGN_PREREGISTRATION.md), [`FINAL_EVALUATION_LOCK.md`](reports/FINAL_EVALUATION_LOCK.md), [`THRESHOLD_CALIBRATION_PREREG.md`](reports/THRESHOLD_CALIBRATION_PREREG.md).
+- **Ledger:** every run is logged, failed ones included, in [`reports/EXPERIMENT_LEDGER.csv`](reports/EXPERIMENT_LEDGER.csv) (23 runs). Per-epoch logs are in `experiments/*/epochs.csv`.
 
 ## Repository layout
 
 ```
 research_extension/
-  repro/        train_repro.py (PIDNet trainer: micro-batching, full-state resume, DSA/BRRC hooks), pause/resume scripts
-  eval/         evaluator_core.py, final_test_eval.py (locked one-shot test), make_lock.py, evaluator unit tests
-  methods/      brrc.py, dsa_loss.py (+ tests)
+  repro/        train_repro.py (PIDNet trainer: micro-batching, full-state resume, DSA/BRRC hooks), pause/resume
+  eval/         evaluator_core.py, final_test_eval.py (locked one-shot test), make_lock.py, threshold_calibration.py
+  methods/      brrc.py, dsa_loss.py (+ unit tests)
   compare/      train_hf.py (SegFormer/Mask2Former), run_fosp.py (official FoSp + compatibility shims), predictors.py
-  probes/       checkpoint forensics (init, exact-LR replay), memory/speed probes
+  probes/       checkpoint forensics (init, exact-LR replay), memory/speed probes, inference benchmark
   data_tools/   manifests, SAM-vs-bbox statistics, VOC view for FoSp
-configs/        queue.json (all jobs), FoSp config, experiment registry, pinned requirements
-tools/scripts/  queue_runner.py (unattended queue, retries, auto status reports), status_report.py, watch_progress.ps1
-reports/        protocol, reproduction gaps, literature review (10 methods), research gap, test results, locks, ledger
-experiments/    per-run epoch logs (epochs.csv), run metadata and summaries
-train.cmd / stop.cmd / watch.cmd   start/resume, safe stop, live progress
+configs/        queue.json (all jobs), FoSp configs, experiment registry, pinned requirements (3 environments)
+tools/scripts/  queue_runner.py (unattended queue), status_report.py, report/figure builders, portable-copy tools
+reports/        protocol, data integrity, reproduction, literature review, research gap, results, locks, ledger,
+                final report (md + docx), hybrid-KD framework draft
+experiments/    per-run logs, metadata and the PIDNet-S weights (best-val-mIoU checkpoint of every run)
+demo/           demo.py / demo.cmd — side-by-side predictions of the 5 models on your own images
+train.cmd / stop.cmd / watch.cmd   start/resume the queue, safe stop, live progress
 ```
-
-Detailed reports are written in Vietnamese. Code, configs and this README are in English.
 
 ## Reproducing
 
-Not included in this repository: the datasets (Boreal Forest Fire Subset C from Fairdata, the AIFM-remixed data),
-model checkpoints, Python environments and third-party code. Third-party code is used unmodified from:
-- the official WACV 2025 repository: `gitlab.com/fgi_nls/public/wildfire-real-time-segmentation` @ `2382c295`
-- FoSp: `github.com/LujianYao/FoSp` @ `02b9fd1`
-
-The environment is Python 3.8, torch 2.4.1+cu118 ([`configs/requirements_lock_py38.txt`](configs/requirements_lock_py38.txt)); see [`reports/environment.md`](reports/environment.md).
-Data download and verification steps are in [`reports/data_integrity.md`](reports/data_integrity.md).
-
-```bat
-train.cmd        :: start or resume the job queue (resumes from the last saved epoch) and show live progress
-stop.cmd         :: safe stop: waits for the next checkpoint, then stops
+**Third-party code** (not vendored; clone it into `third_party/` at these commits, unmodified):
+```bash
+git clone https://gitlab.com/fgi_nls/public/wildfire-real-time-segmentation third_party/wildfire-real-time-segmentation
+git -C third_party/wildfire-real-time-segmentation checkout 2382c295
+git clone https://github.com/LujianYao/FoSp third_party/FoSp
+git -C third_party/FoSp checkout 02b9fd1
 ```
 
-## Tech stack
+**Data** (not redistributed):
+- Boreal Forest Fire **Subset C** from Fairdata (CC BY 4.0).
+- The authors' re-arranged AI For Mankind data, via the Google Drive link in the WACV repository README.
 
-PyTorch, torchvision, Hugging Face Transformers (SegFormer, Mask2Former), MMSegmentation/mmcv (FoSp), torcheval,
-OpenCV, NumPy, pandas, PowerShell automation, Git.
+  Arrange them as described in [`reports/data_integrity.md`](reports/data_integrity.md), then check the result against [`data/manifests/protocol_P_manifest.csv`](data/manifests/protocol_P_manifest.csv) with `tools/scripts/verify_manifest.py`.
+
+**Environment:**
+- Python 3.8 and PyTorch 2.4.1+cu118. Pinned files: [`configs/requirements_lock_py38.txt`](configs/requirements_lock_py38.txt), `requirements_lock_cmp_py38.txt` (adds transformers 4.46.3 and mmcv 1.6.2 built without ops) and `requirements_lock_docs_py310.txt`.
+- For RTX 50xx GPUs, `tools/scripts/setup_new_machine.ps1` switches to Python 3.10 with torch 2.7.1+cu128.
+
+**Run:**
+```bat
+train.cmd          :: start/resume the job queue (configs/queue.json)
+stop.cmd           :: safe stop after the next checkpoint
+demo\demo.cmd path\to\images   :: needs the weights listed below
+```
+
+**Weights included:**
+- Every PIDNet-S run (`experiments/*/checkpoints/*_miou.pt`, about 30 MB each), plus the ImageNet initialisation (`checkpoints/pidnet_imagenet_converted/`, converted from the official PIDNet weights via OpenMMLab).
+- SegFormer-B2 (105 MB), Mask2Former (181 MB) and FoSp (363 MB) exceed GitHub's 100 MB file limit and are not included.
+
+## Not reproduced / limitations
+
+- **Not reproduced:**
+  - the BoxSnake teachers (no code available);
+  - Jetson Orin NX FPS (no hardware);
+  - the paper's Tables 6 and 7 (data unavailable);
+  - retraining PIDNet-M/L (GPU time).
+- **Validation uses SAM pseudo-labels** (conservative, recall 0.69 vs manual masks), while test uses manual masks. Selection on validation is therefore biased.
+- **Small test set** (80 images); the run-to-run noise is about 0.04.
+- **Seeds:** the comparison methods have 1 seed each; only the baseline and BRRC have 3.
+- **FoSp inference is stochastic:** the official code samples `np.random.randn`, which moves results by about 0.001 mIoU.
+- **BRRC is not a new algorithm.** It is a controlled empirical study of known components.
 
 ## References
 
-Pesonen et al., WACV 2025 · Xu et al., PIDNet, CVPR 2023 · Xie et al., SegFormer, NeurIPS 2021 · Cheng et al., Mask2Former, CVPR 2022 ·
-Yao et al., FoSp, AAAI 2024 · Yao et al., DSA, ECCV 2024 · Li et al., MultiNatSmoke, WACV 2026 · Salehi et al., Tversky loss, 2017.
-The full list with links is in [`paper/README.md`](paper/README.md); the review of 10 related methods is in [`reports/literature_review.md`](reports/literature_review.md).
+Pesonen et al., WACV 2025 · Xu et al., PIDNet, CVPR 2023 · Kirillov et al., SAM, ICCV 2023 · Yao et al., FoSp, AAAI 2024 ·
+Yao et al., DSA, ECCV 2024 · Xie et al., SegFormer, NeurIPS 2021 · Cheng et al., Mask2Former, CVPR 2022 · Li et al.,
+MultiNatSmoke, WACV 2026 · Salehi et al., Tversky loss, 2017.
+The full list is in [`paper/README.md`](paper/README.md) and in the report.

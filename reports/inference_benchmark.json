@@ -1,0 +1,30 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+ "n_images": 20,
+ "models": {
+  "PIDNet-S (also BRRC, same network)": {
+   "params": 7716291,
+   "ms_per_image_forward": 61.1,
+   "fps": 16.4,
+   "input": "1080x1920"
+  },
+  "FoSp (MiT-B3)": {
+   "params": 47252561,
+   "ms_per_image_pipeline": 406.5,
+   "fps": 2.5,
+   "input": "512 (own pipeline, incl. image loading)"
+  },
+  "SegFormer-B2": {
+   "params": 27347393,
+   "ms_per_image_pipeline": 169.0,
+   "fps": 5.9,
+   "input": "512 (own pipeline, incl. image loading)"
+  },
+  "Mask2Former Swin-T": {
+   "params": 47401340,
+   "ms_per_image_pipeline": 269.6,
+   "fps": 3.7,
+   "input": "512 (own pipeline, incl. image loading)"
+  }
+ }
+}

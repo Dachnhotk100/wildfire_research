@@ -1,0 +1,4 @@
+[2026-10-30 08:38:24] queue attempt 0 start args: D:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config D:/wildfire_research/configs/fosp_SmokeSeg.py --seed 2077 --max-vram-gb 5 --cpu-threads 2 log=D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077\queue_train.log
+[2026-10-30 08:44:46] queue attempt 0 exit code 4294967295
+[2026-10-30 08:44:56] queue attempt 0 start args: D:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config D:/wildfire_research/configs/fosp_SmokeSeg.py --seed 2077 --max-vram-gb 5 --cpu-threads 2 log=D:\wildfire_research\experiments\FoSp_SmokeSeg_seed2077\queue_train.log
+[2026-10-30 09:19:40] queue attempt 0 exit code 4294967295

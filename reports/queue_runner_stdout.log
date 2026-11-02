@@ -1,0 +1,5 @@
+[2026-10-30 08:44:56] queue runner started (pid 13960), 24 jobs
+[2026-10-30 08:44:56] train_FoSp_SmokeSeg: start attempt 0 (fresh/auto-resume)
+[2026-10-30 09:19:40] train_FoSp_SmokeSeg: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused
+[2026-10-30 09:19:40] queue paused; runner exits
+wrote D:\wildfire_research\reports\STATUS_REPORT.csv, D:\wildfire_research\reports\STATUS_REPORT_tests.csv, D:\wildfire_research\reports\STATUS_REPORT_2026-10-30.docx

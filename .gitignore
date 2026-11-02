@@ -1,11 +1,17 @@
-# datasets, checkpoints, environments and third-party code are not distributed here
-data/
+# datasets, environments, third-party code and large weights are not distributed here
+data/*
+!data/manifests/
 envs/
-checkpoints/
 third_party/
-experiments/**/*.pt
-experiments/**/*.pth
-*.pt
+tools/mingit/
+tools/uv/
+tools/uv_python/
+tools/hf_cache/
 *.pth
+experiments/**/*_state.pt
+experiments/**/*_last.pt
+demo/output/
+demo/images/
 __pycache__/
 *.pyc
+~$*

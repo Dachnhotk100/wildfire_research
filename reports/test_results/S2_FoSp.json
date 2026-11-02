@@ -1,0 +1,84 @@
+{
+ "lock_id": "S2_FoSp",
+ "lock_sha256": "12a1e2da091142b5a30c199f2378165f5f19e1b39b39f3f6b2af6e47bf9737eb",
+ "project_commit": "8928ecab9a6ab2747b81d2cc25b3c5b55b84f3d5-dirty",
+ "evaluated": "2026-10-25T14:07:49",
+ "threshold": 0.5,
+ "datasets": {
+  "P_all": {
+   "n_images": 80,
+   "models": {
+    "FoSp_best_val_mf_beta": {
+     "n_images": 80,
+     "by_threshold": {
+      "0.4": {
+       "mean_iou": 0.6133638023146561,
+       "mean_precision": 0.8642628053469856,
+       "mean_recall": 0.6633025781393059,
+       "mean_f1": 0.7243669111897834,
+       "mean_accuracy": 0.959581169222608
+      },
+      "0.5": {
+       "mean_iou": 0.5997464804962703,
+       "mean_precision": 0.8682198823836039,
+       "mean_recall": 0.6349657605986245,
+       "mean_f1": 0.7114947151026689,
+       "mean_accuracy": 0.9575631329571758
+      }
+     },
+     "n_trainable_params": 47252561
+    }
+   }
+  },
+  "BFF": {
+   "n_images": 40,
+   "models": {
+    "FoSp_best_val_mf_beta": {
+     "n_images": 40,
+     "by_threshold": {
+      "0.4": {
+       "mean_iou": 0.6738446789325951,
+       "mean_precision": 0.9846030180868194,
+       "mean_recall": 0.683931246356144,
+       "mean_f1": 0.7850223371650963,
+       "mean_accuracy": 0.9263617862654321
+      },
+      "0.5": {
+       "mean_iou": 0.6587612581894827,
+       "mean_precision": 0.9877854643660944,
+       "mean_recall": 0.6668143224513634,
+       "mean_f1": 0.7732569522541894,
+       "mean_accuracy": 0.9227920765817903
+      }
+     },
+     "n_trainable_params": 47252561
+    }
+   }
+  },
+  "AIFM": {
+   "n_images": 40,
+   "models": {
+    "FoSp_best_val_mf_beta": {
+     "n_images": 40,
+     "by_threshold": {
+      "0.4": {
+       "mean_iou": 0.5513697316469762,
+       "mean_precision": 0.7447176648215591,
+       "mean_recall": 0.6404537922001772,
+       "mean_f1": 0.662104476913469,
+       "mean_accuracy": 0.9926853660300926
+      },
+      "0.5": {
+       "mean_iou": 0.5387953412918693,
+       "mean_precision": 0.7485265761544795,
+       "mean_recall": 0.600866442021676,
+       "mean_f1": 0.6480431211804568,
+       "mean_accuracy": 0.9922459370177469
+      }
+     },
+     "n_trainable_params": 47252561
+    }
+   }
+  }
+ }
+}

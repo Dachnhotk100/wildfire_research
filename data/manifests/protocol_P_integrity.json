@@ -1,0 +1,178 @@
+{
+ "protocol": "P",
+ "manifest": "data\\manifests\\protocol_P_manifest.csv",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "counts": {
+  "images/train": 3252,
+  "images/valid": 701,
+  "images/test": 80,
+  "labels/train": 3243,
+  "labels/valid": 701,
+  "labels/test": 80,
+  "sam_masks/train": 3218,
+  "sam_masks/valid": 680,
+  "sam_masks/test": 80,
+  "manual_masks/test": 80
+ },
+ "test": {
+  "n_images": 80,
+  "n_images_by_source": {
+   "AIFM": 40,
+   "BFF": 40
+  },
+  "n_manual_masks": 80,
+  "images_without_manual_mask": [],
+  "note": "test content not decoded (test-set lock)"
+ },
+ "train": {
+  "n_images": 3252,
+  "n_by_source": {
+   "AIFM": 2068,
+   "BFF": 1184
+  },
+  "n_sam_masks": 3218,
+  "n_labels": 3243,
+  "images_without_sam_mask": [
+   "evoDJI_0001_frame216",
+   "evoDJI_0001_frame217",
+   "evoDJI_0001_frame218",
+   "evoDJI_0001_frame219",
+   "evoDJI_0001_frame220",
+   "heinola_DJI_0028_frame100",
+   "heinola_DJI_0028_frame103",
+   "heinola_DJI_0028_frame104",
+   "heinola_DJI_0028_frame107",
+   "heinola_DJI_0028_frame108",
+   "heinola_DJI_0028_frame110",
+   "heinola_DJI_0028_frame111",
+   "heinola_DJI_0028_frame114",
+   "heinola_DJI_0028_frame115",
+   "heinola_DJI_0028_frame116",
+   "heinola_DJI_0028_frame118",
+   "heinola_DJI_0028_frame119",
+   "heinola_DJI_0028_frame122",
+   "heinola_DJI_0028_frame123",
+   "heinola_DJI_0028_frame126",
+   "heinola_DJI_0028_frame127",
+   "heinola_DJI_0028_frame128",
+   "heinola_DJI_0028_frame131",
+   "heinola_DJI_0028_frame132",
+   "heinola_DJI_0028_frame133",
+   "heinola_DJI_0028_frame134",
+   "heinola_DJI_0028_frame95",
+   "heinola_DJI_0028_frame96",
+   "heinola_DJI_0028_frame97",
+   "heinola_DJI_0028_frame99",
+   "ruokolahti_DJI_0087_frame62",
+   "ruokolahti_DJI_0087_frame63",
+   "ruokolahti_DJI_0087_frame64",
+   "ruokolahti_DJI_0087_frame65"
+  ],
+  "sam_masks_without_image": [],
+  "images_without_label": [
+   "evoDJI_0001_frame216",
+   "evoDJI_0001_frame217",
+   "evoDJI_0001_frame218",
+   "evoDJI_0001_frame219",
+   "evoDJI_0001_frame220",
+   "ruokolahti_DJI_0087_frame62",
+   "ruokolahti_DJI_0087_frame63",
+   "ruokolahti_DJI_0087_frame64",
+   "ruokolahti_DJI_0087_frame65"
+  ],
+  "image_sizes": {
+   "AIFM 640x480": 2068,
+   "BFF 2048x1080": 906,
+   "BFF 1920x1080": 278
+  },
+  "image_modes": {
+   "RGB": 3252
+  },
+  "mask_sizes": {
+   "640x480": 2068,
+   "2048x1080": 872,
+   "1920x1080": 278
+  },
+  "mask_modes": {
+   "L": 3218
+  },
+  "mask_unique_value_sets": {
+   "(0, 255)": 3218
+  },
+  "empty_sam_masks": [],
+  "nonbinary_sam_masks": [],
+  "mask_image_size_mismatch": [],
+  "fg_fraction_mean_by_source": {
+   "BFF": 0.22444666503644156,
+   "AIFM": 0.005248267876571567
+  },
+  "fg_fraction_median_by_source": {
+   "BFF": 0.16648378725405094,
+   "AIFM": 0.001201171875
+  }
+ },
+ "valid": {
+  "n_images": 701,
+  "n_by_source": {
+   "AIFM": 453,
+   "BFF": 248
+  },
+  "n_sam_masks": 680,
+  "n_labels": 701,
+  "images_without_sam_mask": [
+   "heinola_DJI_0024_frame43",
+   "heinola_DJI_0024_frame44",
+   "heinola_DJI_0024_frame45",
+   "heinola_DJI_0024_frame47",
+   "heinola_DJI_0024_frame48",
+   "heinola_DJI_0024_frame49",
+   "heinola_DJI_0024_frame50",
+   "heinola_DJI_0024_frame51",
+   "heinola_DJI_0024_frame53",
+   "heinola_DJI_0024_frame54",
+   "heinola_DJI_0024_frame56",
+   "heinola_DJI_0024_frame57",
+   "heinola_DJI_0024_frame59",
+   "heinola_DJI_0024_frame60",
+   "heinola_DJI_0024_frame62",
+   "heinola_DJI_0024_frame63",
+   "heinola_DJI_0024_frame65",
+   "heinola_DJI_0024_frame66",
+   "heinola_DJI_0024_frame68",
+   "heinola_DJI_0024_frame69",
+   "heinola_DJI_0024_frame71"
+  ],
+  "sam_masks_without_image": [],
+  "images_without_label": [],
+  "image_sizes": {
+   "AIFM 640x480": 453,
+   "BFF 2048x1080": 210,
+   "BFF 1920x1080": 38
+  },
+  "image_modes": {
+   "RGB": 701
+  },
+  "mask_sizes": {
+   "640x480": 453,
+   "2048x1080": 189,
+   "1920x1080": 38
+  },
+  "mask_modes": {
+   "L": 680
+  },
+  "mask_unique_value_sets": {
+   "(0, 255)": 680
+  },
+  "empty_sam_masks": [],
+  "nonbinary_sam_masks": [],
+  "mask_image_size_mismatch": [],
+  "fg_fraction_mean_by_source": {
+   "BFF": 0.30372014518792156,
+   "AIFM": 0.009410304279341428
+  },
+  "fg_fraction_median_by_source": {
+   "BFF": 0.21907868561921295,
+   "AIFM": 0.0013509114583333333
+  }
+ }
+}

@@ -16,6 +16,8 @@ Everything was run on a single laptop GPU (RTX 3050, 6 GB; capped at 5 GB VRAM).
 > [`reports/BaoCao_WildfireResearch.docx`](reports/BaoCao_WildfireResearch.docx).
 > Technical report: [`reports/final_report.md`](reports/final_report.md).
 > Plain-language summary: [`TONG_HOP_DU_AN.md`](TONG_HOP_DU_AN.md).
+> Submitted course report (PDF, 42 pages): [`reports/BaoCao_PhanDoanKhoiChayRung_TheoMau.pdf`](reports/BaoCao_PhanDoanKhoiChayRung_TheoMau.pdf).
+> **Resuming the project:** [`HANDOFF.md`](HANDOFF.md). The full working conversation with Claude Code is in [`docs/chat/CHAT_TRANSCRIPT.md`](docs/chat/CHAT_TRANSCRIPT.md); personal data and tool outputs have been removed.
 
 ---
 

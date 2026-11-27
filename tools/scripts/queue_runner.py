@@ -11,6 +11,7 @@ retrying and exits; resume_queue.ps1 removes the flag and restarts this runner.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -22,7 +23,15 @@ REP = ROOT / "reports"
 STATUS = REP / "queue_status.json"
 PAUSE = REP / "QUEUE_PAUSE"
 QUEUE = ROOT / "configs" / "queue.json"
-GIT = ROOT / "tools" / "mingit" / "cmd" / "git.exe"
+_bundled_git = ROOT / "tools" / "mingit" / "cmd" / "git.exe"
+# Portable copy ships its own git (tools/mingit); a fresh `git clone` (bootstrap_fresh_machine.ps1) has no
+# tools/mingit and relies on a system-installed Git for Windows instead -- fall back to PATH in that case.
+_path_git = shutil.which("git")
+GIT = _bundled_git if _bundled_git.exists() else Path(_path_git) if _path_git else None
+# Push each auto-commit to `origin` too (best-effort: a rented/unattended machine may have no credentials
+# cached yet, or no network at that instant -- never let a failed push crash the queue). Set
+# WFSEG_AUTO_PUSH=0 in the environment to disable (e.g. if origin isn't yours to push to).
+AUTO_PUSH = os.environ.get("WFSEG_AUTO_PUSH", "1") != "0"
 PY = {"wfseg": ROOT / "envs" / "wfseg_py38" / "Scripts" / "python.exe",
       "cmp": ROOT / "envs" / "cmp_py38" / "Scripts" / "python.exe",
       "docs": ROOT / "envs" / "docs" / "Scripts" / "python.exe"}
@@ -57,10 +66,18 @@ def report_and_commit(msg):
     env = dict(os.environ)
     subprocess.run([str(PY["docs"]), "-I", str(ROOT / "tools" / "scripts" / "status_report.py")],
                    cwd=ROOT, env=env, creationflags=BELOW_NORMAL)
-    if not (GIT.exists() and (ROOT / ".git").exists()):   # portable copy without git: reports are still written
-        return
+    if GIT is None or not (ROOT / ".git").exists():
+        return   # no usable git binary (bundled or on PATH): reports are still written to disk, just not committed
     subprocess.run([str(GIT), "add", "-A"], cwd=ROOT, capture_output=True)
-    subprocess.run([str(GIT), "commit", "-q", "-m", f"[queue] {msg}"], cwd=ROOT, capture_output=True)
+    committed = subprocess.run([str(GIT), "commit", "-q", "-m", f"[queue] {msg}"], cwd=ROOT, capture_output=True)
+    if AUTO_PUSH and committed.returncode == 0:
+        push = subprocess.run([str(GIT), "push"], cwd=ROOT, capture_output=True, text=True)
+        if push.returncode != 0:
+            # Most likely cause on a fresh rented machine: no cached GitHub credentials yet (see
+            # bootstrap_fresh_machine.ps1 / README "Pushing progress to GitHub"). Never crash the queue over
+            # this -- the commit is still safe locally and status_report.py already wrote the human-readable
+            # report; just log it so it's visible in reports/queue_status.json.
+            event(load_status(), f"git push failed (will retry next event): {push.stderr.strip()[:300]}")
 
 
 def run(cmd, log_path, env_extra=None):

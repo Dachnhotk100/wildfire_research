@@ -44,6 +44,12 @@ def parse():
     ap.add_argument("--manifest", required=True, help="manifest CSV whose hash is logged")
     ap.add_argument("--model-size", default="s")
     ap.add_argument("--init-imagenet", default="", help="converted PIDNet ImageNet state dict (official key names)")
+    ap.add_argument("--arch", default="pidnet", choices=["pidnet", "pidnet_mit_hybrid"],
+                     help="pidnet_mit_hybrid: I-branch replaced by a MiT-B1 encoder (methods/pidnet_mit_hybrid.py)")
+    ap.add_argument("--mit-variant", default="nvidia/mit-b1", help="HF hub id of the MiT encoder (arch=pidnet_mit_hybrid)")
+    ap.add_argument("--mit-no-pretrained", action="store_true", help="random-init the MiT encoder (debug/ablation only)")
+    ap.add_argument("--mit-lr", type=float, default=None, help="differential LR for the MiT encoder (default: --lr)")
+    ap.add_argument("--mit-warmup-epochs", type=int, default=0, help="linear LR warmup for the MiT param group")
     ap.add_argument("--lr", type=float, default=1e-4)          # upstream train.py
     ap.add_argument("--weight-decay", type=float, default=1e-2)  # AdamW default used upstream
     ap.add_argument("--pos-weight", type=float, default=2.5)    # upstream train.py
@@ -84,7 +90,18 @@ def build_model(a):
     config.MODEL.NAME = "pidnet_" + a.model_size
     model = get_seg_model(cfg=config, imgnet_pretrained=True)  # upstream: pretrained loading is disabled (if False)
     init = getattr(a, "init_imagenet", "")
-    if init:
+    arch = getattr(a, "arch", "pidnet")
+    if arch == "pidnet_mit_hybrid":
+        # Hybrid: I-branch (CNN context branch) replaced by a pretrained MiT-B1 (SegFormer encoder) run on a
+        # half-resolution copy of the input (research_extension/methods/pidnet_mit_hybrid.py). `init` here is
+        # ImageNet init for the retained P/D branches + stem ONLY (see build_hybrid_model docstring); the MiT
+        # encoder gets its own ImageNet weights from HF hub (or random init with --mit-no-pretrained).
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "research_extension" / "methods"))
+        from pidnet_mit_hybrid import build_hybrid_model
+        model = build_hybrid_model(config, mit_variant=a.mit_variant, mit_pretrained=not a.mit_no_pretrained,
+                                    imagenet_init=init)
+    elif init:
         # P/I-branch ImageNet weights (official PIDNet, converted by OpenMMLab; key names restored by
         # convert_mmseg_pidnet_imagenet.py). Same effect as upstream's commented-out shape-matched loader.
         sd = torch.load(init, map_location="cpu")
@@ -212,8 +229,19 @@ def main():
         emb_dim = fm.model.final_layer.conv1.in_channels  # DFM output fed to the final head
         aux = DSALoss(emb_dim, k=a.dsa_k, eps=a.dsa_eps).to(device)
         fm.model.final_layer.register_forward_hook(lambda mod, inp, out: feats.__setitem__("emb", inp[0]))
-    params = list(fm.parameters()) + (list(aux.parameters()) if aux is not None else [])
-    optim = torch.optim.AdamW(params, lr=a.lr, weight_decay=a.weight_decay)
+    mit_hybrid = getattr(a, "arch", "pidnet") == "pidnet_mit_hybrid"
+    if mit_hybrid:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "research_extension" / "methods"))
+        from pidnet_mit_hybrid import differential_param_groups
+        mit_lr = a.mit_lr if a.mit_lr is not None else a.lr
+        groups = differential_param_groups(fm.model, lr_pidnet=a.lr, lr_mit=mit_lr, weight_decay=a.weight_decay)
+        if aux is not None:
+            groups.append({"params": list(aux.parameters()), "lr": a.lr, "weight_decay": a.weight_decay})
+        optim = torch.optim.AdamW(groups)
+    else:
+        params = list(fm.parameters()) + (list(aux.parameters()) if aux is not None else [])
+        optim = torch.optim.AdamW(params, lr=a.lr, weight_decay=a.weight_decay)
     state_path = out / "checkpoints" / f"{a.exp}_state.pt"
     start_epoch, best_loss, best_iou = 0, float("inf"), -float("inf")
     if a.resume and state_path.exists():
@@ -250,6 +278,9 @@ def main():
     t_start = time.time()
     last_aux = float("nan")
     for epoch in range(start_epoch, a.epochs):
+        if mit_hybrid and a.mit_warmup_epochs > 0:
+            from pidnet_mit_hybrid import set_mit_warmup_lr
+            set_mit_warmup_lr(optim, epoch=epoch, lr_mit=mit_lr, warmup_epochs=a.mit_warmup_epochs)
         torch.cuda.reset_peak_memory_stats()
         t0 = time.time()
         fm.train()

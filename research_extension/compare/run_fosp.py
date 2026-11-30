@@ -16,6 +16,32 @@ ROOT = Path(__file__).resolve().parents[2]
 FOSP = ROOT / "third_party" / "FoSp"
 
 
+def patch_mmcv_collect_env():
+    """Compatibility shim (logging only, no numerical effect): mmcv 1.6.2 `collect_env()` initialises the MSVC
+    compiler on Windows just to print its version and only catches CalledProcessError. On a PC without Visual C++
+    Build Tools (e.g. a rented machine) it raises DistutilsPlatformError and the official train.py aborts before
+    training. Fall back to the same report without the compiler line."""
+    import mmcv
+    import mmcv.utils
+    import mmcv.utils.env as env
+    orig = env.collect_env
+
+    def collect_env():
+        try:
+            return orig()
+        except Exception as ex:  # compiler probe failed; everything else is informational
+            import collections
+            import torch
+            return collections.OrderedDict([
+                ("sys.platform", sys.platform), ("Python", sys.version.replace("\n", "")),
+                ("CUDA available", torch.cuda.is_available()),
+                ("GPU 0", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "-"),
+                ("PyTorch", torch.__version__), ("MMCV", mmcv.__version__),
+                ("MSVC", f"n/a ({type(ex).__name__})")])
+    env.collect_env = collect_env
+    mmcv.utils.collect_env = collect_env
+
+
 def patch_mmcv_scatter():
     """Compatibility shim (no numerical effect): mmcv < 1.7.1 passes an int GPU id to
     torch.nn.parallel._functions._get_stream, which PyTorch >= 2.0 expects as torch.device. This mirrors the
@@ -80,6 +106,7 @@ def main():
             min(1.0, a.max_vram_gb * 2**30 / torch.cuda.get_device_properties(0).total_memory))
     for p in (FOSP / "inpainter_setting", FOSP):
         sys.path.insert(0, str(p))
+    patch_mmcv_collect_env()
     patch_mmcv_scatter()
     patch_fosp_plugins()
     patch_fosp_smokeseg_metric()

@@ -1016,6 +1016,68 @@
    "needs": "kd_maps_oof_f2"
   },
   {
+   "id": "train_FoSp_oof_f1_r2",
+   "kind": "fosp",
+   "env": "cmp",
+   "exp": "FoSp_P_oof_f1_seed2077",
+   "cmd": [
+    "research_extension/compare/run_fosp.py",
+    "--config",
+    "H:/wildfire_research/configs/fosp_P_oof_f1.py",
+    "--seed",
+    "2077",
+    "--max-vram-gb",
+    "6",
+    "--cpu-threads",
+    "2"
+   ]
+  },
+  {
+   "id": "kd_maps_oof_f1_r2",
+   "kind": "script",
+   "env": "cmp",
+   "cmd": [
+    "research_extension/kd/fosp_prob_maps.py",
+    "--config",
+    "configs/fosp_P_oof_f1.py",
+    "--checkpoint",
+    "GLOB:experiments/FoSp_P_oof_f1_seed2077/best_mf_beta_iter_*.pth",
+    "--stems-file",
+    "data/views/fosp_P_trainval/ImageSets/Segmentation/holdout_f1.txt",
+    "--out-dir",
+    "data/teacher_maps/fosp_oof_K3",
+    "--tag",
+    "oof_f1",
+    "--done-file",
+    "reports/kd/maps_oof_f1.json",
+    "--max-vram-gb",
+    "6"
+   ],
+   "done_file": "reports/kd/maps_oof_f1.json",
+   "log": "reports/kd/logs/kd_maps_oof_f1_r2.log",
+   "needs": "train_FoSp_oof_f1_r2"
+  },
+  {
+   "id": "kd_g0_oof_f1_r2",
+   "kind": "script",
+   "env": "cmp",
+   "cmd": [
+    "research_extension/kd/g0_gate.py",
+    "--maps-dir",
+    "data/teacher_maps/fosp_oof_K3",
+    "--stems-file",
+    "data/views/fosp_P_trainval/ImageSets/Segmentation/holdout_f1.txt",
+    "--require-all",
+    "--label",
+    "oof_f1",
+    "--out",
+    "reports/kd/G0_oof_f1.json"
+   ],
+   "done_file": "reports/kd/G0_oof_f1.json",
+   "log": "reports/kd/logs/kd_g0_oof_f1_r2.log",
+   "needs": "kd_maps_oof_f1_r2"
+  },
+  {
    "id": "train_FoSp_oof_f3",
    "kind": "fosp",
    "env": "cmp",

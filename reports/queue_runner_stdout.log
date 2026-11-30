@@ -27,3 +27,6 @@ wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\repor
 [2026-12-01 01:43:57] train_FoSp_oof_f1: start attempt 2 (fresh/auto-resume)
 [2026-12-01 01:44:00] train_FoSp_oof_f1: CRASH exit 1 (attempt 3/3); log tail saved
 wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx
+[2026-12-01 01:45:04] train_FoSp_oof_f1: start attempt 3 (fresh/auto-resume)
+[2026-12-01 01:45:07] train_FoSp_oof_f1: CRASH exit 1 (attempt 4/3); log tail saved
+wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx

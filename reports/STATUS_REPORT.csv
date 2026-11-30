@@ -13,7 +13,7 @@ E0IN_m3_P_pidnet_s_seed2026,"PIDNet-S baseline (5 GB), seed 2026",Giai đoạn 2
 E0IN_m3_P_pidnet_s_seed42,"PIDNet-S (như E0-IN), micro-batch 3 (giới hạn 5 GB)",baseline so sánh dưới ràng buộc 5 GB,DONE,50,50,0.5269,32,val_iou,2.016,0,2,0,3,,S2_E0IN_m3
 E0IN_m3_P_pidnet_s_seed7,"PIDNet-S baseline (5 GB), seed 7",Giai đoạn 2 - nhiễu theo seed,DONE,50,50,0.5266,22,val_iou,5.885,0,1,0,2,,FINAL_BRRC
 E0IN_P_pidnet_s_seed42,PIDNet-S teacher-student (WACV 2025) + khởi tạo ImageNet như tác giả,Giai đoạn 1 - tái thực nghiệm chính,DONE,50,50,0.5247,39,val_iou,1.549,1,0,0,3,"user approved finishing E0-IN at current config (~5.2 GB VRAM, slightly above the 5 GB budget) while the GPU is otherwise idle; future runs capped at <=5 GB",S1c_E0IN
-FoSp_P_oof_f1_seed2077,,,STOPPED/CRASHED,0,,,,val_iou,,3,0,0,0,,
+FoSp_P_oof_f1_seed2077,,,STOPPED/CRASHED,0,,,,val_iou,,4,0,0,0,,
 FoSp_P_seed2077,"FoSp (AAAI 2024, code chính thức)",phương pháp so sánh,DONE,41,40,0.6151,24,mf_beta,,0,2,0,0,,S2_FoSp
 FoSp_SmokeSeg_seed2077,"FoSp (AAAI 2024, code chính thức) trên SmokeSeg (dữ liệu gốc của paper)",HỦY theo quyết định người dùng 2026-10-30 (dừng ở iter 3000/120000; test chưa chấm),INCOMPLETE,1,40,0.3758,2,mf_beta,0.0,0,2,0,0,,
 Mask2FormerSwinT_P_seed42,Mask2Former Swin-T (công thức MultiNatSmoke),phương pháp so sánh,DONE,20,20,0.5774,18,val_iou,3.559,0,4,0,5,,S2_Mask2FormerSwinT

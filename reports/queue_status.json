@@ -202,7 +202,8 @@
   "[2026-12-01 01:45:11] kd_maps_oof_f1: skipped because prerequisite train_FoSp_oof_f1 did not succeed",
   "[2026-12-01 01:45:11] kd_g0_oof_f1: skipped because prerequisite kd_maps_oof_f1 did not succeed",
   "[2026-12-01 01:45:11] train_FoSp_oof_f2: start attempt 0 (fresh/auto-resume)",
-  "[2026-12-01 01:45:13] train_FoSp_oof_f2: CRASH exit 1 (attempt 1/3); log tail saved"
+  "[2026-12-01 01:45:13] train_FoSp_oof_f2: CRASH exit 1 (attempt 1/3); log tail saved",
+  "[2026-12-01 01:46:17] train_FoSp_oof_f2: start attempt 1 (fresh/auto-resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -371,7 +372,7 @@
   }
  },
  "runner_pid": 13260,
- "updated": "2026-12-01 01:45:13",
+ "updated": "2026-12-01 01:46:17",
  "pending": [
   "train_FoSp_oof_f2",
   "kd_maps_oof_f2",
@@ -382,5 +383,5 @@
   "kd_g0_oof",
   "train_A0rerun"
  ],
- "current_exp": null
+ "current_exp": "FoSp_P_oof_f2_seed2077"
 }

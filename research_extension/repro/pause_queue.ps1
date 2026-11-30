@@ -5,7 +5,7 @@
 #    FoSp checkpoints every 1000 updates via its own runner, so -Now is used for it);
 # 3) stops the training process tree. Resume later with resume_queue.ps1.
 param([switch]$Now)
-$root = 'D:\wildfire_research'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 New-Item -ItemType File -Force "$root\reports\QUEUE_PAUSE" | Out-Null
 $all = Get-CimInstance Win32_Process
 $train = $all | Where-Object { $_.Name -eq 'python.exe' -and $_.CommandLine -match 'train_repro|train_hf|run_fosp' }
@@ -42,3 +42,4 @@ $frontier = $ids
 while ($frontier.Count) { $frontier = @($all | Where-Object { $frontier -contains $_.ParentProcessId } | ForEach-Object { $_.ProcessId }); $ids += $frontier }
 foreach ($id in ($ids | Select-Object -Unique)) { Stop-Process -Id $id -Force -ErrorAction SilentlyContinue }
 "[{0}] queue PAUSED by pause_queue.ps1 (experiment {1})" -f (Get-Date -Format o), $exp | Tee-Object -FilePath "$root\reports\queue_pause.log" -Append
+

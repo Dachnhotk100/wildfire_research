@@ -1,7 +1,7 @@
-# Live, read-only view of the experiment queue: follows the log of whichever job is running and prints a
+﻿# Live, read-only view of the experiment queue: follows the log of whichever job is running and prints a
 # summary line (epochs done, ETA, GPU) every minute. Closing this window does NOT affect training.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\scripts\watch_progress.ps1
-$root = 'D:\wildfire_research'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $Host.UI.RawUI.WindowTitle = 'Wildfire training progress (close = stop watching only)'
 $registry = Get-Content "$root\configs\experiments_registry.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $exp = ''; $log = ''; $pos = 0L; $lastSummary = [datetime]::MinValue
@@ -63,3 +63,4 @@ while ($true) {
     if (((Get-Date) - $lastSummary).TotalSeconds -ge 60) { Write-Summary $exp; $lastSummary = Get-Date }
     Start-Sleep -Seconds 5
 }
+

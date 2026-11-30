@@ -64,3 +64,36 @@ Traceback (most recent call last):
 distutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
 
 ===== 2026-12-01 01:42:53 EXIT 1
+
+===== 2026-12-01 01:43:57 START H:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config H:/wildfire_research/configs/fosp_P_oof_f1.py --seed 2077 --max-vram-gb 6 --cpu-threads 2
+H:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-12-01 01:44:00,277 - mmseg - INFO - OpenCV num_threads is `16
+2026-12-01 01:44:00,277 - mmseg - INFO - OMP num threads is 2
+2026-12-01 01:44:00,277 - mmseg - INFO - MKL num threads is 2
+Traceback (most recent call last):
+  File "H:\wildfire_research\research_extension\compare\run_fosp.py", line 102, in <module>
+    main()
+  File "H:\wildfire_research\research_extension\compare\run_fosp.py", line 98, in main
+    runpy.run_path(str(FOSP / "tools" / "train.py"), run_name="__main__")
+  File "H:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "H:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "H:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "H:\wildfire_research\third_party\FoSp\tools\train.py", line 245, in <module>
+    main()
+  File "H:\wildfire_research\third_party\FoSp\tools\train.py", line 179, in main
+    env_info_dict = collect_env()
+  File "H:\wildfire_research\third_party\FoSp\mmseg\utils\collect_env.py", line 10, in collect_env
+    env_info = collect_base_env()
+  File "H:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\utils\env.py", line 100, in collect_env
+    ccompiler.initialize()
+  File "H:\wildfire_research\envs\cmp_py38\lib\site-packages\setuptools\_distutils\_msvccompiler.py", line 289, in initialize
+    vc_env = _get_vc_env(plat_spec)
+  File "H:\wildfire_research\envs\cmp_py38\lib\site-packages\setuptools\_distutils\_msvccompiler.py", line 150, in _get_vc_env
+    raise DistutilsPlatformError(
+distutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+===== 2026-12-01 01:44:00 EXIT 1

@@ -1,0 +1,3 @@
+2026-12-01 01:42:53,212 - mmseg - INFO - OpenCV num_threads is `16
+2026-12-01 01:42:53,212 - mmseg - INFO - OMP num threads is 2
+2026-12-01 01:42:53,212 - mmseg - INFO - MKL num threads is 2

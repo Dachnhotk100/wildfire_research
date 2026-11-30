@@ -1,0 +1,57 @@
+{
+ "label": "insample",
+ "split": "train",
+ "maps_dirs": [
+  "H:\\wildfire_research\\data\\teacher_maps\\fosp_insample"
+ ],
+ "n_requested": 0,
+ "n_missing_maps": 0,
+ "thresholds": {
+  "iou_max": 0.95,
+  "soft_min": 0.01,
+  "pred": 0.5,
+  "soft_band": [
+   0.2,
+   0.8
+  ]
+ },
+ "ALL": {
+  "n_img": 0,
+  "n_img_scored": 0,
+  "n_img_without_sam_mask": 0,
+  "n_img_without_box": 0,
+  "iou_mean_img": null,
+  "iou_global": null,
+  "soft_frac": null,
+  "pred_outside_box": null,
+  "cand_fn_in_box": null,
+  "cand_rev": null,
+  "iou_by_sam_size": {}
+ },
+ "AIFM": {
+  "n_img": 0,
+  "n_img_scored": 0,
+  "n_img_without_sam_mask": 0,
+  "n_img_without_box": 0,
+  "iou_mean_img": null,
+  "iou_global": null,
+  "soft_frac": null,
+  "pred_outside_box": null,
+  "cand_fn_in_box": null,
+  "cand_rev": null,
+  "iou_by_sam_size": {}
+ },
+ "BFF": {
+  "n_img": 0,
+  "n_img_scored": 0,
+  "n_img_without_sam_mask": 0,
+  "n_img_without_box": 0,
+  "iou_mean_img": null,
+  "iou_global": null,
+  "soft_frac": null,
+  "pred_outside_box": null,
+  "cand_fn_in_box": null,
+  "cand_rev": null,
+  "iou_by_sam_size": {}
+ }
+}

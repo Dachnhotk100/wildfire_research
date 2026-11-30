@@ -1,0 +1,5 @@
+
+===== 2026-12-01 01:41:41 START H:\wildfire_research\envs\cmp_py38\Scripts\python.exe H:\wildfire_research\research_extension\kd\g0_gate.py --maps-dir data/teacher_maps/fosp_insample --label insample --out reports/kd/G0_insample.json
+{"label": "insample", "n_requested": 0, "n_missing_maps": 0, "ALL": {"iou_mean_img": null, "soft_frac": null, "cand_fn_in_box": null}}
+
+===== 2026-12-01 01:41:41 EXIT 0

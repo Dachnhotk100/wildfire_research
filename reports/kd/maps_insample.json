@@ -1,0 +1,4 @@
+{
+ "status": "skipped_no_checkpoint",
+ "checkpoint": "GLOB:experiments/FoSp_P_seed2077/best_mf_beta_iter_*.pth"
+}

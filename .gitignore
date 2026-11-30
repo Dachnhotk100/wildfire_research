@@ -21,3 +21,5 @@ data/_download/
 tools/torch_home/
 experiments/_smoke*/
 reports/HEARTBEAT_STOP
+
+reports/kd/logs/night_run_*.log

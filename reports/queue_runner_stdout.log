@@ -1,5 +1,26 @@
-[2026-10-30 08:44:56] queue runner started (pid 13960), 24 jobs
-[2026-10-30 08:44:56] train_FoSp_SmokeSeg: start attempt 0 (fresh/auto-resume)
-[2026-10-30 09:19:40] train_FoSp_SmokeSeg: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused
-[2026-10-30 09:19:40] queue paused; runner exits
-wrote D:\wildfire_research\reports\STATUS_REPORT.csv, D:\wildfire_research\reports\STATUS_REPORT_tests.csv, D:\wildfire_research\reports\STATUS_REPORT_2026-10-30.docx
+[2026-12-01 01:41:37] queue runner started (pid 13260), 35 jobs
+[2026-12-01 01:41:37] kd_maps_insample: done -> reports/kd/maps_insample.json
+wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx
+[2026-12-01 01:41:41] git push failed (will retry next event): remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the 
+[2026-12-01 01:41:41] kd_g0_insample: done -> reports/kd/G0_insample.json
+wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx
+[2026-12-01 01:41:44] git push failed (will retry next event): remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the 
+[2026-12-01 01:41:44] train_FoSp_oof_f1: start attempt 0 (fresh/auto-resume)
+[2026-12-01 01:41:47] train_FoSp_oof_f1: CRASH exit 1 (attempt 1/3); log tail saved
+wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx
+[2026-12-01 01:41:50] git push failed (will retry next event): remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the 
+[2026-12-01 01:42:50] train_FoSp_oof_f1: start attempt 1 (fresh/auto-resume)
+[2026-12-01 01:42:53] train_FoSp_oof_f1: CRASH exit 1 (attempt 2/3); log tail saved
+wrote H:\wildfire_research\reports\STATUS_REPORT.csv, H:\wildfire_research\reports\STATUS_REPORT_tests.csv, H:\wildfire_research\reports\STATUS_REPORT_2026-12-01.docx

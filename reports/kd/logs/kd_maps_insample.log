@@ -1,0 +1,5 @@
+
+===== 2026-12-01 01:41:37 START H:\wildfire_research\envs\cmp_py38\Scripts\python.exe H:\wildfire_research\research_extension\kd\fosp_prob_maps.py --config configs/fosp_P.py --checkpoint GLOB:experiments/FoSp_P_seed2077/best_mf_beta_iter_*.pth --stems-file data/views/fosp_P_trainval/ImageSets/Segmentation/train.txt --out-dir data/teacher_maps/fosp_insample --tag insample --done-file reports/kd/maps_insample.json --max-vram-gb 6 --skip-if-missing
+checkpoint not found -> skipped: GLOB:experiments/FoSp_P_seed2077/best_mf_beta_iter_*.pth
+
+===== 2026-12-01 01:41:37 EXIT 0

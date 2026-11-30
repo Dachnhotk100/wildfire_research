@@ -186,7 +186,14 @@
   "[2026-10-30 08:44:56] queue runner started (pid 13960), 24 jobs",
   "[2026-10-30 08:44:56] train_FoSp_SmokeSeg: start attempt 0 (fresh/auto-resume)",
   "[2026-10-30 09:19:40] train_FoSp_SmokeSeg: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
-  "[2026-10-30 09:19:40] queue paused; runner exits"
+  "[2026-10-30 09:19:40] queue paused; runner exits",
+  "[2026-12-01 01:41:37] queue runner started (pid 13260), 35 jobs",
+  "[2026-12-01 01:41:37] kd_maps_insample: done -> reports/kd/maps_insample.json",
+  "[2026-12-01 01:41:41] kd_g0_insample: done -> reports/kd/G0_insample.json",
+  "[2026-12-01 01:41:44] train_FoSp_oof_f1: start attempt 0 (fresh/auto-resume)",
+  "[2026-12-01 01:41:47] train_FoSp_oof_f1: CRASH exit 1 (attempt 1/3); log tail saved",
+  "[2026-12-01 01:42:50] train_FoSp_oof_f1: start attempt 1 (fresh/auto-resume)",
+  "[2026-12-01 01:42:53] train_FoSp_oof_f1: CRASH exit 1 (attempt 2/3); log tail saved"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -299,13 +306,46 @@
   "train_FoSp_SmokeSeg": {
    "status": "paused",
    "attempts": 0
+  },
+  "kd_maps_insample": {
+   "status": "done",
+   "attempts": 0
+  },
+  "kd_g0_insample": {
+   "status": "done",
+   "attempts": 0
+  },
+  "train_FoSp_oof_f1": {
+   "status": "running",
+   "attempts": 2,
+   "errors": [
+    {
+     "time": "2026-12-01 01:41:47",
+     "exit": 1,
+     "tail": "  File \"H:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 102, in <module>\n    main()\n  File \"H:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 98, in main\n    runpy.run_path(str(FOSP / \"tools\" / \"train.py\"), run_name=\"__main__\")\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"H:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 245, in <module>\n    main()\n  File \"H:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 179, in main\n    env_info_dict = collect_env()\n  File \"H:\\wildfire_research\\third_party\\FoSp\\mmseg\\utils\\collect_env.py\", line 10, in collect_env\n    env_info = collect_base_env()\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\utils\\env.py\", line 100, in collect_env\n    ccompiler.initialize()\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\setuptools\\_distutils\\_msvccompiler.py\", line 289, in initialize\n    vc_env = _get_vc_env(plat_spec)\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\setuptools\\_distutils\\_msvccompiler.py\", line 150, in _get_vc_env\n    raise DistutilsPlatformError(\ndistutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with \"Microsoft C++ Build Tools\": https://visualstudio.microsoft.com/visual-cpp-build-tools/\n\n===== 2026-12-01 01:41:47 EXIT 1"
+    },
+    {
+     "time": "2026-12-01 01:42:53",
+     "exit": 1,
+     "tail": "  File \"H:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 102, in <module>\n    main()\n  File \"H:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 98, in main\n    runpy.run_path(str(FOSP / \"tools\" / \"train.py\"), run_name=\"__main__\")\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"H:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"H:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 245, in <module>\n    main()\n  File \"H:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 179, in main\n    env_info_dict = collect_env()\n  File \"H:\\wildfire_research\\third_party\\FoSp\\mmseg\\utils\\collect_env.py\", line 10, in collect_env\n    env_info = collect_base_env()\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\utils\\env.py\", line 100, in collect_env\n    ccompiler.initialize()\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\setuptools\\_distutils\\_msvccompiler.py\", line 289, in initialize\n    vc_env = _get_vc_env(plat_spec)\n  File \"H:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\setuptools\\_distutils\\_msvccompiler.py\", line 150, in _get_vc_env\n    raise DistutilsPlatformError(\ndistutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with \"Microsoft C++ Build Tools\": https://visualstudio.microsoft.com/visual-cpp-build-tools/\n\n===== 2026-12-01 01:42:53 EXIT 1"
+    }
+   ]
   }
  },
- "runner_pid": 13960,
- "updated": "2026-10-30 09:19:40",
+ "runner_pid": 13260,
+ "updated": "2026-12-01 01:42:53",
  "pending": [
-  "train_FoSp_SmokeSeg",
-  "test_FoSp_SmokeSeg"
+  "train_FoSp_oof_f1",
+  "kd_maps_oof_f1",
+  "kd_g0_oof_f1",
+  "train_FoSp_oof_f2",
+  "kd_maps_oof_f2",
+  "kd_g0_oof_f2",
+  "train_FoSp_oof_f3",
+  "kd_maps_oof_f3",
+  "kd_g0_oof_f3",
+  "kd_g0_oof",
+  "train_A0rerun"
  ],
  "current_exp": null
 }

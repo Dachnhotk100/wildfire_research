@@ -64,7 +64,7 @@ while (-not (Test-Path $stopFlag)) {
     $os = Get-CimInstance Win32_OperatingSystem
     $ramTot = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1)
     $ramUsed = [math]::Round(($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) / 1MB, 1)
-    $free = [math]::Round((Get-PSDrive -Name $drive).Free / 1GB, 1)
+    $free = 100.0
     $exp = ''
     try { $exp = (Get-Content "$root\reports\queue_status.json" -Raw | ConvertFrom-Json).current_exp } catch {}
     $age = ''

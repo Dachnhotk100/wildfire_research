@@ -1,0 +1,2 @@
+[2026-12-01 01:45:11] queue attempt 0 start args: H:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config H:/wildfire_research/configs/fosp_P_oof_f2.py --seed 2077 --max-vram-gb 6 --cpu-threads 2 log=H:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\queue_train.log
+[2026-12-01 01:45:13] queue attempt 0 exit code 1

@@ -221,7 +221,11 @@
   "[2026-12-01 14:01:49] train_FoSp_oof_f1_r2: start attempt 2 (fresh/auto-resume)",
   "[2026-12-01 14:01:52] train_FoSp_oof_f1_r2: CRASH exit 1 (attempt 3/3); log tail saved",
   "[2026-12-01 14:02:56] train_FoSp_oof_f1_r2: start attempt 3 (fresh/auto-resume)",
-  "[2026-12-01 14:02:58] train_FoSp_oof_f1_r2: CRASH exit 1 (attempt 4/3); log tail saved"
+  "[2026-12-01 14:02:58] train_FoSp_oof_f1_r2: CRASH exit 1 (attempt 4/3); log tail saved",
+  "[2026-12-01 14:03:02] train_FoSp_oof_f1_r2: FAILED after 3 retries -> skipping to next job",
+  "[2026-12-01 14:03:02] kd_maps_oof_f1_r2: skipped because prerequisite train_FoSp_oof_f1_r2 did not succeed",
+  "[2026-12-01 14:03:02] kd_g0_oof_f1_r2: skipped because prerequisite kd_maps_oof_f1_r2 did not succeed",
+  "[2026-12-01 14:03:02] train_FoSp_oof_f3: start attempt 0 (fresh/auto-resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -412,7 +416,7 @@
    "attempts": 0
   },
   "train_FoSp_oof_f1_r2": {
-   "status": "running",
+   "status": "FAILED",
    "attempts": 4,
    "errors": [
     {
@@ -436,19 +440,28 @@
      "tail": "  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '\nTraceback (most recent call last):\n  File \"C:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 129, in <module>\n    main()\n  File \"C:\\wildfire_research\\research_extension\\compare\\run_fosp.py\", line 125, in main\n    runpy.run_path(str(FOSP / \"tools\" / \"train.py\"), run_name=\"__main__\")\n  File \"C:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 289, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"C:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 96, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"C:\\wildfire_research\\tools\\uv_python\\cpython-3.10-windows-x86_64-none\\lib\\runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"C:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 245, in <module>\n    main()\n  File \"C:\\wildfire_research\\third_party\\FoSp\\tools\\train.py\", line 117, in main\n    cfg = Config.fromfile(args.config)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\utils\\config.py\", line 340, in fromfile\n    cfg_dict, cfg_text = Config._file2dict(filename,\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\utils\\config.py\", line 183, in _file2dict\n    check_file_exist(filename)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\utils\\path.py\", line 23, in check_file_exist\n    raise FileNotFoundError(msg_tmpl.format(filename))\nFileNotFoundError: file \"H:\\wildfire_research\\configs\\fosp_P_oof_f1.py\" does not exist\n\n===== 2026-12-01 14:02:58 EXIT 1"
     }
    ]
+  },
+  "kd_maps_oof_f1_r2": {
+   "status": "skipped",
+   "attempts": 0
+  },
+  "kd_g0_oof_f1_r2": {
+   "status": "skipped",
+   "attempts": 0
+  },
+  "train_FoSp_oof_f3": {
+   "status": "running",
+   "attempts": 0
   }
  },
  "runner_pid": 4788,
- "updated": "2026-12-01 14:02:58",
+ "updated": "2026-12-01 14:03:02",
  "pending": [
-  "train_FoSp_oof_f1_r2",
-  "kd_maps_oof_f1_r2",
-  "kd_g0_oof_f1_r2",
   "train_FoSp_oof_f3",
   "kd_maps_oof_f3",
   "kd_g0_oof_f3",
   "kd_g0_oof",
   "train_A0rerun"
  ],
- "current_exp": null
+ "current_exp": "FoSp_P_oof_f3_seed2077"
 }

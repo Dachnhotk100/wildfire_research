@@ -4,3 +4,5 @@
 [2026-12-01 13:57:15] queue attempt 1 exit code 1
 [2026-12-01 13:58:19] queue attempt 2 start args: C:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config C:/wildfire_research/configs/fosp_P_oof_f2.py --seed 2077 --max-vram-gb 6 --cpu-threads 2 log=C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\queue_train.log
 [2026-12-01 13:58:24] queue attempt 2 exit code 1
+[2026-12-01 13:59:27] queue attempt 3 start args: C:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config C:/wildfire_research/configs/fosp_P_oof_f2.py --seed 2077 --max-vram-gb 6 --cpu-threads 2 log=C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\queue_train.log
+[2026-12-01 13:59:32] queue attempt 3 exit code 1

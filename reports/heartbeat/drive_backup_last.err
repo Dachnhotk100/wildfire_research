@@ -3,3 +3,9 @@
 2026/12/02 02:31:38 ERROR : Attempt 1/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-02 01:48:30.590831 +0700 +07 to 2026-12-02 02:03:09.0982374 +0700 +07)
 2026/12/02 02:32:37 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-02 02:17:51.0630112 +0700 +07 to 2026-12-02 02:32:31.8992856 +0700 +07)
 2026/12/02 02:32:37 ERROR : Attempt 2/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-02 02:17:51.0630112 +0700 +07 to 2026-12-02 02:32:31.8992856 +0700 +07)
+2026/12/02 02:47:28 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-02 02:32:31.8992856 +0700 +07 to 2026-12-02 02:47:17.8352063 +0700 +07)
+2026/12/02 02:47:28 ERROR : Attempt 3/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-02 02:32:31.8992856 +0700 +07 to 2026-12-02 02:47:17.8352063 +0700 +07)
+2026/12/02 02:54:42 ERROR : best_mf_beta_iter_33000.pth: Failed to calculate src hash: hash: failed to open: The system cannot find the file specified.
+2026/12/02 02:54:42 ERROR : best_mf_beta_iter_33000.pth: corrupted on transfer: md5 hashes differ src(Local file system at //?/C:/wildfire_research/experiments/FoSp_P_oof_f1_seed2077) "" vs dst(Google drive root 'wildfire_kd/backup/experiments/FoSp_P_oof_f1_seed2077') "9fc306eb851392a60449993730cd3f92"
+2026/12/02 03:02:09 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-02 02:47:17.8352063 +0700 +07 to 2026-12-02 03:02:04.4016015 +0700 +07)
+2026/12/02 03:02:09 ERROR : Attempt 4/5 failed with 3 errors and: can't copy - source file is being updated (mod time changed from 2026-12-02 02:47:17.8352063 +0700 +07 to 2026-12-02 03:02:04.4016015 +0700 +07)

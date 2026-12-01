@@ -7,3 +7,6 @@
 2026/12/01 23:19:38 ERROR : Attempt 2/5 failed with 1 errors and: can't copy - source file is being updated (size changed from 758956540 to 52428800)
 2026/12/01 23:34:25 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-01 23:19:33.6821244 +0700 +07 to 2026-12-01 23:34:12.8581594 +0700 +07)
 2026/12/01 23:34:25 ERROR : Attempt 3/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-01 23:19:33.6821244 +0700 +07 to 2026-12-01 23:34:12.8581594 +0700 +07)
+2026/12/01 23:49:00 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-01 23:34:12.8581594 +0700 +07 to 2026-12-01 23:48:52.6704605 +0700 +07)
+2026/12/01 23:49:00 ERROR : Attempt 4/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-01 23:34:12.8581594 +0700 +07 to 2026-12-01 23:48:52.6704605 +0700 +07)
+2026/12/02 00:03:53 ERROR : Attempt 5/5 succeeded

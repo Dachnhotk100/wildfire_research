@@ -227,7 +227,9 @@
   "[2026-12-01 14:03:02] kd_g0_oof_f1_r2: skipped because prerequisite kd_maps_oof_f1_r2 did not succeed",
   "[2026-12-01 14:03:02] train_FoSp_oof_f3: start attempt 0 (fresh/auto-resume)",
   "[2026-12-01 23:49:25] train_FoSp_oof_f3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
-  "[2026-12-01 23:49:25] queue paused; runner exits"
+  "[2026-12-01 23:49:25] queue paused; runner exits",
+  "[2026-12-01 23:51:38] queue runner started (pid 2584), 38 jobs",
+  "[2026-12-01 23:51:38] train_FoSp_oof_f1: start attempt 4 (fresh/auto-resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -350,7 +352,7 @@
    "attempts": 0
   },
   "train_FoSp_oof_f1": {
-   "status": "FAILED",
+   "status": "running",
    "attempts": 4,
    "errors": [
     {
@@ -376,15 +378,15 @@
    ]
   },
   "kd_maps_oof_f1": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "kd_g0_oof_f1": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "train_FoSp_oof_f2": {
-   "status": "FAILED",
+   "status": "pending",
    "attempts": 4,
    "errors": [
     {
@@ -410,15 +412,15 @@
    ]
   },
   "kd_maps_oof_f2": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "kd_g0_oof_f2": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "train_FoSp_oof_f1_r2": {
-   "status": "FAILED",
+   "status": "pending",
    "attempts": 4,
    "errors": [
     {
@@ -444,11 +446,11 @@
    ]
   },
   "kd_maps_oof_f1_r2": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "kd_g0_oof_f1_r2": {
-   "status": "skipped",
+   "status": "pending",
    "attempts": 0
   },
   "train_FoSp_oof_f3": {
@@ -456,14 +458,23 @@
    "attempts": 0
   }
  },
- "runner_pid": 4788,
- "updated": "2026-12-01 23:49:25",
+ "runner_pid": 2584,
+ "updated": "2026-12-01 23:51:38",
  "pending": [
+  "train_FoSp_oof_f1",
+  "kd_maps_oof_f1",
+  "kd_g0_oof_f1",
+  "train_FoSp_oof_f2",
+  "kd_maps_oof_f2",
+  "kd_g0_oof_f2",
+  "train_FoSp_oof_f1_r2",
+  "kd_maps_oof_f1_r2",
+  "kd_g0_oof_f1_r2",
   "train_FoSp_oof_f3",
   "kd_maps_oof_f3",
   "kd_g0_oof_f3",
   "kd_g0_oof",
   "train_A0rerun"
  ],
- "current_exp": null
+ "current_exp": "FoSp_P_oof_f1_seed2077"
 }

@@ -130,3 +130,31 @@ Traceback (most recent call last):
 distutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
 
 ===== 2026-12-01 01:45:07 EXIT 1
+
+===== 2026-12-01 13:59:36 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config H:/wildfire_research/configs/fosp_P_oof_f1.py --seed 2077 --max-vram-gb 6 --cpu-threads 2
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+Traceback (most recent call last):
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 129, in <module>
+    main()
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 125, in main
+    runpy.run_path(str(FOSP / "tools" / "train.py"), run_name="__main__")
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 245, in <module>
+    main()
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 117, in main
+    cfg = Config.fromfile(args.config)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\utils\config.py", line 340, in fromfile
+    cfg_dict, cfg_text = Config._file2dict(filename,
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\utils\config.py", line 183, in _file2dict
+    check_file_exist(filename)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\utils\path.py", line 23, in check_file_exist
+    raise FileNotFoundError(msg_tmpl.format(filename))
+FileNotFoundError: file "H:\wildfire_research\configs\fosp_P_oof_f1.py" does not exist
+
+===== 2026-12-01 13:59:39 EXIT 1

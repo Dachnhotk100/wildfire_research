@@ -1,0 +1,7 @@
+2026/12/01 14:57:26 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/01 14:57:30 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/01 14:57:36 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/01 15:01:01 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-01 14:46:18.69061 +0700 +07 to 2026-12-01 15:00:54.6148368 +0700 +07)
+2026/12/01 15:09:11 ERROR : best_mf_beta_iter_6000.pth: Failed to copy: failed to open source object: GetFileAttributesEx \\?\C:\wildfire_research\experiments\FoSp_P_oof_f3_seed2077\best_mf_beta_iter_6000.pth: The system cannot find the file specified.
+2026/12/01 15:09:11 ERROR : Attempt 1/5 failed with 2 errors and: failed to open source object: GetFileAttributesEx \\?\C:\wildfire_research\experiments\FoSp_P_oof_f3_seed2077\best_mf_beta_iter_6000.pth: The system cannot find the file specified.
+2026/12/01 15:15:44 ERROR : Attempt 2/5 succeeded

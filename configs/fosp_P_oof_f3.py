@@ -27,7 +27,7 @@ model = dict(
     train_cfg=dict(),
     test_cfg=dict(mode='whole'))
 dataset_type = 'SmokeDataset'
-data_root = 'H:/wildfire_research/data/views/fosp_P_trainval'
+data_root = 'C:/wildfire_research/data/views/fosp_P_trainval'
 img_norm_cfg = dict(mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
 crop_size = (512, 512)
 train_pipeline = [
@@ -77,7 +77,7 @@ checkpoint_config = dict(by_epoch=False, interval=1000 * CUM, max_keep_ckpts=2)
 # knows greater_keys ['mIoU','mAcc','aAcc'], so the released code raises "Cannot infer the rule for key mf_beta"
 # (verified 2026-10-18 with mmcv 1.6.2). F-beta is higher-is-better, so this preserves the authors' intent.
 evaluation = dict(interval=1000 * CUM, metric='SmokeSeg', pre_eval=True, rule='greater')
-work_dir = 'H:/wildfire_research/experiments/FoSp_P_oof_f3_seed2077'
+work_dir = 'C:/wildfire_research/experiments/FoSp_P_oof_f3_seed2077'
 # max_keep_ckpts=2 only limits disk usage (the best checkpoint is saved separately by EvalHook)
 gpu_ids = [0]
 auto_resume = True

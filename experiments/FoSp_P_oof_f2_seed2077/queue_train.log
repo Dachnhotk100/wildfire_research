@@ -31,3 +31,584 @@ Traceback (most recent call last):
 distutils.errors.DistutilsPlatformError: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
 
 ===== 2026-12-01 01:45:13 EXIT 1
+
+===== 2026-12-01 13:57:11 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config C:/wildfire_research/configs/fosp_P_oof_f2.py --seed 2077 --max-vram-gb 6 --cpu-threads 2
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-12-01 13:57:13,690 - mmseg - INFO - OpenCV num_threads is `16
+2026-12-01 13:57:13,690 - mmseg - INFO - OMP num threads is 2
+2026-12-01 13:57:13,690 - mmseg - INFO - MKL num threads is 2
+2026-12-01 13:57:13,700 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: win32
+Python: 3.10.22 (main, Oct  9 2026, 15:18:58) [MSC v.1944 64 bit (AMD64)]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 5060 Ti
+PyTorch: 2.7.1+cu128
+MMCV: 1.6.2
+MSVC: n/a (DistutilsPlatformError)
+MMSegmentation: 0.27.0+02b9fd1
+------------------------------------------------------------
+
+2026-12-01 13:57:13,700 - mmseg - INFO - Distributed training: False
+2026-12-01 13:57:13,880 - mmseg - INFO - Config:
+CUM = 3
+MICRO = 2
+norm_cfg = dict(type='BN', requires_grad=True)
+model = dict(
+    type='EncoderDecoderFOSP',
+    pretrained=
+    'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth',
+    backbone=dict(
+        type='MixVisionTransformer',
+        in_channels=3,
+        embed_dims=64,
+        num_stages=4,
+        num_layers=[3, 4, 18, 3],
+        num_heads=[1, 2, 5, 8],
+        patch_sizes=[7, 3, 3, 3],
+        sr_ratios=[8, 4, 2, 1],
+        out_indices=(0, 1, 2, 3),
+        mlp_ratio=4,
+        qkv_bias=True,
+        drop_rate=0.0,
+        attn_drop_rate=0.0,
+        drop_path_rate=0.1),
+    decode_head=dict(
+        type='FOSP',
+        in_channels=[64, 128, 320, 512],
+        in_index=[0, 1, 2, 3],
+        channels=256,
+        dropout_ratio=0.1,
+        num_classes=2,
+        out_channels=1,
+        threshold=0.4,
+        norm_cfg=dict(type='BN', requires_grad=True),
+        align_corners=False,
+        loss_decode=dict(
+            type='CrossEntropyLoss', use_sigmoid=True, loss_weight=1.0)),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'SmokeDataset'
+data_root = 'C:/wildfire_research/data/views/fosp_P_trainval'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(type='PhotoMetricDistortion'),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(512, 512),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=2,
+    train=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/train_oof_f2.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(type='PhotoMetricDistortion'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ]),
+    val=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]))
+log_config = dict(
+    interval=150, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict(
+    type='GradientCumulativeOptimizerHook', cumulative_iters=3)
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=4500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=120000)
+checkpoint_config = dict(by_epoch=False, interval=3000, max_keep_ckpts=2)
+evaluation = dict(
+    interval=3000, metric='SmokeSeg', pre_eval=True, rule='greater')
+work_dir = 'C:/wildfire_research/experiments/FoSp_P_oof_f2_seed2077'
+gpu_ids = [0]
+auto_resume = True
+
+2026-12-01 13:57:13,880 - mmseg - INFO - Set random seed to 2077, deterministic: False
+C:\wildfire_research\third_party\FoSp\mmseg\models\backbones\mit.py:365: UserWarning: DeprecationWarning: pretrained is deprecated, please use "init_cfg" instead
+  warnings.warn('DeprecationWarning: pretrained is deprecated, '
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+2026-12-01 13:57:14,530 - mmseg - INFO - initialize MixVisionTransformer with init_cfg {'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+2026-12-01 13:57:14,530 - mmcv - INFO - load model from: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-12-01 13:57:14,530 - mmcv - INFO - load checkpoint from http path: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-12-01 13:57:14,630 - mmseg - INFO - initialize FOSP with init_cfg {'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+C:\wildfire_research\third_party\FoSp\tools\train.py:209: UserWarning: SyncBN is only supported with DDP. To be compatible with DP, we convert SyncBN to BN. Please use dist_train.sh which can avoid this error.
+  warnings.warn(
+2026-12-01 13:57:14,650 - mmseg - INFO - EncoderDecoderFOSP(
+  (backbone): MixVisionTransformer(
+    (layers): ModuleList(
+      (0): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(3, 64, kernel_size=(7, 7), stride=(4, 4), padding=(3, 3))
+          (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(64, 64, kernel_size=(8, 8), stride=(8, 8))
+              (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      )
+      (1): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-3): 4 x TransformerEncoderLayer(
+            (norm1): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(128, 128, kernel_size=(4, 4), stride=(4, 4))
+              (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=512)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+      )
+      (2): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(128, 320, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-17): 18 x TransformerEncoderLayer(
+            (norm1): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=320, out_features=320, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(320, 320, kernel_size=(2, 2), stride=(2, 2))
+              (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(320, 1280, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1280)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(1280, 320, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+      )
+      (3): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(320, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+            )
+            (norm2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(2048, 2048, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2048)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+      )
+    )
+  )
+  init_cfg={'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+  (decode_head): FOSP(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): CrossEntropyLoss(avg_non_ignore=False)
+    (conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (reconstra_conv_seg): Conv2d(3, 2, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (foreground_channel_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_foreground_inputs_conv): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(896, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(896, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_final_conv): ConvModule(
+      (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cls_seg_1_4): Conv2d(64, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_8): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_16): Conv2d(640, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_32): Conv2d(512, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_bothway_mask): Conv2d(2, 1, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_4_8): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_32_16): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1))
+    (G): Generator(
+      (synthesis): SynthesisNet(
+        (enc): Encoder(
+          (EncConv_Block_512x512): EncFromRGB(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_256x256): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_128x128): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_64x64): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_32x32): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_16x16): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+        )
+        (to_square): FullyConnectedLayer()
+        (to_style): ToStyle(
+          (conv): Sequential(
+            (0): Conv2dLayer()
+            (1): Conv2dLayer()
+            (2): Conv2dLayer()
+          )
+          (pool): AdaptiveAvgPool2d(output_size=1)
+          (fc): FullyConnectedLayer()
+        )
+        (dec): Decoder(
+          (Dec_16x16): DecBlockFirstV2(
+            (conv0): Conv2dLayer()
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_32x32): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_64x64): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_128x128): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+        )
+      )
+      (mapping): MappingNet(
+        (fc0): FullyConnectedLayer()
+        (fc1): FullyConnectedLayer()
+        (fc2): FullyConnectedLayer()
+        (fc3): FullyConnectedLayer()
+        (fc4): FullyConnectedLayer()
+        (fc5): FullyConnectedLayer()
+        (fc6): FullyConnectedLayer()
+        (fc7): FullyConnectedLayer()
+      )
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2026-12-01 13:57:14,660 - mmseg - INFO - Loaded 2161 images
+2026-12-01 13:57:15,140 - mmseg - INFO - Loaded 701 images
+2026-12-01 13:57:15,140 - mmseg - INFO - load checkpoint from local path: C:/wildfire_research/experiments/FoSp_P_oof_f2_seed2077\latest.pth
+Traceback (most recent call last):
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 129, in <module>
+    main()
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 125, in main
+    runpy.run_path(str(FOSP / "tools" / "train.py"), run_name="__main__")
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 245, in <module>
+    main()
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 234, in main
+    train_segmentor(
+  File "C:\wildfire_research\third_party\FoSp\mmseg\apis\train.py", line 191, in train_segmentor
+    runner.resume(cfg.resume_from)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\iter_based_runner.py", line 166, in resume
+    checkpoint = self.load_checkpoint(
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\base_runner.py", line 349, in load_checkpoint
+    return load_checkpoint(
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 638, in load_checkpoint
+    checkpoint = _load_checkpoint(filename, map_location, logger)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 572, in _load_checkpoint
+    return CheckpointLoader.load_checkpoint(filename, map_location, logger)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 314, in load_checkpoint
+    return checkpoint_loader(filename, map_location)  # type: ignore
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 334, in load_from_local
+    checkpoint = torch.load(filename, map_location=map_location)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\torch\serialization.py", line 1524, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy.core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy.core.multiarray.scalar])` or the `torch.serialization.safe_globals([numpy.core.multiarray.scalar])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+===== 2026-12-01 13:57:15 EXIT 1

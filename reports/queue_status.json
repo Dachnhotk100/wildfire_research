@@ -234,7 +234,8 @@
   "[2026-12-02 09:40:55] kd_maps_oof_f1: done -> reports/kd/maps_oof_f1.json",
   "[2026-12-02 09:41:43] kd_g0_oof_f1: done -> reports/kd/G0_oof_f1.json",
   "[2026-12-02 09:41:46] train_FoSp_oof_f2: start attempt 4 (fresh/auto-resume)",
-  "[2026-12-02 15:14:47] train_FoSp_oof_f2: training finished OK"
+  "[2026-12-02 15:14:47] train_FoSp_oof_f2: training finished OK",
+  "[2026-12-02 15:16:56] kd_maps_oof_f2: done -> reports/kd/maps_oof_f2.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -417,7 +418,7 @@
    ]
   },
   "kd_maps_oof_f2": {
-   "status": "pending",
+   "status": "done",
    "attempts": 0
   },
   "kd_g0_oof_f2": {
@@ -464,9 +465,8 @@
   }
  },
  "runner_pid": 2584,
- "updated": "2026-12-02 15:14:47",
+ "updated": "2026-12-02 15:16:56",
  "pending": [
-  "train_FoSp_oof_f2",
   "kd_maps_oof_f2",
   "kd_g0_oof_f2",
   "train_FoSp_oof_f1_r2",

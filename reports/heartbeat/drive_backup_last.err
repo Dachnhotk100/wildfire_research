@@ -1,3 +1,8 @@
 2026/12/02 10:02:12 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
 2026/12/02 10:08:45 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
 2026/12/02 10:12:50 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (size changed from 758964412 to 758964348)
+2026/12/02 11:15:38 ERROR : best_mf_beta_iter_57000.pth: Failed to copy: failed to open source object: GetFileAttributesEx \\?\C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\best_mf_beta_iter_57000.pth: The system cannot find the file specified.
+2026/12/02 11:15:38 ERROR : Attempt 1/5 failed with 2 errors and: failed to open source object: GetFileAttributesEx \\?\C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\best_mf_beta_iter_57000.pth: The system cannot find the file specified.
+2026/12/02 11:25:29 ERROR : Attempt 2/5 succeeded
+2026/12/02 11:25:29 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
+2026/12/02 11:25:32 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id

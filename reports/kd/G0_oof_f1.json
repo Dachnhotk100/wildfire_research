@@ -1,0 +1,100 @@
+{
+ "label": "oof_f1",
+ "split": "train",
+ "maps_dirs": [
+  "C:\\wildfire_research\\data\\teacher_maps\\fosp_oof_K3"
+ ],
+ "n_requested": 1098,
+ "n_missing_maps": 0,
+ "thresholds": {
+  "iou_max": 0.95,
+  "soft_min": 0.01,
+  "pred": 0.5,
+  "soft_band": [
+   0.2,
+   0.8
+  ]
+ },
+ "ALL": {
+  "n_img": 1098,
+  "n_img_scored": 1077,
+  "n_img_without_sam_mask": 25,
+  "n_img_without_box": 25,
+  "iou_mean_img": 0.4615377366206786,
+  "iou_global": 0.584690072160134,
+  "soft_frac": 0.22850338975337353,
+  "pred_outside_box": 0.018888103979616332,
+  "cand_fn_in_box": 0.04533393764863596,
+  "cand_rev": 0.3848346606204277,
+  "iou_by_sam_size": {
+   "large": {
+    "n": 313,
+    "iou_mean": 0.6469253668157391
+   },
+   "medium": {
+    "n": 180,
+    "iou_mean": 0.48705524329538435
+   },
+   "none": {
+    "n": 4,
+    "iou_mean": 0.0
+   },
+   "small": {
+    "n": 580,
+    "iou_mean": 0.3567561357482333
+   }
+  }
+ },
+ "AIFM": {
+  "n_img": 698,
+  "n_img_scored": 698,
+  "n_img_without_sam_mask": 0,
+  "n_img_without_box": 0,
+  "iou_mean_img": 0.350080260041775,
+  "iou_global": 0.3633363384993568,
+  "soft_frac": 0.5513411149642957,
+  "pred_outside_box": 0.0821246647947342,
+  "cand_fn_in_box": 0.05214680305370297,
+  "cand_rev": 0.6043637849480238,
+  "iou_by_sam_size": {
+   "large": {
+    "n": 2,
+    "iou_mean": 0.12896994287443725
+   },
+   "medium": {
+    "n": 116,
+    "iou_mean": 0.320513128357196
+   },
+   "small": {
+    "n": 580,
+    "iou_mean": 0.3567561357482333
+   }
+  }
+ },
+ "BFF": {
+  "n_img": 400,
+  "n_img_scored": 379,
+  "n_img_without_sam_mask": 25,
+  "n_img_without_box": 25,
+  "iou_mean_img": 0.6668077066789233,
+  "iou_global": 0.5920134463269715,
+  "soft_frac": 0.21782247004269248,
+  "pred_outside_box": 0.017434598824536435,
+  "cand_fn_in_box": 0.04511639314499902,
+  "cand_rev": 0.3778247827575566,
+  "iou_by_sam_size": {
+   "large": {
+    "n": 311,
+    "iou_mean": 0.6502562698635932
+   },
+   "medium": {
+    "n": 64,
+    "iou_mean": 0.7889128266208507
+   },
+   "none": {
+    "n": 4,
+    "iou_mean": 0.0
+   }
+  }
+ }
+}

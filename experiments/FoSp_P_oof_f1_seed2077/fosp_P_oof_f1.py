@@ -36,7 +36,7 @@ model = dict(
     train_cfg=dict(),
     test_cfg=dict(mode='whole'))
 dataset_type = 'SmokeDataset'
-data_root = 'H:/wildfire_research/data/views/fosp_P_trainval'
+data_root = 'C:/wildfire_research/data/views/fosp_P_trainval'
 img_norm_cfg = dict(
     mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
 crop_size = (512, 512)
@@ -79,7 +79,7 @@ data = dict(
     workers_per_gpu=2,
     train=dict(
         type='SmokeDataset',
-        data_root='H:/wildfire_research/data/views/fosp_P_trainval',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
         img_dir='JPEGImages',
         ann_dir='SegmentationClass',
         split='ImageSets/Segmentation/train_oof_f1.txt',
@@ -101,7 +101,7 @@ data = dict(
         ]),
     val=dict(
         type='SmokeDataset',
-        data_root='H:/wildfire_research/data/views/fosp_P_trainval',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
         img_dir='JPEGImages',
         ann_dir='SegmentationClass',
         split='ImageSets/Segmentation/val.txt',
@@ -125,7 +125,7 @@ data = dict(
         ]),
     test=dict(
         type='SmokeDataset',
-        data_root='H:/wildfire_research/data/views/fosp_P_trainval',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
         img_dir='JPEGImages',
         ann_dir='SegmentationClass',
         split='ImageSets/Segmentation/val.txt',
@@ -179,6 +179,6 @@ runner = dict(type='IterBasedRunner', max_iters=120000)
 checkpoint_config = dict(by_epoch=False, interval=3000, max_keep_ckpts=2)
 evaluation = dict(
     interval=3000, metric='SmokeSeg', pre_eval=True, rule='greater')
-work_dir = 'H:/wildfire_research/experiments/FoSp_P_oof_f1_seed2077'
+work_dir = 'C:/wildfire_research/experiments/FoSp_P_oof_f1_seed2077'
 gpu_ids = [0]
 auto_resume = True

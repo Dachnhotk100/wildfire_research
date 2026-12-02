@@ -229,7 +229,8 @@
   "[2026-12-01 23:49:25] train_FoSp_oof_f3: stopped (exit 4294967295) while QUEUE_PAUSE set -> paused",
   "[2026-12-01 23:49:25] queue paused; runner exits",
   "[2026-12-01 23:51:38] queue runner started (pid 2584), 38 jobs",
-  "[2026-12-01 23:51:38] train_FoSp_oof_f1: start attempt 4 (fresh/auto-resume)"
+  "[2026-12-01 23:51:38] train_FoSp_oof_f1: start attempt 4 (fresh/auto-resume)",
+  "[2026-12-02 09:38:39] train_FoSp_oof_f1: training finished OK"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -352,7 +353,7 @@
    "attempts": 0
   },
   "train_FoSp_oof_f1": {
-   "status": "running",
+   "status": "trained",
    "attempts": 4,
    "errors": [
     {
@@ -459,7 +460,7 @@
   }
  },
  "runner_pid": 2584,
- "updated": "2026-12-01 23:51:38",
+ "updated": "2026-12-02 09:38:39",
  "pending": [
   "train_FoSp_oof_f1",
   "kd_maps_oof_f1",
@@ -476,5 +477,5 @@
   "kd_g0_oof",
   "train_A0rerun"
  ],
- "current_exp": "FoSp_P_oof_f1_seed2077"
+ "current_exp": null
 }

@@ -814,3 +814,28 @@
 {"mode": "train", "epoch": 108, "iter": 116250, "lr": 0.0, "memory": 5941, "data_time": 0.0042, "decode.loss_ce": 0.01193, "decode.acc_seg": 93.08373, "loss": 0.01193, "time": 0.26387}
 {"mode": "train", "epoch": 109, "iter": 116400, "lr": 0.0, "memory": 5941, "data_time": 0.0173, "decode.loss_ce": 0.01329, "decode.acc_seg": 93.14441, "loss": 0.01329, "time": 0.27768}
 {"mode": "train", "epoch": 109, "iter": 116550, "lr": 0.0, "memory": 5941, "data_time": 0.00391, "decode.loss_ce": 0.01218, "decode.acc_seg": 93.47534, "loss": 0.01218, "time": 0.26451}
+{"mode": "train", "epoch": 109, "iter": 116700, "lr": 0.0, "memory": 5941, "data_time": 0.00383, "decode.loss_ce": 0.01256, "decode.acc_seg": 92.92645, "loss": 0.01256, "time": 0.26598}
+{"mode": "train", "epoch": 109, "iter": 116850, "lr": 0.0, "memory": 5941, "data_time": 0.00395, "decode.loss_ce": 0.01418, "decode.acc_seg": 92.87132, "loss": 0.01418, "time": 0.26371}
+{"mode": "train", "epoch": 109, "iter": 117000, "lr": 0.0, "memory": 5941, "data_time": 0.00345, "decode.loss_ce": 0.01381, "decode.acc_seg": 93.19688, "loss": 0.01381, "time": 0.30918}
+{"mode": "val", "epoch": 109, "iter": 701, "lr": 0.0, "aAcc": 0.9412, "IoU_by_pixel": 0.8402, "F1_by_pixel": 0.9107, "Acc_by_pixel": 0.8886, "mIoU_by_image": NaN, "mF1_by_image": 0.5505, "mf_beta": 0.5505}
+{"mode": "train", "epoch": 109, "iter": 117150, "lr": 0.0, "memory": 5941, "data_time": 0.48224, "decode.loss_ce": 0.01663, "decode.acc_seg": 92.38666, "loss": 0.01663, "time": 0.74257}
+{"mode": "train", "epoch": 109, "iter": 117300, "lr": 0.0, "memory": 5941, "data_time": 0.00395, "decode.loss_ce": 0.01423, "decode.acc_seg": 93.07112, "loss": 0.01423, "time": 0.26481}
+{"mode": "train", "epoch": 110, "iter": 117450, "lr": 0.0, "memory": 5941, "data_time": 0.01706, "decode.loss_ce": 0.01426, "decode.acc_seg": 93.15697, "loss": 0.01426, "time": 0.27844}
+{"mode": "train", "epoch": 110, "iter": 117600, "lr": 0.0, "memory": 5941, "data_time": 0.0035, "decode.loss_ce": 0.01386, "decode.acc_seg": 92.75117, "loss": 0.01386, "time": 0.26541}
+{"mode": "train", "epoch": 110, "iter": 117750, "lr": 0.0, "memory": 5941, "data_time": 0.00357, "decode.loss_ce": 0.01584, "decode.acc_seg": 90.67738, "loss": 0.01584, "time": 0.26248}
+{"mode": "train", "epoch": 110, "iter": 117900, "lr": 0.0, "memory": 5941, "data_time": 0.00355, "decode.loss_ce": 0.01522, "decode.acc_seg": 93.23498, "loss": 0.01522, "time": 0.26458}
+{"mode": "train", "epoch": 110, "iter": 118050, "lr": 0.0, "memory": 5941, "data_time": 0.00409, "decode.loss_ce": 0.01438, "decode.acc_seg": 93.20545, "loss": 0.01438, "time": 0.26381}
+{"mode": "train", "epoch": 110, "iter": 118200, "lr": 0.0, "memory": 5941, "data_time": 0.00435, "decode.loss_ce": 0.01446, "decode.acc_seg": 92.76375, "loss": 0.01446, "time": 0.26271}
+{"mode": "train", "epoch": 110, "iter": 118350, "lr": 0.0, "memory": 5941, "data_time": 0.00343, "decode.loss_ce": 0.01212, "decode.acc_seg": 94.51197, "loss": 0.01212, "time": 0.26404}
+{"mode": "train", "epoch": 111, "iter": 118500, "lr": 0.0, "memory": 5941, "data_time": 0.01763, "decode.loss_ce": 0.01275, "decode.acc_seg": 93.5363, "loss": 0.01275, "time": 0.27844}
+{"mode": "train", "epoch": 111, "iter": 118650, "lr": 0.0, "memory": 5941, "data_time": 0.00402, "decode.loss_ce": 0.0133, "decode.acc_seg": 92.99968, "loss": 0.0133, "time": 0.26328}
+{"mode": "train", "epoch": 111, "iter": 118800, "lr": 0.0, "memory": 5941, "data_time": 0.0034, "decode.loss_ce": 0.0129, "decode.acc_seg": 93.44615, "loss": 0.0129, "time": 0.26458}
+{"mode": "train", "epoch": 111, "iter": 118950, "lr": 0.0, "memory": 5941, "data_time": 0.00401, "decode.loss_ce": 0.01457, "decode.acc_seg": 91.63994, "loss": 0.01457, "time": 0.26294}
+{"mode": "train", "epoch": 111, "iter": 119100, "lr": 0.0, "memory": 5941, "data_time": 0.00399, "decode.loss_ce": 0.01837, "decode.acc_seg": 92.89334, "loss": 0.01837, "time": 0.26575}
+{"mode": "train", "epoch": 111, "iter": 119250, "lr": 0.0, "memory": 5941, "data_time": 0.0039, "decode.loss_ce": 0.01415, "decode.acc_seg": 93.78888, "loss": 0.01415, "time": 0.26414}
+{"mode": "train", "epoch": 111, "iter": 119400, "lr": 0.0, "memory": 5941, "data_time": 0.00418, "decode.loss_ce": 0.01561, "decode.acc_seg": 93.5443, "loss": 0.01561, "time": 0.26308}
+{"mode": "train", "epoch": 112, "iter": 119550, "lr": 0.0, "memory": 5941, "data_time": 0.01741, "decode.loss_ce": 0.01376, "decode.acc_seg": 92.53256, "loss": 0.01376, "time": 0.27858}
+{"mode": "train", "epoch": 112, "iter": 119700, "lr": 0.0, "memory": 5941, "data_time": 0.00364, "decode.loss_ce": 0.01351, "decode.acc_seg": 92.39598, "loss": 0.01351, "time": 0.26467}
+{"mode": "train", "epoch": 112, "iter": 119850, "lr": 0.0, "memory": 5941, "data_time": 0.0042, "decode.loss_ce": 0.01234, "decode.acc_seg": 93.28778, "loss": 0.01234, "time": 0.26459}
+{"mode": "train", "epoch": 112, "iter": 120000, "lr": 0.0, "memory": 5941, "data_time": 0.00345, "decode.loss_ce": 0.01358, "decode.acc_seg": 94.28208, "loss": 0.01358, "time": 0.30848}
+{"mode": "val", "epoch": 112, "iter": 701, "lr": 0.0, "aAcc": 0.9422, "IoU_by_pixel": 0.8429, "F1_by_pixel": 0.9123, "Acc_by_pixel": 0.8906, "mIoU_by_image": NaN, "mF1_by_image": 0.5702, "mf_beta": 0.5702}

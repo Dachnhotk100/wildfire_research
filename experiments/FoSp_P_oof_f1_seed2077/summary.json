@@ -1,0 +1,17 @@
+{
+ "best_val": {
+  "mode": "val",
+  "epoch": 53,
+  "iter": 701,
+  "lr": 3e-05,
+  "aAcc": 0.9421,
+  "IoU_by_pixel": 0.8435,
+  "F1_by_pixel": 0.9128,
+  "Acc_by_pixel": 0.8935,
+  "mIoU_by_image": NaN,
+  "mF1_by_image": 0.6011,
+  "mf_beta": 0.6011
+ },
+ "best_checkpoint": "C:\\wildfire_research\\experiments\\FoSp_P_oof_f1_seed2077\\best_mf_beta_iter_57000.pth",
+ "finished": "2026-12-02 09:38:39"
+}

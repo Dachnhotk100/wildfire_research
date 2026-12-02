@@ -1,0 +1,100 @@
+{
+ "label": "oof_f2",
+ "split": "train",
+ "maps_dirs": [
+  "C:\\wildfire_research\\data\\teacher_maps\\fosp_oof_K3"
+ ],
+ "n_requested": 1091,
+ "n_missing_maps": 0,
+ "thresholds": {
+  "iou_max": 0.95,
+  "soft_min": 0.01,
+  "pred": 0.5,
+  "soft_band": [
+   0.2,
+   0.8
+  ]
+ },
+ "ALL": {
+  "n_img": 1091,
+  "n_img_scored": 1091,
+  "n_img_without_sam_mask": 9,
+  "n_img_without_box": 10,
+  "iou_mean_img": 0.4603780600550993,
+  "iou_global": 0.6792333324277229,
+  "soft_frac": 0.28739856400036556,
+  "pred_outside_box": 0.11340941244983035,
+  "cand_fn_in_box": 0.13571044197737978,
+  "cand_rev": 0.16284782388499058,
+  "iou_by_sam_size": {
+   "large": {
+    "n": 232,
+    "iou_mean": 0.8150310606519725
+   },
+   "medium": {
+    "n": 248,
+    "iou_mean": 0.4692922090651321
+   },
+   "none": {
+    "n": 9,
+    "iou_mean": 0.0
+   },
+   "small": {
+    "n": 602,
+    "iou_mean": 0.32691161063239693
+   }
+  }
+ },
+ "AIFM": {
+  "n_img": 704,
+  "n_img_scored": 704,
+  "n_img_without_sam_mask": 0,
+  "n_img_without_box": 0,
+  "iou_mean_img": 0.35101019003416095,
+  "iou_global": 0.46986606642136425,
+  "soft_frac": 0.5415550660331788,
+  "pred_outside_box": 0.06341996545528449,
+  "cand_fn_in_box": 0.055575890315818055,
+  "cand_rev": 0.48741791078692026,
+  "iou_by_sam_size": {
+   "medium": {
+    "n": 104,
+    "iou_mean": 0.4842578395379674
+   },
+   "small": {
+    "n": 600,
+    "iou_mean": 0.32791393078683445
+   }
+  }
+ },
+ "BFF": {
+  "n_img": 387,
+  "n_img_scored": 387,
+  "n_img_without_sam_mask": 9,
+  "n_img_without_box": 10,
+  "iou_mean_img": 0.6593314980260052,
+  "iou_global": 0.6925735606665271,
+  "soft_frac": 0.2712045055395226,
+  "pred_outside_box": 0.11539386780569667,
+  "cand_fn_in_box": 0.14152714260325075,
+  "cand_rev": 0.1392883606013514,
+  "iou_by_sam_size": {
+   "large": {
+    "n": 232,
+    "iou_mean": 0.8150310606519725
+   },
+   "medium": {
+    "n": 144,
+    "iou_mean": 0.4584836981680842
+   },
+   "none": {
+    "n": 9,
+    "iou_mean": 0.0
+   },
+   "small": {
+    "n": 2,
+    "iou_mean": 0.02621556430112987
+   }
+  }
+ }
+}

@@ -230,7 +230,8 @@
   "[2026-12-01 23:49:25] queue paused; runner exits",
   "[2026-12-01 23:51:38] queue runner started (pid 2584), 38 jobs",
   "[2026-12-01 23:51:38] train_FoSp_oof_f1: start attempt 4 (fresh/auto-resume)",
-  "[2026-12-02 09:38:39] train_FoSp_oof_f1: training finished OK"
+  "[2026-12-02 09:38:39] train_FoSp_oof_f1: training finished OK",
+  "[2026-12-02 09:40:55] kd_maps_oof_f1: done -> reports/kd/maps_oof_f1.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -379,7 +380,7 @@
    ]
   },
   "kd_maps_oof_f1": {
-   "status": "pending",
+   "status": "done",
    "attempts": 0
   },
   "kd_g0_oof_f1": {
@@ -460,9 +461,8 @@
   }
  },
  "runner_pid": 2584,
- "updated": "2026-12-02 09:38:39",
+ "updated": "2026-12-02 09:40:55",
  "pending": [
-  "train_FoSp_oof_f1",
   "kd_maps_oof_f1",
   "kd_g0_oof_f1",
   "train_FoSp_oof_f2",

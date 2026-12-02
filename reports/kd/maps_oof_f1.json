@@ -1,0 +1,18 @@
+{
+ "status": "done",
+ "tag": "oof_f1",
+ "n_requested": 1098,
+ "n_new": 1098,
+ "n_skipped_existing": 0,
+ "checkpoint": "experiments/FoSp_P_oof_f1_seed2077/best_mf_beta_iter_57000.pth",
+ "checkpoint_sha256": "447daae905fbf453b453b1e657ee8b1c03cdb9807ec0a25c78974fdbe72fa9a8",
+ "config": "configs/fosp_P_oof_f1.py",
+ "teacher_params": 47252561,
+ "resolution": [
+  1080,
+  1920
+ ],
+ "encoding": "uint8 PNG, value=round(255*p)",
+ "rng": "np.random.seed(0) and torch.manual_seed(0) before every image",
+ "seconds": 126.7
+}

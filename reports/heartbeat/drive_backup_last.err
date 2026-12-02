@@ -1,6 +1,0 @@
-2026/12/02 09:01:57 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
-2026/12/02 09:08:15 ERROR : latest.pth: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-02 08:53:31.0250751 +0700 +07 to 2026-12-02 09:08:08.1847647 +0700 +07)
-2026/12/02 09:08:15 ERROR : Attempt 1/5 failed with 1 errors and: can't copy - source file is being updated (mod time changed from 2026-12-02 08:53:31.0250751 +0700 +07 to 2026-12-02 09:08:08.1847647 +0700 +07)
-2026/12/02 09:16:43 ERROR : Attempt 2/5 succeeded
-2026/12/02 09:16:43 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id
-2026/12/02 09:16:46 NOTICE: gdrive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id

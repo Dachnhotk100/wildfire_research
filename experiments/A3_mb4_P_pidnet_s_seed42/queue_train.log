@@ -10,3 +10,15 @@ Traceback (most recent call last):
 FileNotFoundError: 1091 teacher maps missing in C:/wildfire_research/data/teacher_maps/fosp_oof_K3, e.g. ['4_842.jpeg', '4_843.jpeg', '4_844.jpeg']
 
 ===== 2026-12-07 15:25:48 EXIT 1
+
+===== 2026-12-07 15:26:50 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp A3_mb4_P_pidnet_s_seed42 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 4 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 42 --max-vram-gb 7 --cpu-threads 2 --kd-maps-dir C:/wildfire_research/data/teacher_maps/fosp_oof_K3 --kd-lambda 20 --kd-tau 2 --kd-box 1 --kd-region none --resume
+Traceback (most recent call last):
+  File "C:\wildfire_research\research_extension\repro\train_repro.py", line 384, in <module>
+    main()
+  File "C:\wildfire_research\research_extension\repro\train_repro.py", line 238, in main
+    trainset = KDWFSeg(a.data_dir, wf_args, a.kd_maps_dir, a.kd_flip_maps_dir or None)
+  File "C:\wildfire_research\research_extension\kd\kd_dataset.py", line 47, in __init__
+    raise FileNotFoundError(f"{len(missing)} teacher maps missing in {kd_maps_dir}, e.g. {missing[:3]}")
+FileNotFoundError: 1091 teacher maps missing in C:/wildfire_research/data/teacher_maps/fosp_oof_K3, e.g. ['4_842.jpeg', '4_843.jpeg', '4_844.jpeg']
+
+===== 2026-12-07 15:26:56 EXIT 1

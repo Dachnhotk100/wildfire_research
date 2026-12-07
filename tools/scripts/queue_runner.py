@@ -82,7 +82,8 @@ def report_and_commit(msg):
 
 def run(cmd, log_path, env_extra=None):
     env = dict(os.environ, PYTHONUNBUFFERED="1", HF_HOME=str(ROOT / "tools" / "hf_cache"),
-               HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2")
+               HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2",
+               TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD="1")  # torch>=2.6 weights_only default breaks mmcv/PIDNet resume
     env.update(env_extra or {})
     with open(log_path, "a", encoding="utf-8", errors="replace") as log:
         log.write(f"\n===== {now()} START {' '.join(map(str, cmd))}\n")

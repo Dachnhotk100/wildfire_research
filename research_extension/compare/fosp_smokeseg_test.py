@@ -10,12 +10,18 @@ reported for reference), precision, recall; M = mean squared error between the s
 (paper: "mMse"), MAE also reported. Pixel-pooled IoU is reported as well.
     python fosp_smokeseg_test.py [--checkpoint PATH]
 """
+import os
 import argparse
 import hashlib
 import json
 import sys
 import time
 from pathlib import Path
+
+# torch>=2.6 defaults torch.load(weights_only=True); our own mmcv/PIDNet checkpoints pickle numpy scalars
+# (iter/epoch meta, RNG state), so resume fails with UnpicklingError. All loaded files are produced by this
+# repo or by the official upstream releases, so restore the pre-2.6 default for this process.
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 
 import numpy as np
 import torch

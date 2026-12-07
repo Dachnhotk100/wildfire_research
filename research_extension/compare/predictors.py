@@ -8,8 +8,14 @@ Each predictor maps an original image file to a smoke probability map at the eva
   fosp (official mmseg pipeline): test_pipeline of the config (keep-ratio resize to 512 long side, normalize),
       model.inference(..., rescale=True) -> sigmoid probability at the original image size -> bilinear to 1080x1920.
 """
+import os
 import sys
 from pathlib import Path
+
+# torch>=2.6 defaults torch.load(weights_only=True); our own mmcv/PIDNet checkpoints pickle numpy scalars
+# (iter/epoch meta, RNG state), so resume fails with UnpicklingError. All loaded files are produced by this
+# repo or by the official upstream releases, so restore the pre-2.6 default for this process.
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 
 import cv2
 import numpy as np

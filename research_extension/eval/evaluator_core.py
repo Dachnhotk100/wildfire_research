@@ -6,8 +6,12 @@ Two independent computations are produced for every dataset/model pair:
     used to cross-check the upstream numbers.
 Only aggregate metrics are returned (no per-image values) so the same code is safe for the test set.
 """
+import os
 import sys
 from pathlib import Path
+
+# torch>=2.6 defaults torch.load(weights_only=True); our checkpoints pickle numpy scalars -> restore old default
+os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 
 import numpy as np
 import torch

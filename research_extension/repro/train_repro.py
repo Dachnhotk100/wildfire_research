@@ -71,6 +71,15 @@ def parse():
     ap.add_argument("--rc-lambda", type=float, default=0.0, help="BRRC recall-calibrated Tversky weight (0 = off)")
     ap.add_argument("--rc-alpha", type=float, default=0.3)
     ap.add_argument("--rc-beta", type=float, default=0.7)
+    ap.add_argument("--kd-maps-dir", default="", help="KD student (kd/kd_student.py): FoSp OOF teacher maps (empty = off)")
+    ap.add_argument("--kd-flip-maps-dir", default="", help="teacher maps of flipped images (kd-region stability)")
+    ap.add_argument("--kd-lambda", type=float, default=0.0)
+    ap.add_argument("--kd-tau", type=float, default=2.0)
+    ap.add_argument("--kd-box", type=int, default=1, choices=[0, 1], help="1: teacher target p_T*B (A3, A4)")
+    ap.add_argument("--kd-region", default="none", choices=["none", "adjacency", "stability"])
+    ap.add_argument("--kd-adj-iters", type=int, default=64)
+    ap.add_argument("--kd-adj-empty", type=float, default=0.01)
+    ap.add_argument("--kd-stab-delta", type=float, default=0.1)
     ap.add_argument("--max-vram-gb", type=float, default=0.0, help="hard cap for this process (0 = none)")
     ap.add_argument("--cpu-threads", type=int, default=2, help="torch CPU threads in the main process")
     ap.add_argument("--seed", type=int, default=42)
@@ -117,6 +126,13 @@ def build_model(a):
         from brrc import BRRCFullModel
         return BRRCFullModel(model, sem, BondaryLoss(), br_rho=a.br_rho, br_rmin=a.br_rmin, br_rmax=a.br_rmax,
                              br_wmin=a.br_wmin, rc_lambda=a.rc_lambda, rc_alpha=a.rc_alpha, rc_beta=a.rc_beta)
+    if getattr(a, "kd_maps_dir", ""):                                    # KD students (docs/kd_ab/05_PREREG_KD.md B7-B9)
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "research_extension" / "kd"))
+        from kd_student import KDFullModel
+        return KDFullModel(model, sem, BondaryLoss(), kd_lambda=a.kd_lambda, kd_tau=a.kd_tau, kd_box=bool(a.kd_box),
+                           kd_region=a.kd_region, adj_iters=a.kd_adj_iters, adj_empty_frac=a.kd_adj_empty,
+                           stab_delta=a.kd_stab_delta)
     return FullModel(model, sem, BondaryLoss())
 
 
@@ -208,7 +224,15 @@ def main():
     (out / "checkpoints").mkdir(parents=True, exist_ok=True)
 
     wf_args = repo_args(data_dir=a.data_dir, batch_size=a.batch_size, include_id=False)
-    trainset = WFSeg(root_dir=a.data_dir, mode="train", boundary=True, include_id=False, args=wf_args)
+    if a.kd_maps_dir:
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "research_extension" / "kd"))
+        from kd_dataset import KDWFSeg
+        if a.kd_region == "stability" and not a.kd_flip_maps_dir:
+            raise SystemExit("--kd-region stability needs --kd-flip-maps-dir")
+        trainset = KDWFSeg(a.data_dir, wf_args, a.kd_maps_dir, a.kd_flip_maps_dir or None)
+    else:
+        trainset = WFSeg(root_dir=a.data_dir, mode="train", boundary=True, include_id=False, args=wf_args)
     valset = WFSeg(root_dir=a.data_dir, mode="valid", boundary=True, include_id=False, args=wf_args)
     assert trainset.mode == "train" and valset.mode == "valid"
     # Windows: every worker re-imports torch/CUDA (~2.4 GB commit each); keep the total under the page-file limit
@@ -294,8 +318,13 @@ def main():
             batch_loss = 0.0
             for s, e in micro_slices(n, a.micro_batch):
                 m_gpu = mask[s:e].to(device, non_blocking=True)
+                kd_kw = {}
+                if "kd" in batch:
+                    aux_gpu = batch["kd"][s:e].to(device, non_blocking=True)
+                    kd_kw["kd"] = {"p_t": aux_gpu[:, 0:1], "box": aux_gpu[:, 1:2],
+                                   "p_t_flip": aux_gpu[:, 2:3] if aux_gpu.shape[1] > 2 else None}
                 losses, _, _, _ = fm(img[s:e].to(device, non_blocking=True), m_gpu,
-                                     bd[s:e].to(device, non_blocking=True))
+                                     bd[s:e].to(device, non_blocking=True), **kd_kw)
                 total = losses.mean()
                 if aux is not None:
                     l_dsa = aux(feats.pop("emb"), m_gpu)

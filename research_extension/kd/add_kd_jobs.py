@@ -9,8 +9,11 @@ checkpoint after a crash or a machine shutdown):
     kd_maps_oof_f{k}     its maps for the held-out fold k
     kd_g0_oof_f{k}       early G0 read on fold k
   kd_g0_oof          G0 on all OOF maps + pre-registered GO/STOP decision
-  train_A0rerun      baseline PIDNet-S (same config as E0IN_m3 seed 42) re-run on THIS machine/library stack,
-                     so that later KD students are compared with a baseline from the same hardware/software
+  train_A0_s{42,7,2026}  baseline PIDNet-S re-run on THIS machine (RTX 5060 Ti 8 GB): E0IN config with micro-batch 4
+                     and a 7 GB cap; every student below uses exactly these settings (fair comparison)
+  train_A2_s42 / train_A3_s42 / train_A4b_s42   KD students (kd_student.py), then train_A4b_s7 / _s2026
+                     A2 = KD from OOF FoSp, A3 = + box constraint, A4b = + region rule with the adjacency condition.
+                     A4a (stability condition) is added only with --with-a4a (needs flipped-image teacher maps).
 Usage: python research_extension/kd/add_kd_jobs.py [--k 3] [--max-vram-gb 6]
 """
 import argparse
@@ -36,6 +39,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=3)
     ap.add_argument("--max-vram-gb", default="6")
+    ap.add_argument("--kd-lambda", default="20", help="weight of L_KD (pre-registered, B7)")
+    ap.add_argument("--with-a4a", action="store_true")
     a = ap.parse_args()
     root = ROOT.as_posix()
     q = json.loads(QUEUE.read_text(encoding="utf-8-sig"))
@@ -75,14 +80,31 @@ def main():
                                      "--label", f"oof_K{a.k}_all", "--out", "reports/kd/G0_oof.json"],
                        "reports/kd/G0_oof.json", needs=f"kd_g0_oof_f{a.k}"))
     base = next(j for j in q["jobs"] if j["id"] == "train_E0IN_m3")
-    rerun = json.loads(json.dumps(base).replace("D:/wildfire_research", root)
-                       .replace("E0IN_m3_P_pidnet_s_seed42", "A0rerun_E0IN_m3_P_pidnet_s_seed42"))
-    rerun["id"] = "train_A0rerun"
-    jobs.append(rerun)
+
+    def student(arm, seed, kd_flags):
+        exp = f"{arm}_mb4_P_pidnet_s_seed{seed}"
+        j = json.loads(json.dumps(base).replace("D:/wildfire_research", root))
+        cmd = [str(x) for x in j["cmd"]]
+        for flag, val in (("--exp", exp), ("--seed", str(seed)), ("--micro-batch", "4"), ("--max-vram-gb", "7")):
+            cmd[cmd.index(flag) + 1] = val
+        j.update(id=f"train_{arm}_s{seed}", exp=exp, cmd=cmd + kd_flags)
+        return j
+
+    maps_dir = f"{root}/data/teacher_maps/fosp_oof_K{a.k}"
+    kd = ["--kd-maps-dir", maps_dir, "--kd-lambda", a.kd_lambda, "--kd-tau", "2"]
+    arms = {"A0": [], "A2": kd + ["--kd-box", "0", "--kd-region", "none"],
+            "A3": kd + ["--kd-box", "1", "--kd-region", "none"],
+            "A4b": kd + ["--kd-box", "1", "--kd-region", "adjacency"],
+            "A4a": kd + ["--kd-box", "1", "--kd-region", "stability",
+                         "--kd-flip-maps-dir", f"{root}/data/teacher_maps/fosp_oof_K{a.k}_flip"]}
+    order = [("A0", 42), ("A2", 42), ("A3", 42), ("A4b", 42)] + ([("A4a", 42)] if a.with_a4a else []) + \
+            [("A0", 7), ("A0", 2026), ("A4b", 7), ("A4b", 2026)]
+    jobs += [student(arm, s, arms[arm]) for arm, s in order]
     added = [j for j in jobs if j["id"] not in have]
     # paths of already-queued KD jobs are refreshed (the repo may sit on a different drive next session)
     by_id = {j["id"]: j for j in jobs}
-    q["jobs"] = [by_id.get(j["id"], j) for j in q["jobs"]] + added
+    obsolete = {"train_A0rerun", "train_FoSp_oof_f1_r2", "kd_maps_oof_f1_r2", "kd_g0_oof_f1_r2"}
+    q["jobs"] = [by_id.get(j["id"], j) for j in q["jobs"] if j["id"] not in obsolete] + added
     QUEUE.write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"queue: {len(added)} KD jobs added, {len(jobs) - len(added)} refreshed; total {len(q['jobs'])}")
     for j in jobs:

@@ -83,3 +83,46 @@ Seed: 42, 7, 2026 cho A0 và đề xuất chính; các bước trung gian 1 seed
 - Không chọn λ, τ, ngưỡng, luật vùng bằng test.
 - Không nói FoSp đúng hơn SAM chỉ vì G0 cho thấy hai bên khác nhau.
 - Không gọi đây là "phương pháp hoàn toàn mới".
+
+## Phần B — CHỐT ngày 07/12/2026 (trước khi chạy student KD đầu tiên)
+
+Viết trước khi có bất kỳ kết quả student nào. Code: `research_extension/kd/kd_student.py`, kiểm thử `test_kd_student.py`. Mọi thay đổi sau ngày này phải ghi thành mục "Sửa đổi" có ngày và lý do.
+
+### B7. Hàm loss và siêu tham số (cố định)
+- Công thức như B2, với ε = 1e-4, τ = 2, **λ_KD = 20** (bằng hệ số của BCE đầu chính, để hai nguồn nhãn có cùng quy mô; giải quyết vấn đề 5 của B3 bằng cách ghi log riêng `L_kd` và `L_s` mỗi 20 batch). Không có trọng số |2p−1|^γ (trọng số đều; vấn đề 3 của B3).
+- Căn cứ chọn siêu tham số (không có bài nào làm KD nhị phân từ teacher chéo cho khói, nên dựa vào bài gần nhất):
+  - Structured KD (Liu et al., CVPR 2019 / TPAMI): trọng số KD theo pixel λ = 10, chọn để "các khoảng giá trị loss tương đương" → nguyên tắc dùng ở đây: λ_KD ngang hệ số đầu chính (20).
+  - Channel-wise KD (Shu et al., ICCV 2021): τ = 4 trên logit; benchmark KD cho phân đoạn (arXiv 2309.03659): τ = 1–3 tốt tùy bộ dữ liệu → τ = 2 nằm trong khoảng đã dùng. Không nhân τ² (giữ đúng công thức B2) để KD không lấn át nhãn SAM khi teacher còn nhiễu.
+  - Cảnh báo của arXiv 2309.03659: lợi ích KD có thể biến mất khi baseline được tinh chỉnh đúng → A0 chạy cùng máy, cùng cấu hình, 3 seed; không tinh chỉnh riêng cho student.
+  - Kiểm tra an toàn (chỉ trên train/valid): nếu ở epoch 0 tỉ số λ_KD·L_kd / (20·L_s) nằm ngoài [0,1; 10] thì dừng, ghi mục "Sửa đổi" và chọn lại λ trên valid trước khi chạy tiếp.
+- Kiểm tra bắt buộc: với λ_KD = 0 và không có luật vùng, loss và gradient bằng đúng FullModel gốc (unit test `test_lambda0_equals_upstream`).
+- Cấu hình chung mọi nhánh (kể cả A0): cấu hình E0IN của vòng trước, **micro-batch 4, giới hạn 7 GB VRAM**, máy RTX 5060 Ti. Chọn checkpoint theo valid mIoU (quy tắc của bài báo, file `<exp>_miou.pt`).
+
+### B8. Luật theo vùng (thay thế bảng B4)
+| SAM | FoSp OOF (p > 0,5) | Xử lý |
+|---|---|---|
+| khói | khói | giữ nhãn cứng; KD trọng số 1 |
+| nền | nền | giữ nhãn cứng; KD trọng số 1 |
+| nền | khói, **trong bbox**, **thỏa điều kiện** | ứng viên SAM bỏ sót: BCE đầu chính và đầu phụ trọng số 0 tại pixel đó; KD trọng số 1 |
+| nền | khói, không thỏa | giữ nhãn cứng; KD trọng số 1 (ngoài bbox mục tiêu KD ≈ 0 vì p̃ = p_T·B) |
+| khói | nền | giữ nhãn SAM; KD trọng số 0 (FoSp không bao giờ xóa khói của SAM) |
+
+Điều kiện (chọn bằng **valid**, không bằng test):
+- **A4b – kề lõi (chạy chính):** pixel ứng viên nối được với khói SAM qua các pixel ứng viên khác, tối đa 64 bước giãn nở 3×3 ở 1080×1920. Nếu trong các bbox của ảnh SAM gần như không tô gì (< 1% diện tích bbox), mọi pixel ứng viên trong bbox đều được nhận (khói sớm không có lõi dày).
+- **A4a – ổn định (tùy chọn, chỉ chạy nếu còn thời gian):** |p_T − p_T(lật ngang)| < 0,1 và cùng phía ngưỡng 0,5.
+- Nếu chạy cả hai, nhánh có valid mIoU cao hơn (seed 42) là A4 chính thức và được chạy thêm seed 7, 2026; nhánh kia báo cáo như thí nghiệm phụ.
+
+### B9. Thứ tự chạy
+A0 s42 → A2 s42 → A3 s42 → A4b s42 → (A4a s42 nếu chạy) → A0 s7, A0 s2026 → A4 s7, A4 s2026. A1 (FoSp in-sample) và A5 (BRRC) không chạy trong vòng này vì thời gian; ghi là hạn chế.
+
+### B10. Kiểm định thống kê (chốt trước khi chấm test)
+- **Phép so chính duy nhất:** A4 (3 seed) với A0 (3 seed) trên 80 ảnh test (đánh giá dùng lại). Chỉ số chính: IoU khói trung bình theo ảnh; chỉ số phụ: recall, precision.
+- Với mỗi ảnh, lấy trung bình IoU qua 3 seed của từng nhánh, rồi so ghép cặp theo ảnh:
+  - khoảng tin cậy 95% của chênh lệch bằng **bootstrap ghép cặp** (10.000 lần lấy mẫu lại ảnh, seed 0);
+  - **Wilcoxon signed-rank** hai phía cho p-value; mức ý nghĩa 0,05.
+  - Báo cáo thêm tách AIFM / BFF và theo cỡ khói (nhỏ < 1%, vừa 1–10%, lớn > 10%), chỉ mô tả, không tính p-value.
+- Các so sánh A2/A3/A4 với nhau và với A0 dùng **1 seed** và chỉ trên **valid**, báo cáo mô tả, không kết luận ý nghĩa thống kê.
+- Hạn chế ghi sẵn: phần Boreal của test có video trùng với train, nên các ảnh không độc lập hoàn toàn.
+
+### B11. Tập test ngoài Việt Nam (phụ, nếu kịp)
+30–50 khung hình chọn ngẫu nhiên (seed 2026) từ tập **test** của WSDataset (IEC PTIT, giấy phép MIT), mặt nạ vẽ tay theo quy tắc viết trước, không nhìn dự đoán mô hình, khóa SHA-256 trước khi chấm. Báo cáo A0 với A4 như kiểm tra sơ bộ khả năng tổng quát, kèm khoảng tin cậy bootstrap; không dùng để chọn gì.

@@ -109,6 +109,11 @@ Step '6 tests'
 & (Py 'cmp_py38') research_extension\kd\test_kd_tools.py
 if ($LASTEXITCODE -ne 0) { Bad 'KD unit tests failed'; Stop-Transcript; exit 1 }
 Ok 'KD unit tests'
+& (Py 'wfseg_py38') research_extension\kd\test_kd_student.py
+if ($LASTEXITCODE -ne 0) { Bad 'KD student loss tests failed'; Stop-Transcript; exit 1 }
+& (Py 'wfseg_py38') research_extension\kd\test_kd_dataset.py
+if ($LASTEXITCODE -ne 0) { Bad 'KD dataset equivalence test failed'; Stop-Transcript; exit 1 }
+Ok 'KD student tests (loss = upstream at lambda 0; teacher channels follow the augmentation)'
 if (-not $NoSmoke) {
         & (Py 'cmp_py38') research_extension\compare\run_fosp.py --config "$root\configs\fosp_P_oof_f1.py" --smoke 2 --max-vram-gb 6 *> "$root\reports\kd\logs\smoke_fosp.log"
     if ($LASTEXITCODE -eq 0) { Ok 'FoSp smoke (2 updates)' } else { Bad 'FoSp smoke failed - see reports\kd\logs\smoke_fosp.log; the queue will retry FoSp 3x and then move on to the PIDNet baseline re-run' }

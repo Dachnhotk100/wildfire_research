@@ -1,0 +1,2 @@
+time,gpu_name,gpu_temp_c,gpu_util_pct,vram_used_mib,vram_total_mib,power_w,power_limit_w,sm_clock_mhz,throttle,cpu_pct,ram_used_gb,ram_total_gb,disk_free_gb,current_exp,log_age_min,warning
+2026-12-07T10:16:22,NVIDIA GeForce RTX 5060 Ti,46,2,255,8151,22.79,180.00,2595,0x0000000000000000,56,7.9,31.1,100,FoSp_P_oof_f3_seed2077,0,

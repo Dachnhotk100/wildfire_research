@@ -1927,3 +1927,584 @@ C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer
 2026-12-01 23:48:52,705 - mmseg - INFO - Iter [120000/120000]	lr: 5.000e-10, eta: 0:00:00, time: 0.307, data_time: 0.004, memory: 5941, decode.loss_ce: 0.0166, decode.acc_seg: 90.6831, loss: 0.0166
 [                                                  ] 0/701, elapsed: 0s, ETA:[                                 ] 1/701, 9.1 task/s, elapsed: 0s, ETA:    77s[                                ] 2/701, 18.2 task/s, elapsed: 0s, ETA:    38s[                                ] 3/701, 15.6 task/s, elapsed: 0s, ETA:    45s[                                ] 4/701, 20.9 task/s, elapsed: 0s, ETA:    33s[                                ] 5/701, 18.5 task/s, elapsed: 0s, ETA:    38s[                                ] 6/701, 22.3 task/s, elapsed: 0s, ETA:    31s[                                ] 7/701, 20.0 task/s, elapsed: 0s, ETA:    35s[                                ] 8/701, 22.9 task/s, elapsed: 0s, ETA:    30s[                                ] 9/701, 20.7 task/s, elapsed: 0s, ETA:    33s[                               ] 10/701, 23.0 task/s, elapsed: 0s, ETA:    30s[                               ] 11/701, 21.2 task/s, elapsed: 1s, ETA:    33s[                               ] 12/701, 23.1 task/s, elapsed: 1s, ETA:    30s[                               ] 13/701, 21.6 task/s, elapsed: 1s, ETA:    32s[                               ] 14/701, 23.3 task/s, elapsed: 1s, ETA:    29s[                               ] 15/701, 22.1 task/s, elapsed: 1s, ETA:    31s[                               ] 16/701, 23.5 task/s, elapsed: 1s, ETA:    29s[                               ] 17/701, 22.4 task/s, elapsed: 1s, ETA:    31s[                               ] 18/701, 23.7 task/s, elapsed: 1s, ETA:    29s[                               ] 19/701, 22.6 task/s, elapsed: 1s, ETA:    30s[                               ] 20/701, 23.8 task/s, elapsed: 1s, ETA:    29s[                               ] 21/701, 22.8 task/s, elapsed: 1s, ETA:    30s[                               ] 22/701, 23.9 task/s, elapsed: 1s, ETA:    28s[>                              ] 23/701, 23.1 task/s, elapsed: 1s, ETA:    29s[>                              ] 24/701, 24.1 task/s, elapsed: 1s, ETA:    28s[>                              ] 25/701, 23.3 task/s, elapsed: 1s, ETA:    29s[>                              ] 26/701, 24.2 task/s, elapsed: 1s, ETA:    28s[>                              ] 27/701, 23.5 task/s, elapsed: 1s, ETA:    29s[>                              ] 28/701, 24.3 task/s, elapsed: 1s, ETA:    28s[>                              ] 29/701, 23.5 task/s, elapsed: 1s, ETA:    29s[>                              ] 30/701, 24.3 task/s, elapsed: 1s, ETA:    28s[>                              ] 31/701, 23.7 task/s, elapsed: 1s, ETA:    28s[>                              ] 32/701, 24.4 task/s, elapsed: 1s, ETA:    27s[>                              ] 33/701, 23.8 task/s, elapsed: 1s, ETA:    28s[>                              ] 34/701, 24.6 task/s, elapsed: 1s, ETA:    27s[>                              ] 35/701, 24.0 task/s, elapsed: 1s, ETA:    28s[>                              ] 36/701, 24.7 task/s, elapsed: 1s, ETA:    27s[>                              ] 37/701, 24.0 task/s, elapsed: 2s, ETA:    28s[>                              ] 38/701, 24.7 task/s, elapsed: 2s, ETA:    27s[>                              ] 39/701, 24.2 task/s, elapsed: 2s, ETA:    27s[>                              ] 40/701, 24.8 task/s, elapsed: 2s, ETA:    27s[>                              ] 41/701, 24.2 task/s, elapsed: 2s, ETA:    27s[>                              ] 42/701, 24.8 task/s, elapsed: 2s, ETA:    27s[>                              ] 43/701, 24.2 task/s, elapsed: 2s, ETA:    27s[>                              ] 44/701, 24.8 task/s, elapsed: 2s, ETA:    27s[>                              ] 45/701, 24.3 task/s, elapsed: 2s, ETA:    27s[>>                             ] 46/701, 24.9 task/s, elapsed: 2s, ETA:    26s[>>                             ] 47/701, 24.2 task/s, elapsed: 2s, ETA:    27s[>>                             ] 48/701, 24.7 task/s, elapsed: 2s, ETA:    26s[>>                             ] 49/701, 24.3 task/s, elapsed: 2s, ETA:    27s[>>                             ] 50/701, 24.8 task/s, elapsed: 2s, ETA:    26s[>>                             ] 51/701, 24.4 task/s, elapsed: 2s, ETA:    27s[>>                             ] 52/701, 24.8 task/s, elapsed: 2s, ETA:    26s[>>                             ] 53/701, 24.4 task/s, elapsed: 2s, ETA:    27s[>>                             ] 54/701, 24.9 task/s, elapsed: 2s, ETA:    26s[>>                             ] 55/701, 24.5 task/s, elapsed: 2s, ETA:    26s[>>                             ] 56/701, 24.9 task/s, elapsed: 2s, ETA:    26s[>>                             ] 57/701, 24.6 task/s, elapsed: 2s, ETA:    26s[>>                             ] 58/701, 25.0 task/s, elapsed: 2s, ETA:    26s[>>                             ] 59/701, 24.6 task/s, elapsed: 2s, ETA:    26s[>>                             ] 60/701, 25.0 task/s, elapsed: 2s, ETA:    26s[>>                             ] 61/701, 24.6 task/s, elapsed: 2s, ETA:    26s[>>                             ] 62/701, 25.0 task/s, elapsed: 2s, ETA:    26s[>>                             ] 63/701, 24.7 task/s, elapsed: 3s, ETA:    26s[>>                             ] 64/701, 25.1 task/s, elapsed: 3s, ETA:    25s[>>                             ] 65/701, 24.7 task/s, elapsed: 3s, ETA:    26s[>>                             ] 66/701, 25.1 task/s, elapsed: 3s, ETA:    25s[>>                             ] 67/701, 24.7 task/s, elapsed: 3s, ETA:    26s[>>>                            ] 68/701, 25.1 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 69/701, 24.7 task/s, elapsed: 3s, ETA:    26s[>>>                            ] 70/701, 25.1 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 71/701, 24.8 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 72/701, 25.2 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 73/701, 24.8 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 74/701, 25.2 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 75/701, 24.8 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 76/701, 25.2 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 77/701, 24.9 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 78/701, 25.2 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 79/701, 24.9 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 80/701, 25.2 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 81/701, 25.0 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 82/701, 25.3 task/s, elapsed: 3s, ETA:    24s[>>>                            ] 83/701, 24.9 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 84/701, 25.2 task/s, elapsed: 3s, ETA:    24s[>>>                            ] 85/701, 25.0 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 86/701, 25.3 task/s, elapsed: 3s, ETA:    24s[>>>                            ] 87/701, 25.0 task/s, elapsed: 3s, ETA:    25s[>>>                            ] 88/701, 25.3 task/s, elapsed: 3s, ETA:    24s[>>>                            ] 89/701, 25.0 task/s, elapsed: 4s, ETA:    25s[>>>                            ] 90/701, 25.2 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 91/701, 24.9 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 92/701, 25.2 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 93/701, 24.9 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 94/701, 25.1 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 95/701, 24.9 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 96/701, 25.2 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 97/701, 24.8 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 98/701, 25.1 task/s, elapsed: 4s, ETA:    24s[>>>>                           ] 99/701, 24.8 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 100/701, 25.1 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 101/701, 24.8 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 102/701, 25.0 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 103/701, 24.8 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 104/701, 25.0 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 105/701, 24.7 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 106/701, 24.9 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 107/701, 24.7 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 108/701, 24.9 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 109/701, 24.6 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 110/701, 24.8 task/s, elapsed: 4s, ETA:    24s[>>>>                          ] 111/701, 24.6 task/s, elapsed: 5s, ETA:    24s[>>>>                          ] 112/701, 24.8 task/s, elapsed: 5s, ETA:    24s[>>>>                          ] 113/701, 24.5 task/s, elapsed: 5s, ETA:    24s[>>>>                          ] 114/701, 24.8 task/s, elapsed: 5s, ETA:    24s[>>>>                          ] 115/701, 24.5 task/s, elapsed: 5s, ETA:    24s[>>>>                          ] 116/701, 24.7 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 117/701, 24.5 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 118/701, 24.7 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 119/701, 24.4 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 120/701, 24.6 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 121/701, 24.4 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 122/701, 24.6 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 123/701, 24.4 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 124/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 125/701, 24.4 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 126/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 127/701, 24.4 task/s, elapsed: 5s, ETA:    24s[>>>>>                         ] 128/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 129/701, 24.4 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 130/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 131/701, 24.4 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 132/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 133/701, 24.4 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 134/701, 24.6 task/s, elapsed: 5s, ETA:    23s[>>>>>                         ] 135/701, 24.4 task/s, elapsed: 6s, ETA:    23s[>>>>>                         ] 136/701, 24.6 task/s, elapsed: 6s, ETA:    23s[>>>>>                         ] 137/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>                         ] 138/701, 24.5 task/s, elapsed: 6s, ETA:    23s[>>>>>                         ] 139/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>                         ] 140/701, 24.5 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 141/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 142/701, 24.5 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 143/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 144/701, 24.5 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 145/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 146/701, 24.4 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 147/701, 24.2 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 148/701, 24.4 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 149/701, 24.2 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 150/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 151/701, 24.1 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 152/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 153/701, 24.1 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 154/701, 24.3 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 155/701, 24.1 task/s, elapsed: 6s, ETA:    23s[>>>>>>                        ] 156/701, 24.2 task/s, elapsed: 6s, ETA:    22s[>>>>>>                        ] 157/701, 24.1 task/s, elapsed: 7s, ETA:    23s[>>>>>>                        ] 158/701, 24.2 task/s, elapsed: 7s, ETA:    22s[>>>>>>                        ] 159/701, 24.0 task/s, elapsed: 7s, ETA:    23s[>>>>>>                        ] 160/701, 24.2 task/s, elapsed: 7s, ETA:    22s[>>>>>>                        ] 161/701, 24.0 task/s, elapsed: 7s, ETA:    23s[>>>>>>                        ] 162/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>                        ] 163/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 164/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 165/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 166/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 167/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 168/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 169/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 170/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 171/701, 23.9 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 172/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 173/701, 23.9 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 174/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 175/701, 23.9 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 176/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 177/701, 23.9 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 178/701, 24.0 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 179/701, 23.9 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 180/701, 24.1 task/s, elapsed: 7s, ETA:    22s[>>>>>>>                       ] 181/701, 23.9 task/s, elapsed: 8s, ETA:    22s[>>>>>>>                       ] 182/701, 24.0 task/s, elapsed: 8s, ETA:    22s[>>>>>>>                       ] 183/701, 23.9 task/s, elapsed: 8s, ETA:    22s[>>>>>>>                       ] 184/701, 24.0 task/s, elapsed: 8s, ETA:    22s[>>>>>>>                       ] 185/701, 23.9 task/s, elapsed: 8s, ETA:    22s[>>>>>>>                       ] 186/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 187/701, 23.9 task/s, elapsed: 8s, ETA:    22s[>>>>>>>>                      ] 188/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 189/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 190/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 191/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 192/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 193/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 194/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 195/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 196/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 197/701, 23.8 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 198/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 199/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 200/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 201/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 202/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 203/701, 23.9 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 204/701, 24.0 task/s, elapsed: 8s, ETA:    21s[>>>>>>>>                      ] 205/701, 23.9 task/s, elapsed: 9s, ETA:    21s[>>>>>>>>                      ] 206/701, 24.0 task/s, elapsed: 9s, ETA:    21s[>>>>>>>>                      ] 207/701, 23.9 task/s, elapsed: 9s, ETA:    21s[>>>>>>>>                      ] 208/701, 24.0 task/s, elapsed: 9s, ETA:    21s[>>>>>>>>                      ] 209/701, 23.9 task/s, elapsed: 9s, ETA:    21s[>>>>>>>>                      ] 210/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 211/701, 23.9 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 212/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 213/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 214/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 215/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 216/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 217/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 218/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 219/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 220/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 221/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 222/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 223/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 224/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 225/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 226/701, 24.1 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 227/701, 24.0 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                     ] 228/701, 24.2 task/s, elapsed: 9s, ETA:    20s[>>>>>>>>>                    ] 229/701, 24.1 task/s, elapsed: 10s, ETA:    20s[>>>>>>>>>                    ] 230/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 231/701, 24.1 task/s, elapsed: 10s, ETA:    20s[>>>>>>>>>                    ] 232/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 233/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 234/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 235/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 236/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 237/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 238/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 239/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 240/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>                    ] 241/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 242/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 243/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 244/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 245/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 246/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 247/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 248/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 249/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 250/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 251/701, 24.1 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 252/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 253/701, 24.2 task/s, elapsed: 10s, ETA:    19s[>>>>>>>>>>                   ] 254/701, 24.3 task/s, elapsed: 10s, ETA:    18s[>>>>>>>>>>                   ] 255/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 256/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 257/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 258/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 259/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 260/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 261/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 262/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 263/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 264/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>                   ] 265/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 266/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 267/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 268/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 269/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 270/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 271/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 272/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 273/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 274/701, 24.3 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 275/701, 24.2 task/s, elapsed: 11s, ETA:    18s[>>>>>>>>>>>                  ] 276/701, 24.3 task/s, elapsed: 11s, ETA:    17s[>>>>>>>>>>>                  ] 277/701, 24.3 task/s, elapsed: 11s, ETA:    17s[>>>>>>>>>>>                  ] 278/701, 24.3 task/s, elapsed: 11s, ETA:    17s[>>>>>>>>>>>                  ] 279/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 280/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 281/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 282/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 283/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 284/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 285/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 286/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 287/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 288/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 289/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>                  ] 290/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 291/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 292/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 293/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 294/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 295/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 296/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 297/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 298/701, 24.4 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 299/701, 24.3 task/s, elapsed: 12s, ETA:    17s[>>>>>>>>>>>>                 ] 300/701, 24.4 task/s, elapsed: 12s, ETA:    16s[>>>>>>>>>>>>                 ] 301/701, 24.3 task/s, elapsed: 12s, ETA:    16s[>>>>>>>>>>>>                 ] 302/701, 24.4 task/s, elapsed: 12s, ETA:    16s[>>>>>>>>>>>>                 ] 303/701, 24.3 task/s, elapsed: 12s, ETA:    16s[>>>>>>>>>>>>                 ] 304/701, 24.4 task/s, elapsed: 12s, ETA:    16s[>>>>>>>>>>>>                 ] 305/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 306/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 307/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 308/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 309/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 310/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 311/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 312/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 313/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>                 ] 314/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 315/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 316/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 317/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 318/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 319/701, 24.3 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 320/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 321/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 322/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 323/701, 24.4 task/s, elapsed: 13s, ETA:    16s[>>>>>>>>>>>>>                ] 324/701, 24.4 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 325/701, 24.4 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 326/701, 24.4 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 327/701, 24.4 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 328/701, 24.5 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 329/701, 24.4 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 330/701, 24.5 task/s, elapsed: 13s, ETA:    15s[>>>>>>>>>>>>>                ] 331/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 332/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 333/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 334/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 335/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 336/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 337/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>                ] 338/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 339/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 340/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 341/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 342/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 343/701, 24.4 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 344/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 345/701, 24.5 task/s, elapsed: 14s, ETA:    15s[>>>>>>>>>>>>>>               ] 346/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 347/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 348/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 349/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 350/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 351/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 352/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 353/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 354/701, 24.5 task/s, elapsed: 14s, ETA:    14s[>>>>>>>>>>>>>>               ] 355/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 356/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 357/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 358/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 359/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 360/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 361/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>               ] 362/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 363/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 364/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 365/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 366/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 367/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 368/701, 24.6 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 369/701, 24.5 task/s, elapsed: 15s, ETA:    14s[>>>>>>>>>>>>>>>              ] 370/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 371/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 372/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 373/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 374/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 375/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 376/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 377/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 378/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 379/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 380/701, 24.6 task/s, elapsed: 15s, ETA:    13s[>>>>>>>>>>>>>>>              ] 381/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>              ] 382/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>              ] 383/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>              ] 384/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>              ] 385/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>              ] 386/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 387/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 388/701, 24.7 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 389/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 390/701, 24.7 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 391/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 392/701, 24.7 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 393/701, 24.6 task/s, elapsed: 16s, ETA:    13s[>>>>>>>>>>>>>>>>             ] 394/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 395/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 396/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 397/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 398/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 399/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 400/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 401/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 402/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 403/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 404/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 405/701, 24.6 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 406/701, 24.7 task/s, elapsed: 16s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 407/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 408/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 409/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>             ] 410/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 411/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 412/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 413/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 414/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 415/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 416/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 417/701, 24.7 task/s, elapsed: 17s, ETA:    12s[>>>>>>>>>>>>>>>>>            ] 418/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 419/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 420/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 421/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 422/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 423/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 424/701, 24.8 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 425/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 426/701, 24.8 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 427/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 428/701, 24.8 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 429/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 430/701, 24.8 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 431/701, 24.7 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 432/701, 24.8 task/s, elapsed: 17s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 433/701, 24.7 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 434/701, 24.8 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>            ] 435/701, 24.7 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 436/701, 24.8 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 437/701, 24.7 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 438/701, 24.8 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 439/701, 24.7 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 440/701, 24.8 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 441/701, 24.8 task/s, elapsed: 18s, ETA:    11s[>>>>>>>>>>>>>>>>>>           ] 442/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 443/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 444/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 445/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 446/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 447/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 448/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 449/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 450/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 451/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 452/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 453/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 454/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 455/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 456/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 457/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 458/701, 24.8 task/s, elapsed: 18s, ETA:    10s[>>>>>>>>>>>>>>>>>>           ] 459/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 460/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 461/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 462/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 463/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 464/701, 24.9 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 465/701, 24.8 task/s, elapsed: 19s, ETA:    10s[>>>>>>>>>>>>>>>>>>>          ] 466/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 467/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 468/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 469/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 470/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 471/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 472/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 473/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 474/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 475/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 476/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 477/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 478/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 479/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 480/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 481/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 482/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>          ] 483/701, 24.8 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 484/701, 24.9 task/s, elapsed: 19s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 485/701, 24.9 task/s, elapsed: 20s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 486/701, 24.9 task/s, elapsed: 20s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 487/701, 24.9 task/s, elapsed: 20s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 488/701, 24.9 task/s, elapsed: 20s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 489/701, 24.9 task/s, elapsed: 20s, ETA:     9s[>>>>>>>>>>>>>>>>>>>>         ] 490/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 491/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 492/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 493/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 494/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 495/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 496/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 497/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 498/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 499/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 500/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 501/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 502/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 503/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 504/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 505/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 506/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>         ] 507/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 508/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 509/701, 24.9 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 510/701, 25.0 task/s, elapsed: 20s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 511/701, 24.9 task/s, elapsed: 21s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 512/701, 25.0 task/s, elapsed: 21s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 513/701, 24.9 task/s, elapsed: 21s, ETA:     8s[>>>>>>>>>>>>>>>>>>>>>        ] 514/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 515/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 516/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 517/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 518/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 519/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 520/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 521/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 522/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 523/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 524/701, 25.0 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 525/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 526/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 527/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 528/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 529/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 530/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>        ] 531/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 532/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 533/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 534/701, 24.9 task/s, elapsed: 21s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 535/701, 24.8 task/s, elapsed: 22s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 536/701, 24.9 task/s, elapsed: 22s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 537/701, 24.8 task/s, elapsed: 22s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 538/701, 24.9 task/s, elapsed: 22s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 539/701, 24.8 task/s, elapsed: 22s, ETA:     7s[>>>>>>>>>>>>>>>>>>>>>>       ] 540/701, 24.9 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 541/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 542/701, 24.9 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 543/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 544/701, 24.9 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 545/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 546/701, 24.9 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 547/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 548/701, 24.9 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 549/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 550/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 551/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 552/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 553/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 554/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>       ] 555/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 556/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 557/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 558/701, 24.8 task/s, elapsed: 22s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 559/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 560/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 561/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 562/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 563/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 564/701, 24.8 task/s, elapsed: 23s, ETA:     6s[>>>>>>>>>>>>>>>>>>>>>>>      ] 565/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 566/701, 24.8 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 567/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 568/701, 24.8 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 569/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 570/701, 24.8 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 571/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 572/701, 24.8 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 573/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 574/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 575/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 576/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 577/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 578/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 579/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>      ] 580/701, 24.7 task/s, elapsed: 23s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 581/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 582/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 583/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 584/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 585/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 586/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 587/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 588/701, 24.7 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 589/701, 24.6 task/s, elapsed: 24s, ETA:     5s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 590/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 591/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 592/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 593/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 594/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 595/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 596/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 597/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 598/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 599/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 600/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 601/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 602/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 603/701, 24.6 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>     ] 604/701, 24.7 task/s, elapsed: 24s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 605/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 606/701, 24.7 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 607/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 608/701, 24.7 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 609/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 610/701, 24.7 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 611/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 612/701, 24.7 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 613/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 614/701, 24.6 task/s, elapsed: 25s, ETA:     4s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 615/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 616/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 617/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 618/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 619/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 620/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 621/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 622/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 623/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 624/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 625/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 626/701, 24.6 task/s, elapsed: 25s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 627/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>    ] 628/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 629/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 630/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 631/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 632/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 633/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 634/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 635/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 636/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 637/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 638/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 639/701, 24.6 task/s, elapsed: 26s, ETA:     3s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 640/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 641/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 642/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 643/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 644/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 645/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 646/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 647/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 648/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 649/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 650/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 651/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>   ] 652/701, 24.6 task/s, elapsed: 26s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 653/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 654/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 655/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 656/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 657/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 658/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 659/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 660/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 661/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 662/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 663/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 664/701, 24.6 task/s, elapsed: 27s, ETA:     2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 665/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 666/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 667/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 668/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 669/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 670/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 671/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 672/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 673/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 674/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 675/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>  ] 676/701, 24.6 task/s, elapsed: 27s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 677/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 678/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 679/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 680/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 681/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 682/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 683/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 684/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 685/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 686/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 687/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 688/701, 24.6 task/s, elapsed: 28s, ETA:     1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 689/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 690/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 691/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 692/701, 24.7 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 693/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 694/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 695/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 696/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 697/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 698/701, 24.7 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 699/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>> ] 700/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 701/701, 24.6 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 702/701, 24.7 task/s, elapsed: 28s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 703/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 704/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 705/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 706/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 707/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 708/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 709/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 710/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 711/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 712/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 713/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 714/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 715/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 716/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 717/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 718/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 719/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 720/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 721/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 722/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 723/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 724/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 725/701, 24.6 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 726/701, 24.7 task/s, elapsed: 29s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 727/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 728/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 729/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 730/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 731/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 732/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 733/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 734/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 735/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 736/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 737/701, 24.6 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 738/701, 24.7 task/s, elapsed: 30s, ETA:     0s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 739/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 740/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 741/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 742/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 743/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 744/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 745/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 746/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 747/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 748/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 749/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 750/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 751/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 752/701, 24.7 task/s, elapsed: 30s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 753/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 754/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 755/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 756/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 757/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 758/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 759/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 760/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 761/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 762/701, 24.7 task/s, elapsed: 31s, ETA:    -1s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 763/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 764/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 765/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 766/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 767/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 768/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 769/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 770/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 771/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 772/701, 24.8 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 773/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 774/701, 24.8 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 775/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 776/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 777/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 778/701, 24.7 task/s, elapsed: 31s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 779/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 780/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 781/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 782/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 783/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 784/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 785/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 786/701, 24.8 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 787/701, 24.7 task/s, elapsed: 32s, ETA:    -2s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 788/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 789/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 790/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 791/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 792/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 793/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 794/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 795/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 796/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 797/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 798/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 799/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 800/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 801/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 802/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 803/701, 24.7 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 804/701, 24.8 task/s, elapsed: 32s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 805/701, 24.7 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 806/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 807/701, 24.7 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 808/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 809/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 810/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 811/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 812/701, 24.8 task/s, elapsed: 33s, ETA:    -3s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 813/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 814/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 815/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 816/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 817/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 818/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 819/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 820/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 821/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 822/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 823/701, 24.8 task/s, elapsed: 33s, ETA:    -4s[>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>] 824/701, 24.8 task/s, elapsed: 33s, ETA:    -4s
 ===== 2026-12-01 23:49:25 EXIT 4294967295
+
+===== 2026-12-07 10:16:21 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe research_extension/compare/run_fosp.py --config C:/wildfire_research/configs/fosp_P_oof_f3.py --seed 2077 --max-vram-gb 6 --cpu-threads 2
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+2026-12-07 10:16:23,795 - mmseg - INFO - OpenCV num_threads is `16
+2026-12-07 10:16:23,795 - mmseg - INFO - OMP num threads is 2
+2026-12-07 10:16:23,795 - mmseg - INFO - MKL num threads is 2
+2026-12-07 10:16:23,805 - mmseg - INFO - Environment info:
+------------------------------------------------------------
+sys.platform: win32
+Python: 3.10.22 (main, Oct  9 2026, 15:18:58) [MSC v.1944 64 bit (AMD64)]
+CUDA available: True
+GPU 0: NVIDIA GeForce RTX 5060 Ti
+PyTorch: 2.7.1+cu128
+MMCV: 1.6.2
+MSVC: n/a (DistutilsPlatformError)
+MMSegmentation: 0.27.0+02b9fd1
+------------------------------------------------------------
+
+2026-12-07 10:16:23,805 - mmseg - INFO - Distributed training: False
+2026-12-07 10:16:23,975 - mmseg - INFO - Config:
+CUM = 3
+MICRO = 2
+norm_cfg = dict(type='BN', requires_grad=True)
+model = dict(
+    type='EncoderDecoderFOSP',
+    pretrained=
+    'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth',
+    backbone=dict(
+        type='MixVisionTransformer',
+        in_channels=3,
+        embed_dims=64,
+        num_stages=4,
+        num_layers=[3, 4, 18, 3],
+        num_heads=[1, 2, 5, 8],
+        patch_sizes=[7, 3, 3, 3],
+        sr_ratios=[8, 4, 2, 1],
+        out_indices=(0, 1, 2, 3),
+        mlp_ratio=4,
+        qkv_bias=True,
+        drop_rate=0.0,
+        attn_drop_rate=0.0,
+        drop_path_rate=0.1),
+    decode_head=dict(
+        type='FOSP',
+        in_channels=[64, 128, 320, 512],
+        in_index=[0, 1, 2, 3],
+        channels=256,
+        dropout_ratio=0.1,
+        num_classes=2,
+        out_channels=1,
+        threshold=0.4,
+        norm_cfg=dict(type='BN', requires_grad=True),
+        align_corners=False,
+        loss_decode=dict(
+            type='CrossEntropyLoss', use_sigmoid=True, loss_weight=1.0)),
+    train_cfg=dict(),
+    test_cfg=dict(mode='whole'))
+dataset_type = 'SmokeDataset'
+data_root = 'C:/wildfire_research/data/views/fosp_P_trainval'
+img_norm_cfg = dict(
+    mean=[123.675, 116.28, 103.53], std=[58.395, 57.12, 57.375], to_rgb=True)
+crop_size = (512, 512)
+train_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(type='LoadAnnotations'),
+    dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+    dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+    dict(type='RandomFlip', prob=0.5),
+    dict(type='PhotoMetricDistortion'),
+    dict(
+        type='Normalize',
+        mean=[123.675, 116.28, 103.53],
+        std=[58.395, 57.12, 57.375],
+        to_rgb=True),
+    dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+    dict(type='DefaultFormatBundle'),
+    dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+]
+test_pipeline = [
+    dict(type='LoadImageFromFile'),
+    dict(
+        type='MultiScaleFlipAug',
+        img_scale=(512, 512),
+        flip=False,
+        transforms=[
+            dict(type='Resize', keep_ratio=True),
+            dict(type='RandomFlip'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='ImageToTensor', keys=['img']),
+            dict(type='Collect', keys=['img'])
+        ])
+]
+data = dict(
+    samples_per_gpu=2,
+    workers_per_gpu=2,
+    train=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/train_oof_f3.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(type='LoadAnnotations'),
+            dict(type='Resize', img_scale=(512, 512), ratio_range=(0.5, 2.0)),
+            dict(type='RandomCrop', crop_size=(512, 512), cat_max_ratio=0.75),
+            dict(type='RandomFlip', prob=0.5),
+            dict(type='PhotoMetricDistortion'),
+            dict(
+                type='Normalize',
+                mean=[123.675, 116.28, 103.53],
+                std=[58.395, 57.12, 57.375],
+                to_rgb=True),
+            dict(type='Pad', size=(512, 512), pad_val=0, seg_pad_val=255),
+            dict(type='DefaultFormatBundle'),
+            dict(type='Collect', keys=['img', 'gt_semantic_seg'])
+        ]),
+    val=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]),
+    test=dict(
+        type='SmokeDataset',
+        data_root='C:/wildfire_research/data/views/fosp_P_trainval',
+        img_dir='JPEGImages',
+        ann_dir='SegmentationClass',
+        split='ImageSets/Segmentation/val.txt',
+        pipeline=[
+            dict(type='LoadImageFromFile'),
+            dict(
+                type='MultiScaleFlipAug',
+                img_scale=(512, 512),
+                flip=False,
+                transforms=[
+                    dict(type='Resize', keep_ratio=True),
+                    dict(type='RandomFlip'),
+                    dict(
+                        type='Normalize',
+                        mean=[123.675, 116.28, 103.53],
+                        std=[58.395, 57.12, 57.375],
+                        to_rgb=True),
+                    dict(type='ImageToTensor', keys=['img']),
+                    dict(type='Collect', keys=['img'])
+                ])
+        ]))
+log_config = dict(
+    interval=150, hooks=[dict(type='TextLoggerHook', by_epoch=False)])
+dist_params = dict(backend='nccl')
+log_level = 'INFO'
+load_from = None
+resume_from = None
+workflow = [('train', 1)]
+cudnn_benchmark = True
+optimizer = dict(
+    type='AdamW',
+    lr=6e-05,
+    betas=(0.9, 0.999),
+    weight_decay=0.01,
+    paramwise_cfg=dict(
+        custom_keys=dict(
+            pos_block=dict(decay_mult=0.0),
+            norm=dict(decay_mult=0.0),
+            head=dict(lr_mult=10.0))))
+optimizer_config = dict(
+    type='GradientCumulativeOptimizerHook', cumulative_iters=3)
+lr_config = dict(
+    policy='poly',
+    warmup='linear',
+    warmup_iters=4500,
+    warmup_ratio=1e-06,
+    power=1.0,
+    min_lr=0.0,
+    by_epoch=False)
+runner = dict(type='IterBasedRunner', max_iters=120000)
+checkpoint_config = dict(by_epoch=False, interval=3000, max_keep_ckpts=2)
+evaluation = dict(
+    interval=3000, metric='SmokeSeg', pre_eval=True, rule='greater')
+work_dir = 'C:/wildfire_research/experiments/FoSp_P_oof_f3_seed2077'
+gpu_ids = [0]
+auto_resume = True
+
+2026-12-07 10:16:23,975 - mmseg - INFO - Set random seed to 2077, deterministic: False
+C:\wildfire_research\third_party\FoSp\mmseg\models\backbones\mit.py:365: UserWarning: DeprecationWarning: pretrained is deprecated, please use "init_cfg" instead
+  warnings.warn('DeprecationWarning: pretrained is deprecated, '
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+2026-12-07 10:16:24,620 - mmseg - INFO - initialize MixVisionTransformer with init_cfg {'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+2026-12-07 10:16:24,620 - mmcv - INFO - load model from: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-12-07 10:16:24,620 - mmcv - INFO - load checkpoint from http path: https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth
+2026-12-07 10:16:24,725 - mmseg - INFO - initialize FOSP with init_cfg {'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+C:\wildfire_research\third_party\FoSp\tools\train.py:209: UserWarning: SyncBN is only supported with DDP. To be compatible with DP, we convert SyncBN to BN. Please use dist_train.sh which can avoid this error.
+  warnings.warn(
+2026-12-07 10:16:24,745 - mmseg - INFO - EncoderDecoderFOSP(
+  (backbone): MixVisionTransformer(
+    (layers): ModuleList(
+      (0): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(3, 64, kernel_size=(7, 7), stride=(4, 4), padding=(3, 3))
+          (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=64, out_features=64, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(64, 64, kernel_size=(8, 8), stride=(8, 8))
+              (norm): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(64, 256, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=256)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((64,), eps=1e-06, elementwise_affine=True)
+      )
+      (1): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-3): 4 x TransformerEncoderLayer(
+            (norm1): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=128, out_features=128, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(128, 128, kernel_size=(4, 4), stride=(4, 4))
+              (norm): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(128, 512, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=512)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((128,), eps=1e-06, elementwise_affine=True)
+      )
+      (2): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(128, 320, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-17): 18 x TransformerEncoderLayer(
+            (norm1): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=320, out_features=320, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+              (sr): Conv2d(320, 320, kernel_size=(2, 2), stride=(2, 2))
+              (norm): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            )
+            (norm2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(320, 1280, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(1280, 1280, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=1280)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(1280, 320, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((320,), eps=1e-06, elementwise_affine=True)
+      )
+      (3): ModuleList(
+        (0): PatchEmbed(
+          (projection): Conv2d(320, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+          (norm): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+        )
+        (1): ModuleList(
+          (0-2): 3 x TransformerEncoderLayer(
+            (norm1): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (attn): EfficientMultiheadAttention(
+              (attn): MultiheadAttention(
+                (out_proj): NonDynamicallyQuantizableLinear(in_features=512, out_features=512, bias=True)
+              )
+              (proj_drop): Dropout(p=0.0, inplace=False)
+              (dropout_layer): DropPath()
+            )
+            (norm2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+            (ffn): MixFFN(
+              (activate): GELU(approximate='none')
+              (layers): Sequential(
+                (0): Conv2d(512, 2048, kernel_size=(1, 1), stride=(1, 1))
+                (1): Conv2d(2048, 2048, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), groups=2048)
+                (2): GELU(approximate='none')
+                (3): Dropout(p=0.0, inplace=False)
+                (4): Conv2d(2048, 512, kernel_size=(1, 1), stride=(1, 1))
+                (5): Dropout(p=0.0, inplace=False)
+              )
+              (dropout_layer): DropPath()
+            )
+          )
+        )
+        (2): LayerNorm((512,), eps=1e-06, elementwise_affine=True)
+      )
+    )
+  )
+  init_cfg={'type': 'Pretrained', 'checkpoint': 'https://download.openmmlab.com/mmsegmentation/v0.5/pretrain/segformer/mit_b3_20220624-13b1141c.pth'}
+  (decode_head): FOSP(
+    input_transform=multiple_select, ignore_index=255, align_corners=False
+    (loss_decode): CrossEntropyLoss(avg_non_ignore=False)
+    (conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_conv_seg): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (reconstra_conv_seg): Conv2d(3, 2, kernel_size=(1, 1), stride=(1, 1))
+    (dropout): Dropout2d(p=0.1, inplace=False)
+    (foreground_channel_convs): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(320, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_foreground_inputs_conv): ModuleList(
+      (0): ConvModule(
+        (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (1): ConvModule(
+        (conv): Conv2d(896, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (2): ConvModule(
+        (conv): Conv2d(768, 768, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+      (3): ConvModule(
+        (conv): Conv2d(896, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(1024, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (activate): ReLU(inplace=True)
+      )
+    )
+    (fusion_final_conv): ConvModule(
+      (conv): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      (activate): ReLU(inplace=True)
+    )
+    (cls_seg_1_4): Conv2d(64, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_8): Conv2d(256, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_16): Conv2d(640, 1, kernel_size=(1, 1), stride=(1, 1))
+    (cls_seg_1_32): Conv2d(512, 1, kernel_size=(1, 1), stride=(1, 1))
+    (fusion_bothway_mask): Conv2d(2, 1, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_4_8): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1))
+    (conv_1_32_16): Conv2d(512, 320, kernel_size=(1, 1), stride=(1, 1))
+    (G): Generator(
+      (synthesis): SynthesisNet(
+        (enc): Encoder(
+          (EncConv_Block_512x512): EncFromRGB(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_256x256): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_128x128): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_64x64): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_32x32): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+          (EncConv_Block_16x16): ConvBlockDown(
+            (conv0): Conv2dLayer()
+            (conv1): Conv2dLayer()
+          )
+        )
+        (to_square): FullyConnectedLayer()
+        (to_style): ToStyle(
+          (conv): Sequential(
+            (0): Conv2dLayer()
+            (1): Conv2dLayer()
+            (2): Conv2dLayer()
+          )
+          (pool): AdaptiveAvgPool2d(output_size=1)
+          (fc): FullyConnectedLayer()
+        )
+        (dec): Decoder(
+          (Dec_16x16): DecBlockFirstV2(
+            (conv0): Conv2dLayer()
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_32x32): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_64x64): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+          (Dec_128x128): DecBlock(
+            (conv0): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (conv1): StyleConv(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+            (toRGB): ToRGB(
+              (conv): ModulatedConv2d(
+                (affine): FullyConnectedLayer()
+              )
+            )
+          )
+        )
+      )
+      (mapping): MappingNet(
+        (fc0): FullyConnectedLayer()
+        (fc1): FullyConnectedLayer()
+        (fc2): FullyConnectedLayer()
+        (fc3): FullyConnectedLayer()
+        (fc4): FullyConnectedLayer()
+        (fc5): FullyConnectedLayer()
+        (fc6): FullyConnectedLayer()
+        (fc7): FullyConnectedLayer()
+      )
+    )
+  )
+  init_cfg={'type': 'Normal', 'std': 0.01, 'override': {'name': 'conv_seg'}}
+)
+2026-12-07 10:16:24,745 - mmseg - INFO - Loaded 2189 images
+2026-12-07 10:16:25,235 - mmseg - INFO - Loaded 701 images
+2026-12-07 10:16:25,235 - mmseg - INFO - load checkpoint from local path: C:/wildfire_research/experiments/FoSp_P_oof_f3_seed2077\latest.pth
+Traceback (most recent call last):
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 129, in <module>
+    main()
+  File "C:\wildfire_research\research_extension\compare\run_fosp.py", line 125, in main
+    runpy.run_path(str(FOSP / "tools" / "train.py"), run_name="__main__")
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "C:\wildfire_research\tools\uv_python\cpython-3.10-windows-x86_64-none\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 245, in <module>
+    main()
+  File "C:\wildfire_research\third_party\FoSp\tools\train.py", line 234, in main
+    train_segmentor(
+  File "C:\wildfire_research\third_party\FoSp\mmseg\apis\train.py", line 191, in train_segmentor
+    runner.resume(cfg.resume_from)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\iter_based_runner.py", line 166, in resume
+    checkpoint = self.load_checkpoint(
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\base_runner.py", line 349, in load_checkpoint
+    return load_checkpoint(
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 638, in load_checkpoint
+    checkpoint = _load_checkpoint(filename, map_location, logger)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 572, in _load_checkpoint
+    return CheckpointLoader.load_checkpoint(filename, map_location, logger)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 314, in load_checkpoint
+    return checkpoint_loader(filename, map_location)  # type: ignore
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py", line 334, in load_from_local
+    checkpoint = torch.load(filename, map_location=map_location)
+  File "C:\wildfire_research\envs\cmp_py38\lib\site-packages\torch\serialization.py", line 1524, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL numpy.core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy.core.multiarray.scalar])` or the `torch.serialization.safe_globals([numpy.core.multiarray.scalar])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+
+===== 2026-12-07 10:16:25 EXIT 1

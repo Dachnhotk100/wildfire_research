@@ -1,0 +1,53 @@
+{
+ "created": "2026-12-07T21:54:11",
+ "project_commit": "unknown",
+ "split": "valid",
+ "n_images": 6,
+ "threshold": 0.5,
+ "checkpoint_rule": "<exp>_miou.pt (best valid mIoU)",
+ "checkpoint_sha256": {
+  "A0_mb4_P_pidnet_s_seed42": "235cb964467043d9ab86a9874177effaad9e12df4947229c38bc424744022eff"
+ },
+ "caveat": "valid ground truth = SAM pseudo-labels; smoke missed by SAM counts as false positive. Descriptive only (prereg B10); the confirmatory A4 vs A0 test is on the locked test set.",
+ "best_val_iou_training_log": {
+  "A0_mb4_P_pidnet_s_seed42": 0.5407574462270449
+ },
+ "per_run": {
+  "A0_mb4_P_pidnet_s_seed42": {
+   "all": {
+    "iou": 0.5173498635160277,
+    "precision": 0.8593587993697304,
+    "recall": 0.5988593001755911,
+    "f1": 0.6442416606816698,
+    "n": 6
+   },
+   "by_source": {
+    "AIFM": {
+     "iou": 0.5173498635160277,
+     "precision": 0.8593587993697304,
+     "recall": 0.5988593001755911,
+     "f1": 0.6442416606816698,
+     "n": 6
+    }
+   },
+   "by_size": {
+    "medium": {
+     "iou": 0.6451421489541678,
+     "precision": 0.8559373076189447,
+     "recall": 0.7257549547250361,
+     "f1": 0.783043862291549,
+     "n": 2
+    },
+    "small": {
+     "iou": 0.4534537207969576,
+     "precision": 0.8610695452451231,
+     "recall": 0.5354114729008685,
+     "f1": 0.5748405598767301,
+     "n": 4
+    }
+   }
+  }
+ },
+ "seed42_vs_A0": {},
+ "A4b_vs_A0_3seed": null
+}

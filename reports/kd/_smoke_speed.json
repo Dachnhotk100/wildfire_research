@@ -1,0 +1,148 @@
+{
+ "created": "2026-12-07T21:55:07",
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "torch": "2.7.1+cu128",
+ "cuda": "12.8",
+ "checkpoint": "C:\\wildfire_research\\experiments\\A0_mb4_P_pidnet_s_seed42\\checkpoints\\A0_mb4_P_pidnet_s_seed42_miou.pt",
+ "n_params": 7716291,
+ "gpu_processes_at_start": [
+  "1636, C:\\Windows\\System32\\dwm.exe, [N/A]",
+  "6764, C:\\Windows\\explorer.exe, [N/A]",
+  "8236, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]",
+  "8520, C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe, [N/A]",
+  "10728, C:\\Program Files\\Riot Vanguard\\vgtray.exe, [N/A]",
+  "11180, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\149.0.4022.62\\msedgewebview2.exe, [N/A]",
+  "9424, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\149.0.4022.62\\msedgewebview2.exe, [N/A]",
+  "9200, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]",
+  "6128, C:\\wildfire_research\\tools\\uv_python\\cpython-3.10.22-windows-x86_64-none\\python.exe, [N/A]",
+  "11188, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]"
+ ],
+ "note": "desktop GPU, batch 1; upper bound for edge boards (Jetson etc.), not an edge measurement",
+ "sizes": {
+  "1080x1920": {
+   "gflops_forward": 99.389309952,
+   "fp32_forward": {
+    "mean_ms": 16.315072695414226,
+    "p50_ms": 16.39993667602539,
+    "p90_ms": 17.74301528930664,
+    "fps_mean": 61.29301527912137
+   },
+   "fp32_forward_upsample": {
+    "mean_ms": 19.521931012471516,
+    "p50_ms": 17.45897674560547,
+    "p90_ms": 23.674835205078125,
+    "fps_mean": 51.22444082817184
+   },
+   "fp16_autocast_forward": {
+    "mean_ms": 23.807978947957356,
+    "p50_ms": 24.205631256103516,
+    "p90_ms": 24.88241958618164,
+    "fps_mean": 42.00272531263292
+   },
+   "fp16_autocast_forward_upsample": {
+    "mean_ms": 25.49287478129069,
+    "p50_ms": 25.437376022338867,
+    "p90_ms": 25.706457138061523,
+    "fps_mean": 39.226646997611404
+   },
+   "peak_mem_mib": 4286
+  },
+  "720x1280": {
+   "gflops_forward": 44.279205888,
+   "fp32_forward": {
+    "mean_ms": 9.375178654988607,
+    "p50_ms": 8.415328025817871,
+    "p90_ms": 10.904415702819824,
+    "fps_mean": 106.6646340086428
+   },
+   "fp32_forward_upsample": {
+    "mean_ms": 21.59004815419515,
+    "p50_ms": 24.947872161865234,
+    "p90_ms": 26.795398712158203,
+    "fps_mean": 46.31763638774889
+   },
+   "fp16_autocast_forward": {
+    "mean_ms": 9.766752243041992,
+    "p50_ms": 8.753984451293945,
+    "p90_ms": 11.800922012329101,
+    "fps_mean": 102.38818136422144
+   },
+   "fp16_autocast_forward_upsample": {
+    "mean_ms": 26.358495712280273,
+    "p50_ms": 26.029983520507812,
+    "p90_ms": 26.9047607421875,
+    "fps_mean": 37.93843210612758
+   },
+   "peak_mem_mib": 4232
+  },
+  "544x960": {
+   "gflops_forward": 25.008642048,
+   "fp32_forward": {
+    "mean_ms": 7.168213367462158,
+    "p50_ms": 7.064640045166016,
+    "p90_ms": 7.56255989074707,
+    "fps_mean": 139.50477597935134
+   },
+   "fp32_forward_upsample": {
+    "mean_ms": 6.772426764170329,
+    "p50_ms": 6.786655902862549,
+    "p90_ms": 6.8389569282531735,
+    "fps_mean": 147.65755833500063
+   },
+   "fp16_autocast_forward": {
+    "mean_ms": 21.69098663330078,
+    "p50_ms": 22.294015884399414,
+    "p90_ms": 22.75640296936035,
+    "fps_mean": 46.102098392553714
+   },
+   "fp16_autocast_forward_upsample": {
+    "mean_ms": 25.644053777058918,
+    "p50_ms": 25.09600067138672,
+    "p90_ms": 27.486297607421875,
+    "fps_mean": 38.995394748961125
+   },
+   "peak_mem_mib": 2160
+  },
+  "360x640": {
+   "gflops_forward": 11.174962176,
+   "fp32_forward": {
+    "mean_ms": 16.1725975672404,
+    "p50_ms": 16.35683250427246,
+    "p90_ms": 16.848173141479492,
+    "fps_mean": 61.83298606437991
+   },
+   "fp32_forward_upsample": {
+    "mean_ms": 6.464853286743164,
+    "p50_ms": 6.369279861450195,
+    "p90_ms": 6.6291969299316404,
+    "fps_mean": 154.68255127314353
+   },
+   "fp16_autocast_forward": {
+    "mean_ms": 21.91161600748698,
+    "p50_ms": 21.152767181396484,
+    "p90_ms": 25.164441680908205,
+    "fps_mean": 45.637893602110864
+   },
+   "fp16_autocast_forward_upsample": {
+    "mean_ms": 19.858805338541668,
+    "p50_ms": 19.912960052490234,
+    "p90_ms": 20.49612808227539,
+    "fps_mean": 50.35549636307755
+   },
+   "peak_mem_mib": 2142
+  }
+ },
+ "gpu_processes_at_end": [
+  "1636, C:\\Windows\\System32\\dwm.exe, [N/A]",
+  "6764, C:\\Windows\\explorer.exe, [N/A]",
+  "8236, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]",
+  "8520, C:\\Windows\\SystemApps\\Microsoft.Windows.Search_cw5n1h2txyewy\\SearchApp.exe, [N/A]",
+  "10728, C:\\Program Files\\Riot Vanguard\\vgtray.exe, [N/A]",
+  "11180, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\149.0.4022.62\\msedgewebview2.exe, [N/A]",
+  "9424, C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\149.0.4022.62\\msedgewebview2.exe, [N/A]",
+  "9200, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]",
+  "6128, C:\\wildfire_research\\tools\\uv_python\\cpython-3.10.22-windows-x86_64-none\\python.exe, [N/A]",
+  "11188, C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe, [N/A]",
+  "13904, C:\\wildfire_research\\tools\\uv_python\\cpython-3.10.22-windows-x86_64-none\\python.exe, [N/A]"
+ ]
+}

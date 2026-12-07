@@ -2,3 +2,4 @@
 [2026-12-07 10:34:12] train_FoSp_oof_f3: start attempt 0 (fresh/auto-resume)
 [2026-12-07 10:36:17] train_FoSp_oof_f3: training finished OK
 [2026-12-07 10:40:33] kd_maps_oof_f3: done -> reports/kd/maps_oof_f3.json
+[2026-12-07 10:41:18] kd_g0_oof_f3: done -> reports/kd/G0_oof_f3.json

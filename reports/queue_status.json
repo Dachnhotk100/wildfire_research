@@ -257,7 +257,8 @@
   "[2026-12-07 10:40:33] kd_maps_oof_f3: done -> reports/kd/maps_oof_f3.json",
   "[2026-12-07 10:41:18] kd_g0_oof_f3: done -> reports/kd/G0_oof_f3.json",
   "[2026-12-07 10:42:49] kd_g0_oof: FAILED (exit 1); not re-run automatically",
-  "[2026-12-07 10:42:49] train_A0_s42: start attempt 0 (resume)"
+  "[2026-12-07 10:42:49] train_A0_s42: start attempt 0 (resume)",
+  "[2026-12-07 15:12:02] train_A0_s42: training finished OK"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -531,12 +532,12 @@
    "attempts": 0
   },
   "train_A0_s42": {
-   "status": "running",
+   "status": "trained",
    "attempts": 0
   }
  },
  "runner_pid": 7208,
- "updated": "2026-12-07 10:42:49",
+ "updated": "2026-12-07 15:12:02",
  "pending": [
   "train_A0_s42",
   "train_A2_s42",
@@ -547,5 +548,5 @@
   "train_A4b_s7",
   "train_A4b_s2026"
  ],
- "current_exp": "A0_mb4_P_pidnet_s_seed42"
+ "current_exp": null
 }

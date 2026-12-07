@@ -290,7 +290,8 @@
   "[2026-12-07 17:12:26] queue runner started (pid 15068), 42 jobs",
   "[2026-12-07 17:14:31] kd_g0_oof: done -> reports/kd/G0_oof.json",
   "[2026-12-07 17:15:09] train_A2_s42: start attempt 0 (resume)",
-  "[2026-12-07 22:18:47] train_A2_s42: training finished OK"
+  "[2026-12-07 22:18:47] train_A2_s42: training finished OK",
+  "[2026-12-07 22:19:25] train_A3_s42: start attempt 0 (resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -594,7 +595,7 @@
    ]
   },
   "train_A3_s42": {
-   "status": "pending",
+   "status": "running",
    "attempts": 0,
    "errors": [
     {
@@ -651,15 +652,17 @@
   }
  },
  "runner_pid": 15068,
- "updated": "2026-12-07 22:18:47",
+ "updated": "2026-12-07 22:19:25",
  "pending": [
-  "train_A2_s42",
   "train_A3_s42",
   "train_A4b_s42",
+  "kd_val_report_s42",
   "train_A0_s7",
   "train_A0_s2026",
   "train_A4b_s7",
-  "train_A4b_s2026"
+  "train_A4b_s2026",
+  "kd_val_report_all",
+  "kd_bench_speed"
  ],
- "current_exp": null
+ "current_exp": "A3_mb4_P_pidnet_s_seed42"
 }

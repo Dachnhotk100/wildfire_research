@@ -1,0 +1,5 @@
+
+===== 2026-12-07 10:40:35 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe C:\wildfire_research\research_extension\kd\g0_gate.py --maps-dir data/teacher_maps/fosp_oof_K3 --stems-file data/views/fosp_P_trainval/ImageSets/Segmentation/holdout_f3.txt --require-all --label oof_f3 --out reports/kd/G0_oof_f3.json
+{"label": "oof_f3", "n_requested": 1063, "n_missing_maps": 0, "ALL": {"iou_mean_img": 0.5300260064292281, "soft_frac": 0.17646391474400844, "cand_fn_in_box": 0.05010203674342982}}
+
+===== 2026-12-07 10:41:18 EXIT 0

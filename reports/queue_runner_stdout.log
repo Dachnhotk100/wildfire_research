@@ -1,3 +1,4 @@
 [2026-12-07 10:34:12] queue runner started (pid 7208), 42 jobs
 [2026-12-07 10:34:12] train_FoSp_oof_f3: start attempt 0 (fresh/auto-resume)
 [2026-12-07 10:36:17] train_FoSp_oof_f3: training finished OK
+[2026-12-07 10:40:33] kd_maps_oof_f3: done -> reports/kd/maps_oof_f3.json

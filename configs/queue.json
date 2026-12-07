@@ -1309,6 +1309,21 @@
    ]
   },
   {
+   "id": "kd_val_report_s42",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_val_report.py",
+    "--out",
+    "reports/kd/val_report_s42.json",
+    "--allow-partial",
+    "--done-file",
+    "reports/kd/val_report_s42.done.json"
+   ],
+   "done_file": "reports/kd/val_report_s42.done.json",
+   "log": "reports/kd/logs/kd_val_report_s42.log"
+  },
+  {
    "id": "train_A0_s7",
    "kind": "pidnet",
    "env": "wfseg",
@@ -1507,6 +1522,37 @@
     "--kd-region",
     "adjacency"
    ]
+  },
+  {
+   "id": "kd_val_report_all",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_val_report.py",
+    "--out",
+    "reports/kd/val_report_all.json",
+    "--allow-partial",
+    "--done-file",
+    "reports/kd/val_report_all.done.json"
+   ],
+   "done_file": "reports/kd/val_report_all.done.json",
+   "log": "reports/kd/logs/kd_val_report_all.log"
+  },
+  {
+   "id": "kd_bench_speed",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/bench_speed.py",
+    "--checkpoint",
+    "experiments/A0_mb4_P_pidnet_s_seed42/checkpoints/A0_mb4_P_pidnet_s_seed42_miou.pt",
+    "--out",
+    "reports/kd/speed_bench.json",
+    "--done-file",
+    "reports/kd/speed_bench.done.json"
+   ],
+   "done_file": "reports/kd/speed_bench.done.json",
+   "log": "reports/kd/logs/kd_bench_speed.log"
   }
  ]
 }

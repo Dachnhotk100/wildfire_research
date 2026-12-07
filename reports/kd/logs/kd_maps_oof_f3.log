@@ -1,0 +1,22 @@
+
+===== 2026-12-07 10:38:29 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe C:\wildfire_research\research_extension\kd\fosp_prob_maps.py --config configs/fosp_P_oof_f3.py --checkpoint GLOB:experiments/FoSp_P_oof_f3_seed2077/best_mf_beta_iter_*.pth --stems-file data/views/fosp_P_trainval/ImageSets/Segmentation/holdout_f3.txt --out-dir data/teacher_maps/fosp_oof_K3 --tag oof_f3 --done-file reports/kd/maps_oof_f3.json --max-vram-gb 6
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+load checkpoint from local path: C:\wildfire_research\experiments\FoSp_P_oof_f3_seed2077\best_mf_beta_iter_66000.pth
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py:334: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(filename, map_location=map_location)
+100 maps, 0.10 s/img
+200 maps, 0.10 s/img
+300 maps, 0.10 s/img
+400 maps, 0.10 s/img
+500 maps, 0.10 s/img
+600 maps, 0.10 s/img
+700 maps, 0.10 s/img
+800 maps, 0.11 s/img
+900 maps, 0.11 s/img
+1000 maps, 0.11 s/img
+done: C:\wildfire_research\reports\kd\maps_oof_f3.json
+
+===== 2026-12-07 10:40:33 EXIT 0

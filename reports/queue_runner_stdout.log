@@ -1,3 +1,4 @@
 [2026-12-07 17:12:26] queue runner started (pid 15068), 42 jobs
 [2026-12-07 17:14:31] kd_g0_oof: done -> reports/kd/G0_oof.json
 [2026-12-07 17:15:09] train_A2_s42: start attempt 0 (resume)
+[2026-12-07 22:18:47] train_A2_s42: training finished OK

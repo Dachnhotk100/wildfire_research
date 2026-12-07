@@ -245,7 +245,15 @@
   "[2026-12-07 10:18:35] train_FoSp_oof_f3: start attempt 2 (fresh/auto-resume)",
   "[2026-12-07 10:18:39] train_FoSp_oof_f3: CRASH exit 1 (attempt 3/3); log tail saved",
   "[2026-12-07 10:19:42] train_FoSp_oof_f3: start attempt 3 (fresh/auto-resume)",
-  "[2026-12-07 10:19:47] train_FoSp_oof_f3: CRASH exit 1 (attempt 4/3); log tail saved"
+  "[2026-12-07 10:19:47] train_FoSp_oof_f3: CRASH exit 1 (attempt 4/3); log tail saved",
+  "[2026-12-07 10:19:49] train_FoSp_oof_f3: FAILED after 3 retries -> skipping to next job",
+  "[2026-12-07 10:19:49] kd_maps_oof_f3: skipped because prerequisite train_FoSp_oof_f3 did not succeed",
+  "[2026-12-07 10:19:49] kd_g0_oof_f3: skipped because prerequisite kd_maps_oof_f3 did not succeed",
+  "[2026-12-07 10:19:49] kd_g0_oof: skipped because prerequisite kd_g0_oof_f3 did not succeed",
+  "[2026-12-07 10:19:49] train_A0rerun: start attempt 0 (resume)",
+  "[2026-12-07 10:34:12] queue runner started (pid 7208), 42 jobs",
+  "[2026-12-07 10:34:12] train_FoSp_oof_f3: start attempt 0 (fresh/auto-resume)",
+  "[2026-12-07 10:36:17] train_FoSp_oof_f3: training finished OK"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -356,7 +364,7 @@
    "attempts": 0
   },
   "train_FoSp_SmokeSeg": {
-   "status": "paused",
+   "status": "pending",
    "attempts": 0
   },
   "kd_maps_insample": {
@@ -470,8 +478,8 @@
    "attempts": 0
   },
   "train_FoSp_oof_f3": {
-   "status": "running",
-   "attempts": 4,
+   "status": "trained",
+   "attempts": 0,
    "errors": [
     {
      "time": "2026-12-07 10:16:25",
@@ -494,16 +502,39 @@
      "tail": "    train_segmentor(\n  File \"C:\\wildfire_research\\third_party\\FoSp\\mmseg\\apis\\train.py\", line 191, in train_segmentor\n    runner.resume(cfg.resume_from)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\iter_based_runner.py\", line 166, in resume\n    checkpoint = self.load_checkpoint(\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\base_runner.py\", line 349, in load_checkpoint\n    return load_checkpoint(\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\checkpoint.py\", line 638, in load_checkpoint\n    checkpoint = _load_checkpoint(filename, map_location, logger)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\checkpoint.py\", line 572, in _load_checkpoint\n    return CheckpointLoader.load_checkpoint(filename, map_location, logger)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\checkpoint.py\", line 314, in load_checkpoint\n    return checkpoint_loader(filename, map_location)  # type: ignore\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\mmcv\\runner\\checkpoint.py\", line 334, in load_from_local\n    checkpoint = torch.load(filename, map_location=map_location)\n  File \"C:\\wildfire_research\\envs\\cmp_py38\\lib\\site-packages\\torch\\serialization.py\", line 1524, in load\n    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None\n_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, \u001b[1mdo those steps only if you trust the source of the checkpoint\u001b[0m. \n\t(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.\n\t(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.\n\tWeightsUnpickler error: Unsupported global: GLOBAL numpy.core.multiarray.scalar was not an allowed global by default. Please use `torch.serialization.add_safe_globals([numpy.core.multiarray.scalar])` or the `torch.serialization.safe_globals([numpy.core.multiarray.scalar])` context manager to allowlist this global if you trust this class/function.\n\nCheck the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.\n\n===== 2026-12-07 10:19:47 EXIT 1"
     }
    ]
+  },
+  "kd_maps_oof_f3": {
+   "status": "pending",
+   "attempts": 0
+  },
+  "kd_g0_oof_f3": {
+   "status": "pending",
+   "attempts": 0
+  },
+  "kd_g0_oof": {
+   "status": "pending",
+   "attempts": 0
+  },
+  "train_A0rerun": {
+   "status": "pending",
+   "attempts": 0
   }
  },
- "runner_pid": 12640,
- "updated": "2026-12-07 10:19:47",
+ "runner_pid": 7208,
+ "updated": "2026-12-07 10:36:17",
  "pending": [
   "train_FoSp_oof_f3",
   "kd_maps_oof_f3",
   "kd_g0_oof_f3",
   "kd_g0_oof",
-  "train_A0rerun"
+  "train_A0_s42",
+  "train_A2_s42",
+  "train_A3_s42",
+  "train_A4b_s42",
+  "train_A0_s7",
+  "train_A0_s2026",
+  "train_A4b_s7",
+  "train_A4b_s2026"
  ],
  "current_exp": null
 }

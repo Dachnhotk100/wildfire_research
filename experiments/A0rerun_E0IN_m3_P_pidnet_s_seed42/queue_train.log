@@ -1,0 +1,89 @@
+
+===== 2026-12-07 10:19:49 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp A0rerun_E0IN_m3_P_pidnet_s_seed42 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 3 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 42 --max-vram-gb 5 --cpu-threads 2 --resume
+ImageNet init: loaded 302 / 479 tensors from C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+{
+ "argv": {
+  "exp": "A0rerun_E0IN_m3_P_pidnet_s_seed42",
+  "protocol": "P",
+  "data_dir": "C:/wildfire_research/data/protocol_P",
+  "manifest": "C:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "arch": "pidnet",
+  "mit_variant": "nvidia/mit-b1",
+  "mit_no_pretrained": false,
+  "mit_lr": null,
+  "mit_warmup_epochs": 0,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 3,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.0,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "max_vram_gb": 5.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "C:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "unknown",
+ "project_commit": "unknown",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.7.1+cu128",
+ "cuda": "12.8",
+ "cudnn": 90701,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "started": "2026-12-07T10:19:54",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "57cf6f056ded58365b00198fdbeb17e9c42a9c8bddeebfc0e09d21df05740baf"
+}
+epoch 0 batch 0/204 loss 52.5256 9s
+epoch 0 batch 20/204 loss 13.2739 33s
+epoch 0 batch 40/204 loss 5.9170 57s
+epoch 0 batch 60/204 loss 5.2351 81s
+epoch 0 batch 80/204 loss 6.9551 105s
+epoch 0 batch 100/204 loss 4.4136 129s
+epoch 0 batch 120/204 loss 7.3126 154s
+epoch 0 batch 140/204 loss 4.1218 178s
+epoch 0 batch 160/204 loss 3.8338 202s
+epoch 0 batch 180/204 loss 11.2357 227s
+epoch 0 batch 200/204 loss 3.7805 251s
+{"epoch": 0, "train_loss": 8.269524515770813, "val_loss": 0.1712501249593598, "val_iou": 0.2929376949001711, "val_sample_miou": 0.29221705235330697, "val_prec": 0.42703043002289964, "val_rec": 0.3446459933803784, "val_acc": 0.9697899615222757, "val_f1": 0.3543419851761097, "epoch_sec": 331.3, "peak_vram_gib": 3.62, "saved": "best_val_loss+best_val_miou"}
+epoch 1 batch 0/204 loss 2.6621 3s
+epoch 1 batch 20/204 loss 1.8709 27s
+epoch 1 batch 40/204 loss 2.0860 51s
+epoch 1 batch 60/204 loss 2.2292 75s
+epoch 1 batch 80/204 loss 2.8646 99s
+epoch 1 batch 100/204 loss 1.8504 124s
+epoch 1 batch 120/204 loss 4.0265 148s
+epoch 1 batch 140/204 loss 4.9455 172s
+epoch 1 batch 160/204 loss 5.1897 196s
+epoch 1 batch 180/204 loss 7.1427 221s
+epoch 1 batch 200/204 loss 2.5799 245s
+{"epoch": 1, "train_loss": 3.648807971318271, "val_loss": 0.15445220140232283, "val_iou": 0.3352283428380774, "val_sample_miou": 0.3224803231892433, "val_prec": 0.4972612501799383, "val_rec": 0.4190376206137113, "val_acc": 0.9721808135509491, "val_f1": 0.41238640005361626, "epoch_sec": 321.1, "peak_vram_gib": 3.6, "saved": "best_val_loss+best_val_miou"}
+epoch 2 batch 0/204 loss 1.3002 3s
+epoch 2 batch 20/204 loss 3.2336 27s
+epoch 2 batch 40/204 loss 3.9695 51s
+epoch 2 batch 60/204 loss 2.6164 76s
+epoch 2 batch 80/204 loss 1.9688 104s
+epoch 2 batch 100/204 loss 2.4230 129s
+epoch 2 batch 120/204 loss 2.5496 154s
+epoch 2 batch 140/204 loss 3.1927 178s

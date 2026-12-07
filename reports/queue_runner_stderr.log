@@ -78,3 +78,11 @@ Traceback (most recent call last):
   File "C:\wildfire_research\tools\scripts\status_report.py", line 89, in experiment_rows
     "best_val_metric": f"{float(best[reg.get('val_key', 'val_iou')]):.4f}" if best else "",
 KeyError: 'val_iou'
+Traceback (most recent call last):
+  File "C:\wildfire_research\tools\scripts\status_report.py", line 251, in <module>
+    main()
+  File "C:\wildfire_research\tools\scripts\status_report.py", line 240, in main
+    exp_rows = experiment_rows(registry, queue)
+  File "C:\wildfire_research\tools\scripts\status_report.py", line 89, in experiment_rows
+    "best_val_metric": f"{float(best[reg.get('val_key', 'val_iou')]):.4f}" if best else "",
+KeyError: 'val_iou'

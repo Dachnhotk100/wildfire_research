@@ -1,0 +1,12 @@
+load checkpoint from local path: C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\best_mf_beta_iter_69000.pth
+100 maps, 0.13 s/img
+200 maps, 0.13 s/img
+300 maps, 0.13 s/img
+400 maps, 0.14 s/img
+500 maps, 0.15 s/img
+600 maps, 0.15 s/img
+700 maps, 0.16 s/img
+800 maps, 0.16 s/img
+900 maps, 0.17 s/img
+1000 maps, 0.17 s/img
+done: C:\wildfire_research\reports\kd\maps_oof_f2_regen.json

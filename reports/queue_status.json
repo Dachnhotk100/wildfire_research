@@ -286,7 +286,9 @@
   "[2026-12-07 15:32:32] train_A4b_s42: start attempt 3 (resume)",
   "[2026-12-07 15:32:37] train_A4b_s42: CRASH exit 1 (attempt 4/3); log tail saved",
   "[2026-12-07 15:32:39] train_A4b_s42: FAILED after 3 retries -> skipping to next job",
-  "[2026-12-07 15:32:39] train_A0_s7: start attempt 0 (resume)"
+  "[2026-12-07 15:32:39] train_A0_s7: start attempt 0 (resume)",
+  "[2026-12-07 17:12:26] queue runner started (pid 15068), 42 jobs",
+  "[2026-12-07 17:14:31] kd_g0_oof: done -> reports/kd/G0_oof.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -545,7 +547,7 @@
    "attempts": 0
   },
   "kd_g0_oof": {
-   "status": "FAILED",
+   "status": "done",
    "attempts": 0,
    "errors": [
     {
@@ -564,8 +566,8 @@
    "attempts": 0
   },
   "train_A2_s42": {
-   "status": "FAILED",
-   "attempts": 4,
+   "status": "pending",
+   "attempts": 0,
    "errors": [
     {
      "time": "2026-12-07 15:22:21",
@@ -590,8 +592,8 @@
    ]
   },
   "train_A3_s42": {
-   "status": "FAILED",
-   "attempts": 4,
+   "status": "pending",
+   "attempts": 0,
    "errors": [
     {
      "time": "2026-12-07 15:25:48",
@@ -616,8 +618,8 @@
    ]
   },
   "train_A4b_s42": {
-   "status": "FAILED",
-   "attempts": 4,
+   "status": "pending",
+   "attempts": 0,
    "errors": [
     {
      "time": "2026-12-07 15:29:15",
@@ -642,13 +644,17 @@
    ]
   },
   "train_A0_s7": {
-   "status": "running",
+   "status": "pending",
    "attempts": 0
   }
  },
- "runner_pid": 7208,
- "updated": "2026-12-07 15:32:39",
+ "runner_pid": 15068,
+ "updated": "2026-12-07 17:14:31",
  "pending": [
+  "kd_g0_oof",
+  "train_A2_s42",
+  "train_A3_s42",
+  "train_A4b_s42",
   "train_A0_s7",
   "train_A0_s2026",
   "train_A4b_s7",

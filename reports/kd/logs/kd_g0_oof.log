@@ -3,3 +3,8 @@
 1091 stems without a map, e.g. ['10_117', '10_12', '10_143']
 
 ===== 2026-12-07 10:42:49 EXIT 1
+
+===== 2026-12-07 17:12:26 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe C:\wildfire_research\research_extension\kd\g0_gate.py --maps-dir data/teacher_maps/fosp_oof_K3 --stems-file data/views/fosp_P_trainval/ImageSets/Segmentation/train.txt --require-all --decide --label oof_K3_all --out reports/kd/G0_oof.json
+{"label": "oof_K3_all", "n_requested": 3252, "n_missing_maps": 0, "decision": "GO", "ALL": {"iou_mean_img": 0.48367881482353875, "soft_frac": 0.2298253196445902, "cand_fn_in_box": 0.06717197693421528}}
+
+===== 2026-12-07 17:14:31 EXIT 0

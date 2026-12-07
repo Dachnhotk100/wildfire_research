@@ -85,11 +85,11 @@ switch ($Mode) {
         if (-not (Test-Path $rc) -or -not (Has-Remote)) { exit 0 }   # Drive not set up: nothing to do
         # only the experiments of this study (old runs are already in git); per folder: first matching rule wins
         $kd = Get-ChildItem (Join-Path $root 'experiments') -Directory |
-              Where-Object { $_.Name -match '^(FoSp_P_oof_|A0rerun_|KD_)' }
+              Where-Object { $_.Name -match '^(FoSp_P_oof_|A0rerun_|KD_|A0_mb4_|A2_mb4_|A3_mb4_|A4a_mb4_|A4b_mb4_)' }
         foreach ($d in $kd) {
             & $rc copy $d.FullName "$base/backup/experiments/$($d.Name)" --update `
                 --filter '+ *.pt' --filter '+ latest.pth' --filter '+ best_*.pth' --filter '+ *.log.json' `
-                --filter '+ epochs.csv' --filter '+ summary.json' --filter '- *' @common
+                --filter '+ epochs.csv' --filter '+ summary.json' --filter '+ run_meta.json' --filter '- *' @common
         }
         if (Test-Path (Join-Path $root 'data\teacher_maps')) {
             & $rc copy (Join-Path $root 'data\teacher_maps') "$base/backup/teacher_maps" --update @common

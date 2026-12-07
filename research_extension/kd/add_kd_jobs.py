@@ -99,12 +99,30 @@ def main():
                          "--kd-flip-maps-dir", f"{root}/data/teacher_maps/fosp_oof_K{a.k}_flip"]}
     order = [("A0", 42), ("A2", 42), ("A3", 42), ("A4b", 42)] + ([("A4a", 42)] if a.with_a4a else []) + \
             [("A0", 7), ("A0", 2026), ("A4b", 7), ("A4b", 2026)]
-    jobs += [student(arm, s, arms[arm]) for arm, s in order]
+    rep = "research_extension/kd/kd_val_report.py"
+    for arm, s in order:
+        jobs.append(student(arm, s, arms[arm]))
+        if (arm, s) == ("A4b", 42):
+            # interim VALID report as soon as the four seed-42 arms exist (descriptive, prereg B10)
+            jobs.append(script("kd_val_report_s42", [rep, "--out", "reports/kd/val_report_s42.json", "--allow-partial",
+                                                     "--done-file", "reports/kd/val_report_s42.done.json"],
+                               "reports/kd/val_report_s42.done.json", env="wfseg"))
+    jobs += [
+        script("kd_val_report_all", [rep, "--out", "reports/kd/val_report_all.json", "--allow-partial",
+                                     "--done-file", "reports/kd/val_report_all.done.json"],
+               "reports/kd/val_report_all.done.json", env="wfseg"),
+        # last: needs an otherwise idle GPU; KD does not change the architecture, so A0 s42 stands for all arms
+        script("kd_bench_speed", ["research_extension/kd/bench_speed.py", "--checkpoint",
+                                  "experiments/A0_mb4_P_pidnet_s_seed42/checkpoints/A0_mb4_P_pidnet_s_seed42_miou.pt",
+                                  "--out", "reports/kd/speed_bench.json", "--done-file", "reports/kd/speed_bench.done.json"],
+               "reports/kd/speed_bench.done.json", env="wfseg"),
+    ]
     added = [j for j in jobs if j["id"] not in have]
-    # paths of already-queued KD jobs are refreshed (the repo may sit on a different drive next session)
+    # paths of already-queued KD jobs are refreshed (the repo may sit on a different drive next session);
+    # the KD block is kept together, in the order above, after every non-KD job (whose order is untouched)
     by_id = {j["id"]: j for j in jobs}
     obsolete = {"train_A0rerun", "train_FoSp_oof_f1_r2", "kd_maps_oof_f1_r2", "kd_g0_oof_f1_r2"}
-    q["jobs"] = [by_id.get(j["id"], j) for j in q["jobs"] if j["id"] not in obsolete] + added
+    q["jobs"] = [j for j in q["jobs"] if j["id"] not in obsolete and j["id"] not in by_id] + jobs
     QUEUE.write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"queue: {len(added)} KD jobs added, {len(jobs) - len(added)} refreshed; total {len(q['jobs'])}")
     for j in jobs:

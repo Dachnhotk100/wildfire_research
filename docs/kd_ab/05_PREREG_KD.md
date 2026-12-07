@@ -126,3 +126,9 @@ A0 s42 → A2 s42 → A3 s42 → A4b s42 → (A4a s42 nếu chạy) → A0 s7, A
 
 ### B11. Tập test ngoài Việt Nam (phụ, nếu kịp)
 30–50 khung hình chọn ngẫu nhiên (seed 2026) từ tập **test** của WSDataset (IEC PTIT, giấy phép MIT), mặt nạ vẽ tay theo quy tắc viết trước, không nhìn dự đoán mô hình, khóa SHA-256 trước khi chấm. Báo cáo A0 với A4 như kiểm tra sơ bộ khả năng tổng quát, kèm khoảng tin cậy bootstrap; không dùng để chọn gì.
+
+### Sửa đổi 07/12/2026 (21:50, trước khi có bất kỳ số liệu test nào của student)
+- Thêm phép kiểm tra độ vững cho B10: **bootstrap theo cụm video** (lấy mẫu lại cả chuỗi camera AIFM / video UAV Boreal, 10.000 lần, seed 0), báo cáo cạnh bootstrap theo ảnh. Lý do: các khung hình cùng video gần như trùng nhau nên bootstrap theo ảnh có thể cho khoảng tin cậy quá hẹp. Phép so chính và mức ý nghĩa không đổi.
+- Báo cáo valid (`research_extension/kd/kd_val_report.py`): chỉ mô tả; nhãn valid là nhãn SAM nên phần khói SAM bỏ sót bị tính là dương tính giả, tức valid đánh giá thấp đúng thứ KD muốn thêm vào. Không dùng valid để kết luận A4 tốt hơn A0.
+- Chấm test (`research_extension/kd/kd_test_eval.py`): chạy một lần, chỉ khi người thực hiện tự tạo file `reports/kd/APPROVE_TEST_EVAL` sau khi đọc báo cáo valid; không xếp vào hàng đợi tự động.
+- Đo tốc độ (`research_extension/kd/bench_speed.py`) trên GPU máy bàn, ghi rõ là cận trên, không phải số đo trên thiết bị biên.

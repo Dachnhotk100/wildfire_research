@@ -1,4 +1,4 @@
-﻿{
+{
  "description": "Unattended queue (tools/scripts/queue_runner.py). Order fixed 2026-10-17. VRAM <= 5 GB, low CPU. Each fixed-config method is test-evaluated once, right after training, under a pre-registered lock (PROTOCOL_LOCK v3). BRRC (Stage 2) is NOT in this queue; its test evaluation happens only at FINAL_EVALUATION_LOCK. BRRC jobs (training only) added 2026-10-18 per BRRC_DESIGN_PREREGISTRATION.md.",
  "jobs": [
   {
@@ -1207,4 +1207,3 @@
   }
  ]
 }
-

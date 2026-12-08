@@ -295,7 +295,8 @@
   "[2026-12-08 03:19:03] train_A3_s42: training finished OK",
   "[2026-12-08 03:19:41] train_A4b_s42: start attempt 0 (resume)",
   "[2026-12-08 08:49:36] train_A4b_s42: training finished OK",
-  "[2026-12-08 08:53:57] kd_val_report_s42: done -> reports/kd/val_report_s42.done.json"
+  "[2026-12-08 08:53:57] kd_val_report_s42: done -> reports/kd/val_report_s42.done.json",
+  "[2026-12-08 08:54:00] train_A0_s7: start attempt 0 (resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -651,7 +652,7 @@
    ]
   },
   "train_A0_s7": {
-   "status": "pending",
+   "status": "running",
    "attempts": 0
   },
   "kd_val_report_s42": {
@@ -660,9 +661,8 @@
   }
  },
  "runner_pid": 15068,
- "updated": "2026-12-08 08:53:57",
+ "updated": "2026-12-08 08:54:00",
  "pending": [
-  "kd_val_report_s42",
   "train_A0_s7",
   "train_A0_s2026",
   "train_A4b_s7",
@@ -670,5 +670,5 @@
   "kd_val_report_all",
   "kd_bench_speed"
  ],
- "current_exp": null
+ "current_exp": "A0_mb4_P_pidnet_s_seed7"
 }

@@ -294,7 +294,8 @@
   "[2026-12-07 22:19:25] train_A3_s42: start attempt 0 (resume)",
   "[2026-12-08 03:19:03] train_A3_s42: training finished OK",
   "[2026-12-08 03:19:41] train_A4b_s42: start attempt 0 (resume)",
-  "[2026-12-08 08:49:36] train_A4b_s42: training finished OK"
+  "[2026-12-08 08:49:36] train_A4b_s42: training finished OK",
+  "[2026-12-08 08:53:57] kd_val_report_s42: done -> reports/kd/val_report_s42.done.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -652,12 +653,15 @@
   "train_A0_s7": {
    "status": "pending",
    "attempts": 0
+  },
+  "kd_val_report_s42": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 15068,
- "updated": "2026-12-08 08:49:36",
+ "updated": "2026-12-08 08:53:57",
  "pending": [
-  "train_A4b_s42",
   "kd_val_report_s42",
   "train_A0_s7",
   "train_A0_s2026",

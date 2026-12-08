@@ -299,7 +299,8 @@
   "[2026-12-08 08:54:00] train_A0_s7: start attempt 0 (resume)",
   "[2026-12-08 11:56:44] train_A0_s7: training finished OK",
   "[2026-12-08 11:57:06] train_A0_s2026: start attempt 0 (resume)",
-  "[2026-12-08 16:34:31] train_A0_s2026: training finished OK"
+  "[2026-12-08 16:34:31] train_A0_s2026: training finished OK",
+  "[2026-12-08 16:35:09] train_A4b_s7: start attempt 0 (resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -665,16 +666,19 @@
   "train_A0_s2026": {
    "status": "trained",
    "attempts": 0
+  },
+  "train_A4b_s7": {
+   "status": "running",
+   "attempts": 0
   }
  },
  "runner_pid": 15068,
- "updated": "2026-12-08 16:34:31",
+ "updated": "2026-12-08 16:35:09",
  "pending": [
-  "train_A0_s2026",
   "train_A4b_s7",
   "train_A4b_s2026",
   "kd_val_report_all",
   "kd_bench_speed"
  ],
- "current_exp": null
+ "current_exp": "A4b_mb4_P_pidnet_s_seed7"
 }

@@ -1,0 +1,22 @@
+
+===== 2026-12-09 03:51:41 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe C:\wildfire_research\research_extension\kd\bench_speed.py --checkpoint experiments/A0_mb4_P_pidnet_s_seed42/checkpoints/A0_mb4_P_pidnet_s_seed42_miou.pt --out reports/kd/speed_bench.json --done-file reports/kd/speed_bench.done.json
+C:\wildfire_research\research_extension\eval\evaluator_core.py:57: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  sd = torch.load(ckpt, map_location="cpu")
+1080x1920: {"gflops_forward": 99.389309952, "fp32_forward": {"mean_ms": 13.951216015815735, "p50_ms": 14.060352325439453, "p90_ms": 14.495842838287354, "fps_mean": 71.67833964196056}, "fp32_forward_upsample": {"mean_ms": 14.092534728050232, "p50_ms": 14.173376083374023, "p90_ms": 14.617343616485595, "fps_mean": 70.9595554878831}, "fp16_autocast_forward": {"mean_ms": 10.140458908081055, "p50_ms": 9.83185625076294, "p90_ms": 11.30133409500122, "fps_mean": 98.61486635512007}, "fp16_autocast_forward_upsample": {"mean_ms": 9.592149753570556, "p50_ms": 9.32857608795166, "p90_ms": 10.13116807937622, "fps_mean": 104.25191700408584}, "peak_mem_mib": 4286}
+720x1280: {"gflops_forward": 44.279205888, "fp32_forward": {"mean_ms": 7.833864617347717, "p50_ms": 7.389087915420532, "p90_ms": 9.630940437316895, "fps_mean": 127.65091673725738}, "fp32_forward_upsample": {"mean_ms": 7.955466873645783, "p50_ms": 7.298352003097534, "p90_ms": 9.729647731781006, "fps_mean": 125.69972521822922}, "fp16_autocast_forward": {"mean_ms": 9.867584812641145, "p50_ms": 11.111055850982666, "p90_ms": 11.454460620880127, "fps_mean": 101.34192094492283}, "fp16_autocast_forward_upsample": {"mean_ms": 9.070438065528869, "p50_ms": 7.923647880554199, "p90_ms": 11.480844688415527, "fps_mean": 110.24825843862847}, "peak_mem_mib": 4232}
+544x960: {"gflops_forward": 25.008642048, "fp32_forward": {"mean_ms": 7.1380056118965145, "p50_ms": 6.64574408531189, "p90_ms": 9.750117969512939, "fps_mean": 140.09515463722192}, "fp32_forward_upsample": {"mean_ms": 8.05296015739441, "p50_ms": 6.893247842788696, "p90_ms": 10.13358383178711, "fps_mean": 124.1779395967553}, "fp16_autocast_forward": {"mean_ms": 9.600681450366974, "p50_ms": 11.017951965332031, "p90_ms": 11.409606456756592, "fps_mean": 104.15927298179196}, "fp16_autocast_forward_upsample": {"mean_ms": 9.411946392059326, "p50_ms": 8.077792167663574, "p90_ms": 11.451750469207763, "fps_mean": 106.24794897298611}, "peak_mem_mib": 2160}
+360x640: {"gflops_forward": 11.174962176, "fp32_forward": {"mean_ms": 7.657026214599609, "p50_ms": 6.63590407371521, "p90_ms": 10.124291038513183, "fps_mean": 130.59900436194218}, "fp32_forward_upsample": {"mean_ms": 8.536042535305024, "p50_ms": 9.824383735656738, "p90_ms": 10.335132789611816, "fps_mean": 117.1503065810656}, "fp16_autocast_forward": {"mean_ms": 7.838593285083771, "p50_ms": 7.636607885360718, "p90_ms": 8.039945793151855, "fps_mean": 127.57391072999305}, "fp16_autocast_forward_upsample": {"mean_ms": 8.511977722644806, "p50_ms": 7.732848167419434, "p90_ms": 11.296077156066895, "fps_mean": 117.4815104766609}, "peak_mem_mib": 2142}
+# PIDNet-S speed on NVIDIA GeForce RTX 5060 Ti (2026-12-09T03:51:46)
+
+> desktop GPU, batch 1; upper bound for edge boards (Jetson etc.), not an edge measurement
+
+Parameters: 7.72 M
+
+| input | GFLOPs | fp32 fwd ms | fp32 fwd+up ms (FPS) | fp16 fwd ms | fp16 fwd+up ms (FPS) | peak MiB |
+|---|---|---|---|---|---|---|
+| 1080x1920 | 99.4 | 13.95 | 14.09 (71) | 10.14 | 9.59 (104) | 4286 |
+| 720x1280 | 44.3 | 7.83 | 7.96 (126) | 9.87 | 9.07 (110) | 4232 |
+| 544x960 | 25.0 | 7.14 | 8.05 (124) | 9.60 | 9.41 (106) | 2160 |
+| 360x640 | 11.2 | 7.66 | 8.54 (117) | 7.84 | 8.51 (117) | 2142 |
+
+===== 2026-12-09 03:52:25 EXIT 0

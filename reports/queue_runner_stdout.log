@@ -15,3 +15,4 @@
 [2026-12-08 22:06:02] train_A4b_s7: training finished OK
 [2026-12-08 22:06:39] train_A4b_s2026: start attempt 0 (resume)
 [2026-12-09 03:47:21] train_A4b_s2026: training finished OK
+[2026-12-09 03:51:38] kd_val_report_all: done -> reports/kd/val_report_all.done.json

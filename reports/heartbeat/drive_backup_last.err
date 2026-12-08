@@ -8,3 +8,4 @@
 2026/12/08 23:39:54 ERROR : checkpoints/A4b_mb4_P_pidnet_s_seed2026_state.pt: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-08 23:32:48.3659181 +0700 +07 to 2026-12-08 23:39:25.1243382 +0700 +07)
 2026/12/08 23:40:50 ERROR : checkpoints/A4b_mb4_P_pidnet_s_seed2026_last.pt: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-08 23:32:48.2451026 +0700 +07 to 2026-12-08 23:39:25.0118309 +0700 +07)
 2026/12/09 00:00:43 ERROR : Attempt 1/5 failed with 2 errors and: can't copy - source file is being updated (mod time changed from 2026-12-08 23:32:48.2451026 +0700 +07 to 2026-12-08 23:39:25.0118309 +0700 +07)
+2026/12/09 00:26:00 ERROR : checkpoints/A4b_mb4_P_pidnet_s_seed2026_state.pt: Failed to copy: can't copy - source file is being updated (mod time changed from 2026-12-09 00:19:02.6245797 +0700 +07 to 2026-12-09 00:25:38.7226166 +0700 +07)

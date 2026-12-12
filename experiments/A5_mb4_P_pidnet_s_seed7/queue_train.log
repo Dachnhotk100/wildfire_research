@@ -1,0 +1,671 @@
+
+===== 2026-12-13 01:14:08 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp A5_mb4_P_pidnet_s_seed7 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 4 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 7 --max-vram-gb 7 --cpu-threads 2 --kd-maps-dir C:/wildfire_research/data/teacher_maps/fosp_oof_K3 --kd-lambda 20 --kd-tau 2 --kd-box 1 --kd-region adjacency --rc-lambda 5 --resume
+C:\wildfire_research\research_extension\repro\train_repro.py:121: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  sd = torch.load(init, map_location="cpu")
+ImageNet init: loaded 302 / 479 tensors from C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt
+{
+ "argv": {
+  "exp": "A5_mb4_P_pidnet_s_seed7",
+  "protocol": "P",
+  "data_dir": "C:/wildfire_research/data/protocol_P",
+  "manifest": "C:/wildfire_research/data/manifests/protocol_P_manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt",
+  "arch": "pidnet",
+  "mit_variant": "nvidia/mit-b1",
+  "mit_no_pretrained": false,
+  "mit_lr": null,
+  "mit_warmup_epochs": 0,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 50,
+  "batch_size": 16,
+  "micro_batch": 4,
+  "num_workers": 2,
+  "val_num_workers": 1,
+  "prefetch_factor": 1,
+  "resume": true,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.0,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 5.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "kd_maps_dir": "C:/wildfire_research/data/teacher_maps/fosp_oof_K3",
+  "kd_flip_maps_dir": "",
+  "kd_lambda": 20.0,
+  "kd_tau": 2.0,
+  "kd_box": 1,
+  "kd_region": "adjacency",
+  "kd_adj_iters": 64,
+  "kd_adj_empty": 0.01,
+  "kd_stab_delta": 0.1,
+  "max_vram_gb": 7.0,
+  "cpu_threads": 2,
+  "seed": 7,
+  "max_train_batches": 0,
+  "max_val_batches": 0,
+  "out_root": "C:\\wildfire_research\\experiments"
+ },
+ "repo_commit": "unknown",
+ "project_commit": "unknown",
+ "manifest_sha256": "1e7a04238e4653aa93b0bcc618320a0c3f4c277d5315090d6773cd7f690e9708",
+ "n_train": 3252,
+ "n_valid": 701,
+ "torch": "2.7.1+cu128",
+ "cuda": "12.8",
+ "cudnn": 90701,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "started": "2026-12-13T01:14:13",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "ac9e9ac26a787a6a8f735f4e597c9d7b013ceaa02a47a947838db42477372a14"
+}
+epoch 0 batch 0/204 loss 86.7998 cand_frac 0.0076 L_kd 1.2166 L_s 2.6383 tversky 0.9369 9s
+epoch 0 batch 20/204 loss 30.5742 cand_frac 0.0161 L_kd 0.4438 L_s 0.8595 tversky 0.5625 40s
+epoch 0 batch 40/204 loss 17.4028 cand_frac 0.0043 L_kd 0.2672 L_s 0.3777 tversky 0.6252 70s
+epoch 0 batch 60/204 loss 13.8443 cand_frac 0.0035 L_kd 0.1447 L_s 0.1656 tversky 0.5838 101s
+epoch 0 batch 80/204 loss 13.1975 cand_frac 0.0004 L_kd 0.1459 L_s 0.0748 tversky 0.9905 132s
+epoch 0 batch 100/204 loss 9.2654 cand_frac 0.0009 L_kd 0.1621 L_s 0.0957 tversky 0.7502 163s
+epoch 0 batch 120/204 loss 13.2268 cand_frac 0.0005 L_kd 0.1223 L_s 0.0535 tversky 0.8779 193s
+epoch 0 batch 140/204 loss 9.0125 cand_frac 0.0002 L_kd 0.1119 L_s 0.0496 tversky 0.9227 224s
+epoch 0 batch 160/204 loss 8.7887 cand_frac 0.0023 L_kd 0.1280 L_s 0.0766 tversky 0.5021 254s
+epoch 0 batch 180/204 loss 9.8487 cand_frac 0.0009 L_kd 0.0990 L_s 0.0459 tversky 0.6211 285s
+epoch 0 batch 200/204 loss 7.2691 cand_frac 0.0007 L_kd 0.0940 L_s 0.1005 tversky 0.7339 315s
+{"epoch": 0, "train_loss": 16.072238437100953, "val_loss": 0.16186667966592888, "val_iou": 0.42627476612952625, "val_sample_miou": 0.40819155858080775, "val_prec": 0.5687476865608584, "val_rec": 0.555419135436585, "val_acc": 0.9738290215080435, "val_f1": 0.531423928681761, "epoch_sec": 394.6, "peak_vram_gib": 5.08, "saved": "best_val_loss+best_val_miou"}
+epoch 1 batch 0/204 loss 11.1195 cand_frac 0.0007 L_kd 0.1071 L_s 0.2137 tversky 0.7118 4s
+epoch 1 batch 20/204 loss 8.9176 cand_frac 0.0017 L_kd 0.1396 L_s 0.2594 tversky 0.5729 34s
+epoch 1 batch 40/204 loss 7.2428 cand_frac 0.0007 L_kd 0.0863 L_s 0.0420 tversky 0.6946 64s
+epoch 1 batch 60/204 loss 7.7461 cand_frac 0.0032 L_kd 0.1214 L_s 0.0697 tversky 0.4556 94s
+epoch 1 batch 80/204 loss 6.1964 cand_frac 0.0006 L_kd 0.0839 L_s 0.0313 tversky 0.5772 125s
+epoch 1 batch 100/204 loss 7.1958 cand_frac 0.0009 L_kd 0.1018 L_s 0.0521 tversky 0.5013 155s
+epoch 1 batch 120/204 loss 6.7549 cand_frac 0.0010 L_kd 0.0891 L_s 0.0223 tversky 0.5738 186s
+epoch 1 batch 140/204 loss 11.6103 cand_frac 0.0002 L_kd 0.3867 L_s 0.6260 tversky 0.7223 217s
+epoch 1 batch 160/204 loss 5.9402 cand_frac 0.0003 L_kd 0.0930 L_s 0.0354 tversky 0.3114 247s
+epoch 1 batch 180/204 loss 6.1249 cand_frac 0.0027 L_kd 0.0915 L_s 0.0349 tversky 0.4923 278s
+epoch 1 batch 200/204 loss 6.2331 cand_frac 0.0014 L_kd 0.0967 L_s 0.0450 tversky 0.4964 309s
+{"epoch": 1, "train_loss": 8.176384403425104, "val_loss": 0.1509474740503885, "val_iou": 0.47862645450302144, "val_sample_miou": 0.4750988646861559, "val_prec": 0.6392672685906291, "val_rec": 0.6536265366541391, "val_acc": 0.9725743098692461, "val_f1": 0.5992166438901966, "epoch_sec": 383.7, "peak_vram_gib": 5.06, "saved": "best_val_loss+best_val_miou"}
+epoch 2 batch 0/204 loss 6.2294 cand_frac 0.0076 L_kd 0.1064 L_s 0.0469 tversky 0.6239 4s
+epoch 2 batch 20/204 loss 6.2653 cand_frac 0.0028 L_kd 0.0887 L_s 0.0383 tversky 0.4604 34s
+epoch 2 batch 40/204 loss 6.7983 cand_frac 0.0052 L_kd 0.1008 L_s 0.1724 tversky 0.1688 65s
+epoch 2 batch 60/204 loss 5.8878 cand_frac 0.0022 L_kd 0.0981 L_s 0.0390 tversky 0.1473 95s
+epoch 2 batch 80/204 loss 9.9913 cand_frac 0.0010 L_kd 0.0773 L_s 0.0271 tversky 0.3864 126s
+epoch 2 batch 100/204 loss 6.1325 cand_frac 0.0040 L_kd 0.0937 L_s 0.0653 tversky 0.2972 156s
+epoch 2 batch 120/204 loss 9.2142 cand_frac 0.0000 L_kd 0.0765 L_s 0.0143 tversky 0.8142 187s
+epoch 2 batch 140/204 loss 6.3174 cand_frac 0.0088 L_kd 0.1224 L_s 0.0549 tversky 0.1665 218s
+epoch 2 batch 160/204 loss 6.6810 cand_frac 0.0026 L_kd 0.0790 L_s 0.0156 tversky 0.3934 248s
+epoch 2 batch 180/204 loss 5.6909 cand_frac 0.0014 L_kd 0.1029 L_s 0.0568 tversky 0.4239 279s
+epoch 2 batch 200/204 loss 6.2148 cand_frac 0.0011 L_kd 0.1023 L_s 0.0394 tversky 0.2954 310s
+{"epoch": 2, "train_loss": 7.209968752428597, "val_loss": 0.14416363625787199, "val_iou": 0.4988449916074222, "val_sample_miou": 0.502673966754707, "val_prec": 0.6933375683359124, "val_rec": 0.6251719483936374, "val_acc": 0.9765546132217754, "val_f1": 0.6182699101892385, "epoch_sec": 384.5, "peak_vram_gib": 5.06, "saved": "best_val_loss+best_val_miou"}
+epoch 3 batch 0/204 loss 4.8630 cand_frac 0.0041 L_kd 0.1346 L_s 0.0923 tversky 0.3499 4s
+epoch 3 batch 20/204 loss 6.1562 cand_frac 0.0001 L_kd 0.1078 L_s 0.0383 tversky 0.5067 34s
+epoch 3 batch 40/204 loss 5.0543 cand_frac 0.0002 L_kd 0.0798 L_s 0.0501 tversky 0.2856 65s
+epoch 3 batch 60/204 loss 9.1375 cand_frac 0.0004 L_kd 0.1055 L_s 0.0275 tversky 0.4859 95s
+epoch 3 batch 80/204 loss 6.3147 cand_frac 0.0012 L_kd 0.0766 L_s 0.0198 tversky 0.5225 126s
+epoch 3 batch 100/204 loss 5.8443 cand_frac 0.0056 L_kd 0.1528 L_s 0.0896 tversky 0.1857 156s
+epoch 3 batch 120/204 loss 12.6433 cand_frac 0.0007 L_kd 0.0751 L_s 0.0152 tversky 0.3610 187s
+epoch 3 batch 140/204 loss 5.3709 cand_frac 0.0013 L_kd 0.0862 L_s 0.0160 tversky 0.2935 218s
+epoch 3 batch 160/204 loss 11.0949 cand_frac 0.0037 L_kd 0.1159 L_s 0.9220 tversky 0.2880 248s
+epoch 3 batch 180/204 loss 6.2532 cand_frac 0.0110 L_kd 0.1265 L_s 0.0735 tversky 0.4222 279s
+epoch 3 batch 200/204 loss 5.7409 cand_frac 0.0160 L_kd 0.1502 L_s 0.0787 tversky 0.4953 310s
+{"epoch": 3, "train_loss": 6.56995655771564, "val_loss": 0.13777448567270767, "val_iou": 0.5082610098814423, "val_sample_miou": 0.502775658742121, "val_prec": 0.7496650418774649, "val_rec": 0.6131156870925968, "val_acc": 0.9765982031822205, "val_f1": 0.6282696544446729, "epoch_sec": 384.5, "peak_vram_gib": 5.06, "saved": "best_val_loss+best_val_miou"}
+epoch 4 batch 0/204 loss 6.0375 cand_frac 0.0084 L_kd 0.1025 L_s 0.0535 tversky 0.4867 4s
+epoch 4 batch 20/204 loss 7.6612 cand_frac 0.0045 L_kd 0.2001 L_s 0.2450 tversky 0.5499 34s
+epoch 4 batch 40/204 loss 4.9498 cand_frac 0.0016 L_kd 0.0796 L_s 0.0147 tversky 0.2031 65s
+epoch 4 batch 60/204 loss 5.2550 cand_frac 0.0016 L_kd 0.0758 L_s 0.0163 tversky 0.1825 96s
+epoch 4 batch 80/204 loss 4.2787 cand_frac 0.0001 L_kd 0.0609 L_s 0.0095 tversky 0.3464 126s
+epoch 4 batch 100/204 loss 6.0538 cand_frac 0.0009 L_kd 0.1068 L_s 0.0371 tversky 0.7625 157s
+epoch 4 batch 120/204 loss 6.3312 cand_frac 0.0021 L_kd 0.0855 L_s 0.0270 tversky 0.2619 187s
+epoch 4 batch 140/204 loss 8.8227 cand_frac 0.0023 L_kd 0.0923 L_s 0.0369 tversky 0.3465 218s
+epoch 4 batch 160/204 loss 4.8108 cand_frac 0.0033 L_kd 0.0822 L_s 0.0190 tversky 0.3613 249s
+epoch 4 batch 180/204 loss 5.5060 cand_frac 0.0002 L_kd 0.0818 L_s 0.0411 tversky 0.5592 280s
+epoch 4 batch 200/204 loss 6.7722 cand_frac 0.0001 L_kd 0.0966 L_s 0.0246 tversky 0.6637 310s
+{"epoch": 4, "train_loss": 6.337456956213596, "val_loss": 0.15982370124732947, "val_iou": 0.5157677958804098, "val_sample_miou": 0.515794593757474, "val_prec": 0.6971496959978883, "val_rec": 0.6536145239052448, "val_acc": 0.9735501584681597, "val_f1": 0.6438533824614503, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": "best_val_miou"}
+epoch 5 batch 0/204 loss 5.3582 cand_frac 0.0005 L_kd 0.0712 L_s 0.0405 tversky 0.6330 4s
+epoch 5 batch 20/204 loss 5.1873 cand_frac 0.0021 L_kd 0.0899 L_s 0.0143 tversky 0.2934 34s
+epoch 5 batch 40/204 loss 5.4993 cand_frac 0.0035 L_kd 0.1143 L_s 0.0648 tversky 0.3299 65s
+epoch 5 batch 60/204 loss 5.0176 cand_frac 0.0008 L_kd 0.0709 L_s 0.0087 tversky 0.1723 95s
+epoch 5 batch 80/204 loss 7.0587 cand_frac 0.0012 L_kd 0.0706 L_s 0.0103 tversky 0.5340 126s
+epoch 5 batch 100/204 loss 5.5458 cand_frac 0.0088 L_kd 0.1153 L_s 0.0449 tversky 0.1972 157s
+epoch 5 batch 120/204 loss 5.4733 cand_frac 0.0150 L_kd 0.1155 L_s 0.0762 tversky 0.5749 187s
+epoch 5 batch 140/204 loss 8.8000 cand_frac 0.0109 L_kd 0.1071 L_s 0.0251 tversky 0.3959 218s
+epoch 5 batch 160/204 loss 5.0270 cand_frac 0.0006 L_kd 0.0699 L_s 0.0090 tversky 0.4087 249s
+epoch 5 batch 180/204 loss 5.0577 cand_frac 0.0010 L_kd 0.0726 L_s 0.0136 tversky 0.4008 280s
+epoch 5 batch 200/204 loss 5.6044 cand_frac 0.0011 L_kd 0.0843 L_s 0.1191 tversky 0.1343 310s
+{"epoch": 5, "train_loss": 6.160841584497807, "val_loss": 0.12572963858573613, "val_iou": 0.5142497549849477, "val_sample_miou": 0.527256459844692, "val_prec": 0.7503892484713685, "val_rec": 0.6013546498831023, "val_acc": 0.9797989902171221, "val_f1": 0.6294779228893194, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": "best_val_loss"}
+epoch 6 batch 0/204 loss 6.6377 cand_frac 0.0012 L_kd 0.0919 L_s 0.0374 tversky 0.2191 4s
+epoch 6 batch 20/204 loss 7.5498 cand_frac 0.0115 L_kd 0.1162 L_s 0.0428 tversky 0.4054 35s
+epoch 6 batch 40/204 loss 6.0436 cand_frac 0.0019 L_kd 0.1927 L_s 0.2446 tversky 0.2439 65s
+epoch 6 batch 60/204 loss 6.8935 cand_frac 0.0008 L_kd 0.0736 L_s 0.0299 tversky 0.3584 96s
+epoch 6 batch 80/204 loss 7.0704 cand_frac 0.0005 L_kd 0.0762 L_s 0.3147 tversky 0.3188 126s
+epoch 6 batch 100/204 loss 5.3393 cand_frac 0.0032 L_kd 0.1046 L_s 0.0599 tversky 0.4691 157s
+epoch 6 batch 120/204 loss 6.7713 cand_frac 0.0017 L_kd 0.1580 L_s 0.0650 tversky 0.1000 187s
+epoch 6 batch 140/204 loss 5.5270 cand_frac 0.0002 L_kd 0.0736 L_s 0.0107 tversky 0.2071 218s
+epoch 6 batch 160/204 loss 5.8154 cand_frac 0.0007 L_kd 0.1185 L_s 0.0545 tversky 0.3470 249s
+epoch 6 batch 180/204 loss 6.0202 cand_frac 0.0031 L_kd 0.1271 L_s 0.0660 tversky 0.2334 279s
+epoch 6 batch 200/204 loss 5.0627 cand_frac 0.0050 L_kd 0.1151 L_s 0.1039 tversky 0.1841 310s
+{"epoch": 6, "train_loss": 5.956491986618323, "val_loss": 0.1471257585217245, "val_iou": 0.5286608496680856, "val_sample_miou": 0.5421087385544779, "val_prec": 0.7180844111876055, "val_rec": 0.6529564063318751, "val_acc": 0.9780395911498503, "val_f1": 0.6543441352180459, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": "best_val_miou"}
+epoch 7 batch 0/204 loss 4.8941 cand_frac 0.0049 L_kd 0.0918 L_s 0.0409 tversky 0.4128 4s
+epoch 7 batch 20/204 loss 4.0507 cand_frac 0.0042 L_kd 0.0891 L_s 0.0317 tversky 0.1440 34s
+epoch 7 batch 40/204 loss 5.7686 cand_frac 0.0001 L_kd 0.0667 L_s 0.0278 tversky 0.5401 65s
+epoch 7 batch 60/204 loss 5.9130 cand_frac 0.0000 L_kd 0.0618 L_s 0.0163 tversky 0.7268 96s
+epoch 7 batch 80/204 loss 8.3756 cand_frac 0.0077 L_kd 0.1300 L_s 0.0824 tversky 0.1227 126s
+epoch 7 batch 100/204 loss 5.8918 cand_frac 0.0063 L_kd 0.1264 L_s 0.1604 tversky 0.3416 157s
+epoch 7 batch 120/204 loss 6.5409 cand_frac 0.0146 L_kd 0.1341 L_s 0.3045 tversky 0.4364 187s
+epoch 7 batch 140/204 loss 4.8089 cand_frac 0.0015 L_kd 0.0923 L_s 0.0249 tversky 0.3491 218s
+epoch 7 batch 160/204 loss 5.2281 cand_frac 0.0083 L_kd 0.1332 L_s 0.0760 tversky 0.1762 248s
+epoch 7 batch 180/204 loss 4.4615 cand_frac 0.0001 L_kd 0.0624 L_s 0.0013 tversky 0.3114 279s
+epoch 7 batch 200/204 loss 4.3608 cand_frac 0.0159 L_kd 0.1069 L_s 0.0316 tversky 0.1235 309s
+{"epoch": 7, "train_loss": 5.629643524394316, "val_loss": 0.13739304603553715, "val_iou": 0.5509140770882368, "val_sample_miou": 0.5579021291311976, "val_prec": 0.7681936106898568, "val_rec": 0.6563215628266335, "val_acc": 0.9791983704675328, "val_f1": 0.6776662983677604, "epoch_sec": 384.2, "peak_vram_gib": 5.06, "saved": "best_val_miou"}
+epoch 8 batch 0/204 loss 14.3181 cand_frac 0.0001 L_kd 0.0722 L_s 0.0216 tversky 0.2557 4s
+epoch 8 batch 20/204 loss 6.2332 cand_frac 0.0018 L_kd 0.0969 L_s 0.0404 tversky 0.2962 34s
+epoch 8 batch 40/204 loss 8.6014 cand_frac 0.0052 L_kd 0.1490 L_s 0.6508 tversky 0.2672 65s
+epoch 8 batch 60/204 loss 5.5067 cand_frac 0.0003 L_kd 0.1884 L_s 0.0556 tversky 0.1243 96s
+epoch 8 batch 80/204 loss 5.7558 cand_frac 0.0028 L_kd 0.0986 L_s 0.0266 tversky 0.2236 126s
+epoch 8 batch 100/204 loss 5.2960 cand_frac 0.0040 L_kd 0.1228 L_s 0.0800 tversky 0.2353 157s
+epoch 8 batch 120/204 loss 4.2015 cand_frac 0.0023 L_kd 0.1109 L_s 0.0999 tversky 0.1554 187s
+epoch 8 batch 140/204 loss 4.8817 cand_frac 0.0012 L_kd 0.0923 L_s 0.0650 tversky 0.2960 218s
+epoch 8 batch 160/204 loss 4.3722 cand_frac 0.0110 L_kd 0.1339 L_s 0.0866 tversky 0.1832 249s
+epoch 8 batch 180/204 loss 5.8608 cand_frac 0.0063 L_kd 0.1054 L_s 0.0296 tversky 0.2122 280s
+epoch 8 batch 200/204 loss 5.7137 cand_frac 0.0110 L_kd 0.1053 L_s 0.0642 tversky 0.2937 311s
+{"epoch": 8, "train_loss": 5.673363918182897, "val_loss": 0.13921149318312845, "val_iou": 0.5464997550641949, "val_sample_miou": 0.5493053816696568, "val_prec": 0.7581523792310194, "val_rec": 0.6586066543717276, "val_acc": 0.9779021428389982, "val_f1": 0.6723998192359101, "epoch_sec": 385.2, "peak_vram_gib": 5.06, "saved": ""}
+epoch 9 batch 0/204 loss 4.9796 cand_frac 0.0002 L_kd 0.0839 L_s 0.0548 tversky 0.3840 4s
+epoch 9 batch 20/204 loss 5.7677 cand_frac 0.0002 L_kd 0.0662 L_s 0.0067 tversky 0.2427 35s
+epoch 9 batch 40/204 loss 4.8935 cand_frac 0.0049 L_kd 0.1308 L_s 0.0447 tversky 0.2367 65s
+epoch 9 batch 60/204 loss 5.5092 cand_frac 0.0009 L_kd 0.0682 L_s 0.0143 tversky 0.3852 96s
+epoch 9 batch 80/204 loss 4.2978 cand_frac 0.0001 L_kd 0.0778 L_s 0.0324 tversky 0.1353 127s
+epoch 9 batch 100/204 loss 6.5136 cand_frac 0.0178 L_kd 0.1175 L_s 0.3591 tversky 0.3930 157s
+epoch 9 batch 120/204 loss 4.9184 cand_frac 0.0045 L_kd 0.1183 L_s 0.1319 tversky 0.4042 188s
+epoch 9 batch 140/204 loss 6.2197 cand_frac 0.0042 L_kd 0.1075 L_s 0.2945 tversky 0.1271 218s
+epoch 9 batch 160/204 loss 5.4591 cand_frac 0.0044 L_kd 0.0980 L_s 0.1785 tversky 0.2716 249s
+epoch 9 batch 180/204 loss 5.0025 cand_frac 0.0010 L_kd 0.0885 L_s 0.0324 tversky 0.2249 279s
+epoch 9 batch 200/204 loss 13.1632 cand_frac 0.0083 L_kd 0.1312 L_s 0.0727 tversky 0.1221 311s
+{"epoch": 9, "train_loss": 5.5317324020114595, "val_loss": 0.1301123918886085, "val_iou": 0.52770414525135, "val_sample_miou": 0.5312077844353597, "val_prec": 0.7421634866094048, "val_rec": 0.6434538339010694, "val_acc": 0.9765108065171675, "val_f1": 0.6538249967111782, "epoch_sec": 385.4, "peak_vram_gib": 5.06, "saved": ""}
+epoch 10 batch 0/204 loss 5.2040 cand_frac 0.0026 L_kd 0.0833 L_s 0.0237 tversky 0.1806 4s
+epoch 10 batch 20/204 loss 5.2924 cand_frac 0.0081 L_kd 0.1041 L_s 0.0618 tversky 0.1771 35s
+epoch 10 batch 40/204 loss 5.1169 cand_frac 0.0000 L_kd 0.0759 L_s 0.0361 tversky 0.6561 65s
+epoch 10 batch 60/204 loss 4.8155 cand_frac 0.0008 L_kd 0.0868 L_s 0.0284 tversky 0.1904 96s
+epoch 10 batch 80/204 loss 4.5542 cand_frac 0.0344 L_kd 0.1545 L_s 0.0592 tversky 0.0900 126s
+epoch 10 batch 100/204 loss 7.1489 cand_frac 0.0040 L_kd 0.1841 L_s 0.0444 tversky 0.3238 157s
+epoch 10 batch 120/204 loss 7.5847 cand_frac 0.0001 L_kd 0.1087 L_s 0.0913 tversky 0.5681 187s
+epoch 10 batch 140/204 loss 4.4241 cand_frac 0.0014 L_kd 0.0839 L_s 0.0305 tversky 0.2335 218s
+epoch 10 batch 160/204 loss 4.7981 cand_frac 0.0006 L_kd 0.0776 L_s 0.0214 tversky 0.2090 249s
+epoch 10 batch 180/204 loss 5.7967 cand_frac 0.0052 L_kd 0.1184 L_s 0.1536 tversky 0.4059 279s
+epoch 10 batch 200/204 loss 4.4760 cand_frac 0.0058 L_kd 0.1002 L_s 0.0332 tversky 0.1767 310s
+{"epoch": 10, "train_loss": 5.3576022471283, "val_loss": 0.12311359770352613, "val_iou": 0.5336729318580844, "val_sample_miou": 0.5319365838427353, "val_prec": 0.7516100393100218, "val_rec": 0.6497795077210123, "val_acc": 0.976099197160114, "val_f1": 0.6641506837172941, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": "best_val_loss"}
+epoch 11 batch 0/204 loss 4.7798 cand_frac 0.0003 L_kd 0.0682 L_s 0.0103 tversky 0.4967 4s
+epoch 11 batch 20/204 loss 3.9759 cand_frac 0.0001 L_kd 0.0627 L_s 0.0024 tversky 0.3130 34s
+epoch 11 batch 40/204 loss 5.0414 cand_frac 0.0103 L_kd 0.1284 L_s 0.0615 tversky 0.1405 65s
+epoch 11 batch 60/204 loss 4.8423 cand_frac 0.0014 L_kd 0.0683 L_s 0.0076 tversky 0.3803 96s
+epoch 11 batch 80/204 loss 4.4654 cand_frac 0.0097 L_kd 0.0823 L_s 0.0233 tversky 0.3535 126s
+epoch 11 batch 100/204 loss 4.9463 cand_frac 0.0079 L_kd 0.1052 L_s 0.0423 tversky 0.1908 157s
+epoch 11 batch 120/204 loss 9.2513 cand_frac 0.0007 L_kd 0.0665 L_s 0.0335 tversky 0.2078 188s
+epoch 11 batch 140/204 loss 5.1400 cand_frac 0.0000 L_kd 0.0590 L_s 0.0005 tversky 0.2470 218s
+epoch 11 batch 160/204 loss 5.1442 cand_frac 0.0003 L_kd 0.0639 L_s 0.0054 tversky 0.2013 249s
+epoch 11 batch 180/204 loss 6.0047 cand_frac 0.0010 L_kd 0.0709 L_s 0.0130 tversky 0.3970 279s
+epoch 11 batch 200/204 loss 5.4936 cand_frac 0.0038 L_kd 0.1077 L_s 0.0454 tversky 0.2483 310s
+{"epoch": 11, "train_loss": 5.295716691250894, "val_loss": 0.11867195610962385, "val_iou": 0.4906539502130313, "val_sample_miou": 0.4886850480649919, "val_prec": 0.7744197896258398, "val_rec": 0.5943167333237149, "val_acc": 0.9760790440169248, "val_f1": 0.6049818587912754, "epoch_sec": 384.9, "peak_vram_gib": 5.06, "saved": "best_val_loss"}
+epoch 12 batch 0/204 loss 9.4285 cand_frac 0.0000 L_kd 0.0744 L_s 0.0278 tversky 0.2726 4s
+epoch 12 batch 20/204 loss 4.7598 cand_frac 0.0069 L_kd 0.1079 L_s 0.0551 tversky 0.2027 35s
+epoch 12 batch 40/204 loss 5.2878 cand_frac 0.0002 L_kd 0.0702 L_s 0.0145 tversky 0.2121 65s
+epoch 12 batch 60/204 loss 4.9666 cand_frac 0.0032 L_kd 0.1207 L_s 0.0517 tversky 0.1061 96s
+epoch 12 batch 80/204 loss 8.6552 cand_frac 0.0125 L_kd 0.2233 L_s 0.4755 tversky 0.1643 127s
+epoch 12 batch 100/204 loss 4.8993 cand_frac 0.0016 L_kd 0.0877 L_s 0.0585 tversky 0.1722 157s
+epoch 12 batch 120/204 loss 3.4398 cand_frac 0.0008 L_kd 0.0702 L_s 0.0131 tversky 0.1156 188s
+epoch 12 batch 140/204 loss 4.6988 cand_frac 0.0000 L_kd 0.0598 L_s 0.0025 tversky 0.4303 218s
+epoch 12 batch 160/204 loss 4.3617 cand_frac 0.0022 L_kd 0.0804 L_s 0.0237 tversky 0.3478 249s
+epoch 12 batch 180/204 loss 5.5602 cand_frac 0.0013 L_kd 0.1288 L_s 0.1552 tversky 0.2355 280s
+epoch 12 batch 200/204 loss 5.3235 cand_frac 0.0044 L_kd 0.1354 L_s 0.1187 tversky 0.3419 310s
+{"epoch": 12, "train_loss": 5.210535217733944, "val_loss": 0.1378620811010478, "val_iou": 0.5425291312858462, "val_sample_miou": 0.553537328456395, "val_prec": 0.7643038721924479, "val_rec": 0.6342337830838832, "val_acc": 0.9799217608841982, "val_f1": 0.6611899377947504, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 13 batch 0/204 loss 4.9443 cand_frac 0.0039 L_kd 0.0897 L_s 0.0279 tversky 0.0769 4s
+epoch 13 batch 20/204 loss 3.7989 cand_frac 0.0003 L_kd 0.0769 L_s 0.0135 tversky 0.1343 35s
+epoch 13 batch 40/204 loss 6.0200 cand_frac 0.0297 L_kd 0.1130 L_s 0.0253 tversky 0.1266 66s
+epoch 13 batch 60/204 loss 4.5902 cand_frac 0.0020 L_kd 0.1235 L_s 0.0960 tversky 0.1907 97s
+epoch 13 batch 80/204 loss 5.1108 cand_frac 0.0171 L_kd 0.1153 L_s 0.0483 tversky 0.1626 127s
+epoch 13 batch 100/204 loss 5.0059 cand_frac 0.0010 L_kd 0.0724 L_s 0.0115 tversky 0.1763 158s
+epoch 13 batch 120/204 loss 3.6000 cand_frac 0.0000 L_kd 0.0601 L_s 0.0073 tversky 0.2401 188s
+epoch 13 batch 140/204 loss 5.3007 cand_frac 0.0039 L_kd 0.1734 L_s 0.1998 tversky 0.2110 219s
+epoch 13 batch 160/204 loss 4.6940 cand_frac 0.0000 L_kd 0.0593 L_s 0.0044 tversky 0.2872 249s
+epoch 13 batch 180/204 loss 5.1424 cand_frac 0.0106 L_kd 0.1811 L_s 0.1311 tversky 0.1544 280s
+epoch 13 batch 200/204 loss 5.6875 cand_frac 0.0011 L_kd 0.0843 L_s 0.0310 tversky 0.1455 311s
+{"epoch": 13, "train_loss": 5.208446725034246, "val_loss": 0.13131681022853378, "val_iou": 0.5051350331725023, "val_sample_miou": 0.5210124302809036, "val_prec": 0.7812391144080638, "val_rec": 0.5695660987297412, "val_acc": 0.980457755652341, "val_f1": 0.619892858468864, "epoch_sec": 385.4, "peak_vram_gib": 5.06, "saved": ""}
+epoch 14 batch 0/204 loss 4.4107 cand_frac 0.0018 L_kd 0.0830 L_s 0.0194 tversky 0.2642 4s
+epoch 14 batch 20/204 loss 5.6909 cand_frac 0.0020 L_kd 0.0922 L_s 0.0527 tversky 0.4012 35s
+epoch 14 batch 40/204 loss 8.3473 cand_frac 0.0001 L_kd 0.0602 L_s 0.0019 tversky 0.1941 66s
+epoch 14 batch 60/204 loss 4.0480 cand_frac 0.0092 L_kd 0.1167 L_s 0.0299 tversky 0.1891 96s
+epoch 14 batch 80/204 loss 5.1362 cand_frac 0.0014 L_kd 0.0711 L_s 0.0306 tversky 0.3531 127s
+epoch 14 batch 100/204 loss 4.6428 cand_frac 0.0092 L_kd 0.1051 L_s 0.0215 tversky 0.1409 158s
+epoch 14 batch 120/204 loss 5.0903 cand_frac 0.0011 L_kd 0.1704 L_s 0.0437 tversky 0.1541 188s
+epoch 14 batch 140/204 loss 4.6349 cand_frac 0.0158 L_kd 0.1373 L_s 0.0276 tversky 0.2557 219s
+epoch 14 batch 160/204 loss 4.7604 cand_frac 0.0003 L_kd 0.0743 L_s 0.0225 tversky 0.1031 250s
+epoch 14 batch 180/204 loss 5.1748 cand_frac 0.0144 L_kd 0.1315 L_s 0.0748 tversky 0.3152 280s
+epoch 14 batch 200/204 loss 4.3512 cand_frac 0.0030 L_kd 0.0828 L_s 0.0181 tversky 0.5217 311s
+{"epoch": 14, "train_loss": 5.027955002352303, "val_loss": 0.16304169005492108, "val_iou": 0.5390527047724887, "val_sample_miou": 0.5525680208136958, "val_prec": 0.8008454194800421, "val_rec": 0.6133311094546859, "val_acc": 0.9771991751410745, "val_f1": 0.6591524976220998, "epoch_sec": 385.6, "peak_vram_gib": 5.06, "saved": ""}
+epoch 15 batch 0/204 loss 10.8149 cand_frac 0.0017 L_kd 0.1516 L_s 0.0567 tversky 0.3283 5s
+epoch 15 batch 20/204 loss 5.6156 cand_frac 0.0005 L_kd 0.0988 L_s 0.0831 tversky 0.1311 35s
+epoch 15 batch 40/204 loss 4.2146 cand_frac 0.0016 L_kd 0.0693 L_s 0.0059 tversky 0.1539 66s
+epoch 15 batch 60/204 loss 4.3333 cand_frac 0.0022 L_kd 0.0958 L_s 0.0229 tversky 0.4865 97s
+epoch 15 batch 80/204 loss 4.9029 cand_frac 0.0008 L_kd 0.0844 L_s 0.0401 tversky 0.1902 128s
+epoch 15 batch 100/204 loss 5.1603 cand_frac 0.0014 L_kd 0.0902 L_s 0.0288 tversky 0.3632 158s
+epoch 15 batch 120/204 loss 4.0776 cand_frac 0.0002 L_kd 0.1288 L_s 0.0165 tversky 0.2434 188s
+epoch 15 batch 140/204 loss 13.9251 cand_frac 0.0021 L_kd 0.1313 L_s 0.7399 tversky 0.2964 219s
+epoch 15 batch 160/204 loss 3.2218 cand_frac 0.0001 L_kd 0.0603 L_s 0.0015 tversky 0.2095 250s
+epoch 15 batch 180/204 loss 4.0675 cand_frac 0.0020 L_kd 0.0805 L_s 0.0238 tversky 0.1300 281s
+epoch 15 batch 200/204 loss 4.7143 cand_frac 0.0049 L_kd 0.0904 L_s 0.0386 tversky 0.1535 311s
+{"epoch": 15, "train_loss": 5.0217605104633405, "val_loss": 0.1379012502928328, "val_iou": 0.5460839666934176, "val_sample_miou": 0.5555442211588836, "val_prec": 0.7588923070579767, "val_rec": 0.6451028615913608, "val_acc": 0.979341143911535, "val_f1": 0.6674378756433725, "epoch_sec": 386.0, "peak_vram_gib": 5.06, "saved": ""}
+epoch 16 batch 0/204 loss 4.3383 cand_frac 0.0048 L_kd 0.0839 L_s 0.0150 tversky 0.1408 4s
+epoch 16 batch 20/204 loss 4.0919 cand_frac 0.0025 L_kd 0.0741 L_s 0.0212 tversky 0.2822 35s
+epoch 16 batch 40/204 loss 3.9225 cand_frac 0.0035 L_kd 0.0717 L_s 0.0067 tversky 0.1012 65s
+epoch 16 batch 60/204 loss 4.3667 cand_frac 0.0002 L_kd 0.0634 L_s 0.0104 tversky 0.2105 96s
+epoch 16 batch 80/204 loss 3.9194 cand_frac 0.0000 L_kd 0.0649 L_s 0.0080 tversky 0.3949 127s
+epoch 16 batch 100/204 loss 5.1192 cand_frac 0.0161 L_kd 0.1727 L_s 0.0683 tversky 0.1019 158s
+epoch 16 batch 120/204 loss 4.2050 cand_frac 0.0005 L_kd 0.1426 L_s 0.0366 tversky 0.1344 188s
+epoch 16 batch 140/204 loss 4.3833 cand_frac 0.0006 L_kd 0.0628 L_s 0.0051 tversky 0.3042 219s
+epoch 16 batch 160/204 loss 5.5345 cand_frac 0.0068 L_kd 0.1099 L_s 0.0397 tversky 0.1146 250s
+epoch 16 batch 180/204 loss 4.7655 cand_frac 0.0063 L_kd 0.2027 L_s 0.0486 tversky 0.3343 280s
+epoch 16 batch 200/204 loss 4.5178 cand_frac 0.0040 L_kd 0.1263 L_s 0.0503 tversky 0.2900 311s
+{"epoch": 16, "train_loss": 4.990233348280776, "val_loss": 0.13216010117982727, "val_iou": 0.5679546210237525, "val_sample_miou": 0.5739871434723304, "val_prec": 0.7560769998553124, "val_rec": 0.683936247094111, "val_acc": 0.9801900278438221, "val_f1": 0.6859457469121977, "epoch_sec": 385.8, "peak_vram_gib": 5.06, "saved": "best_val_miou"}
+epoch 17 batch 0/204 loss 4.3694 cand_frac 0.0060 L_kd 0.0882 L_s 0.0237 tversky 0.1178 4s
+epoch 17 batch 20/204 loss 3.6247 cand_frac 0.0042 L_kd 0.0956 L_s 0.0296 tversky 0.1072 35s
+epoch 17 batch 40/204 loss 4.9385 cand_frac 0.0230 L_kd 0.2027 L_s 0.1272 tversky 0.2640 66s
+epoch 17 batch 60/204 loss 5.1740 cand_frac 0.0022 L_kd 0.0731 L_s 0.0112 tversky 0.2181 96s
+epoch 17 batch 80/204 loss 10.1909 cand_frac 0.0007 L_kd 0.1618 L_s 0.1617 tversky 0.5468 127s
+epoch 17 batch 100/204 loss 3.7287 cand_frac 0.0003 L_kd 0.0701 L_s 0.0215 tversky 0.2225 157s
+epoch 17 batch 120/204 loss 5.4109 cand_frac 0.0109 L_kd 0.1357 L_s 0.0813 tversky 0.1847 188s
+epoch 17 batch 140/204 loss 4.8214 cand_frac 0.0083 L_kd 0.1578 L_s 0.0742 tversky 0.2047 219s
+epoch 17 batch 160/204 loss 4.6015 cand_frac 0.0097 L_kd 0.1086 L_s 0.0314 tversky 0.2397 250s
+epoch 17 batch 180/204 loss 5.6296 cand_frac 0.0072 L_kd 0.1297 L_s 0.0514 tversky 0.3303 280s
+epoch 17 batch 200/204 loss 5.8353 cand_frac 0.0004 L_kd 0.0653 L_s 0.0081 tversky 0.1322 311s
+{"epoch": 17, "train_loss": 4.992324645028395, "val_loss": 0.13424721744641746, "val_iou": 0.5312154230407693, "val_sample_miou": 0.5425309420769191, "val_prec": 0.7957320079546083, "val_rec": 0.6090087822892449, "val_acc": 0.9786536178805612, "val_f1": 0.655205141583627, "epoch_sec": 385.8, "peak_vram_gib": 5.06, "saved": ""}
+epoch 18 batch 0/204 loss 4.9033 cand_frac 0.0030 L_kd 0.0974 L_s 0.0304 tversky 0.1993 4s
+epoch 18 batch 20/204 loss 5.0190 cand_frac 0.0011 L_kd 0.0856 L_s 0.0263 tversky 0.1912 34s
+epoch 18 batch 40/204 loss 4.2877 cand_frac 0.0000 L_kd 0.0582 L_s 0.0019 tversky 0.4084 65s
+epoch 18 batch 60/204 loss 3.7153 cand_frac 0.0014 L_kd 0.0897 L_s 0.0346 tversky 0.1753 95s
+epoch 18 batch 80/204 loss 5.9972 cand_frac 0.0004 L_kd 0.2175 L_s 0.2227 tversky 0.2674 126s
+epoch 18 batch 100/204 loss 8.5329 cand_frac 0.0122 L_kd 0.3037 L_s 0.5468 tversky 0.5827 157s
+epoch 18 batch 120/204 loss 5.0315 cand_frac 0.0025 L_kd 0.0702 L_s 0.0079 tversky 0.1209 188s
+epoch 18 batch 140/204 loss 7.2742 cand_frac 0.0035 L_kd 0.1085 L_s 0.0368 tversky 0.3123 218s
+epoch 18 batch 160/204 loss 3.4900 cand_frac 0.0002 L_kd 0.0618 L_s 0.0063 tversky 0.3122 249s
+epoch 18 batch 180/204 loss 5.3809 cand_frac 0.0002 L_kd 0.1497 L_s 0.0171 tversky 0.2238 280s
+epoch 18 batch 200/204 loss 3.6874 cand_frac 0.0009 L_kd 0.0791 L_s 0.0171 tversky 0.1476 310s
+{"epoch": 18, "train_loss": 4.819379403018484, "val_loss": 0.12837268999349113, "val_iou": 0.5321997631849213, "val_sample_miou": 0.53539423519043, "val_prec": 0.7437793270430781, "val_rec": 0.6530481968075037, "val_acc": 0.9763092750852759, "val_f1": 0.6575101106004282, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": ""}
+epoch 19 batch 0/204 loss 4.5709 cand_frac 0.0030 L_kd 0.1396 L_s 0.0262 tversky 0.1871 4s
+epoch 19 batch 20/204 loss 4.9594 cand_frac 0.0001 L_kd 0.0651 L_s 0.0151 tversky 0.5047 35s
+epoch 19 batch 40/204 loss 5.6247 cand_frac 0.0208 L_kd 0.1350 L_s 0.1905 tversky 0.3563 66s
+epoch 19 batch 60/204 loss 3.6011 cand_frac 0.0040 L_kd 0.1016 L_s 0.0433 tversky 0.1345 96s
+epoch 19 batch 80/204 loss 4.4127 cand_frac 0.0000 L_kd 0.0593 L_s 0.0009 tversky 0.4975 127s
+epoch 19 batch 100/204 loss 5.7622 cand_frac 0.0004 L_kd 0.1312 L_s 0.1155 tversky 0.3297 157s
+epoch 19 batch 120/204 loss 4.3792 cand_frac 0.0174 L_kd 0.1100 L_s 0.0338 tversky 0.1415 188s
+epoch 19 batch 140/204 loss 4.4388 cand_frac 0.0021 L_kd 0.0676 L_s 0.0051 tversky 0.3575 218s
+epoch 19 batch 160/204 loss 8.6693 cand_frac 0.0001 L_kd 0.0695 L_s 0.0274 tversky 0.4112 249s
+epoch 19 batch 180/204 loss 5.8865 cand_frac 0.0452 L_kd 0.2101 L_s 0.1746 tversky 0.1399 280s
+epoch 19 batch 200/204 loss 3.9587 cand_frac 0.0029 L_kd 0.1162 L_s 0.0588 tversky 0.1455 311s
+{"epoch": 19, "train_loss": 4.841827608498872, "val_loss": 0.1287277355282144, "val_iou": 0.5162685105725277, "val_sample_miou": 0.5238657311558544, "val_prec": 0.7789417051456191, "val_rec": 0.6112690537913956, "val_acc": 0.9773868633942171, "val_f1": 0.6374399251812561, "epoch_sec": 385.5, "peak_vram_gib": 5.06, "saved": ""}
+epoch 20 batch 0/204 loss 4.0124 cand_frac 0.0026 L_kd 0.0845 L_s 0.0733 tversky 0.1226 4s
+epoch 20 batch 20/204 loss 3.2048 cand_frac 0.0007 L_kd 0.0665 L_s 0.0044 tversky 0.1630 35s
+epoch 20 batch 40/204 loss 4.3897 cand_frac 0.0207 L_kd 0.1057 L_s 0.0812 tversky 0.1216 65s
+epoch 20 batch 60/204 loss 4.0538 cand_frac 0.0247 L_kd 0.1326 L_s 0.0635 tversky 0.1279 96s
+epoch 20 batch 80/204 loss 4.8908 cand_frac 0.0112 L_kd 0.1163 L_s 0.0379 tversky 0.2909 127s
+epoch 20 batch 100/204 loss 3.7465 cand_frac 0.0001 L_kd 0.0630 L_s 0.0006 tversky 0.1896 158s
+epoch 20 batch 120/204 loss 5.2861 cand_frac 0.0068 L_kd 0.1097 L_s 0.0234 tversky 0.0412 189s
+epoch 20 batch 140/204 loss 4.5210 cand_frac 0.0004 L_kd 0.0678 L_s 0.0062 tversky 0.1040 219s
+epoch 20 batch 160/204 loss 4.7947 cand_frac 0.0088 L_kd 0.1478 L_s 0.0295 tversky 0.1051 249s
+epoch 20 batch 180/204 loss 4.1116 cand_frac 0.0001 L_kd 0.0589 L_s 0.0023 tversky 0.2097 280s
+epoch 20 batch 200/204 loss 6.0833 cand_frac 0.0249 L_kd 0.1597 L_s 0.1783 tversky 0.1822 311s
+{"epoch": 20, "train_loss": 4.832081434189105, "val_loss": 0.10859423209860158, "val_iou": 0.5132418511096727, "val_sample_miou": 0.5239686095115581, "val_prec": 0.7602990173142065, "val_rec": 0.6174278394742445, "val_acc": 0.9770181477069855, "val_f1": 0.6384045680646192, "epoch_sec": 385.4, "peak_vram_gib": 5.06, "saved": "best_val_loss"}
+epoch 21 batch 0/204 loss 4.3370 cand_frac 0.0002 L_kd 0.0649 L_s 0.0058 tversky 0.1313 4s
+epoch 21 batch 20/204 loss 3.6300 cand_frac 0.0018 L_kd 0.0849 L_s 0.0170 tversky 0.1457 34s
+epoch 21 batch 40/204 loss 4.8648 cand_frac 0.0378 L_kd 0.1847 L_s 0.2030 tversky 0.1932 65s
+epoch 21 batch 60/204 loss 4.4271 cand_frac 0.0171 L_kd 0.1228 L_s 0.0927 tversky 0.1335 95s
+epoch 21 batch 80/204 loss 4.3939 cand_frac 0.0004 L_kd 0.1004 L_s 0.0619 tversky 0.3401 126s
+epoch 21 batch 100/204 loss 5.4074 cand_frac 0.0000 L_kd 0.0710 L_s 0.0188 tversky 0.4104 157s
+epoch 21 batch 120/204 loss 4.4447 cand_frac 0.0127 L_kd 0.1150 L_s 0.0995 tversky 0.1792 187s
+epoch 21 batch 140/204 loss 5.2896 cand_frac 0.0066 L_kd 0.1166 L_s 0.0519 tversky 0.2120 218s
+epoch 21 batch 160/204 loss 4.1039 cand_frac 0.0119 L_kd 0.1128 L_s 0.0264 tversky 0.1406 249s
+epoch 21 batch 180/204 loss 4.3093 cand_frac 0.0010 L_kd 0.1007 L_s 0.0198 tversky 0.4564 279s
+epoch 21 batch 200/204 loss 5.2024 cand_frac 0.0067 L_kd 0.0895 L_s 0.0402 tversky 0.2544 310s
+{"epoch": 21, "train_loss": 4.820121931094749, "val_loss": 0.1182654670661908, "val_iou": 0.5483595295385881, "val_sample_miou": 0.5569600680788006, "val_prec": 0.783863602206111, "val_rec": 0.6526274446567352, "val_acc": 0.9781902147964998, "val_f1": 0.6665382823822174, "epoch_sec": 384.8, "peak_vram_gib": 5.06, "saved": ""}
+epoch 22 batch 0/204 loss 6.0279 cand_frac 0.0121 L_kd 0.0968 L_s 0.0263 tversky 0.4344 4s
+epoch 22 batch 20/204 loss 5.5710 cand_frac 0.0002 L_kd 0.0653 L_s 0.0071 tversky 0.0822 34s
+epoch 22 batch 40/204 loss 3.8977 cand_frac 0.0000 L_kd 0.0710 L_s 0.0184 tversky 0.3027 65s
+epoch 22 batch 60/204 loss 4.3776 cand_frac 0.0008 L_kd 0.0641 L_s 0.0035 tversky 0.4908 96s
+epoch 22 batch 80/204 loss 4.1437 cand_frac 0.0127 L_kd 0.1188 L_s 0.0771 tversky 0.3503 127s
+epoch 22 batch 100/204 loss 5.3977 cand_frac 0.0030 L_kd 0.1346 L_s 0.1096 tversky 0.3738 157s
+epoch 22 batch 120/204 loss 4.4844 cand_frac 0.0009 L_kd 0.1164 L_s 0.0649 tversky 0.0550 187s
+epoch 22 batch 140/204 loss 4.6654 cand_frac 0.0003 L_kd 0.0767 L_s 0.0257 tversky 0.2417 218s
+epoch 22 batch 160/204 loss 3.4240 cand_frac 0.0035 L_kd 0.1006 L_s 0.0367 tversky 0.0656 249s
+epoch 22 batch 180/204 loss 5.3310 cand_frac 0.0034 L_kd 0.0976 L_s 0.0544 tversky 0.0600 279s
+epoch 22 batch 200/204 loss 5.1852 cand_frac 0.0051 L_kd 0.1046 L_s 0.0402 tversky 0.1292 310s
+{"epoch": 22, "train_loss": 4.805286619593115, "val_loss": 0.11741714998920956, "val_iou": 0.5537475603209301, "val_sample_miou": 0.5736373901230803, "val_prec": 0.8014914075081999, "val_rec": 0.6385877166282047, "val_acc": 0.9796596047553149, "val_f1": 0.6740426297553561, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": ""}
+epoch 23 batch 0/204 loss 4.6736 cand_frac 0.0009 L_kd 0.0988 L_s 0.0283 tversky 0.2040 4s
+epoch 23 batch 20/204 loss 10.9339 cand_frac 0.0014 L_kd 0.1040 L_s 0.0446 tversky 0.0971 35s
+epoch 23 batch 40/204 loss 4.1847 cand_frac 0.0072 L_kd 0.0878 L_s 0.0225 tversky 0.2439 65s
+epoch 23 batch 60/204 loss 3.9993 cand_frac 0.0005 L_kd 0.0814 L_s 0.0154 tversky 0.0973 96s
+epoch 23 batch 80/204 loss 4.9643 cand_frac 0.0002 L_kd 0.1275 L_s 0.1176 tversky 0.3103 127s
+epoch 23 batch 100/204 loss 4.5911 cand_frac 0.0192 L_kd 0.1508 L_s 0.0630 tversky 0.1307 158s
+epoch 23 batch 120/204 loss 3.9426 cand_frac 0.0013 L_kd 0.0769 L_s 0.0091 tversky 0.1714 188s
+epoch 23 batch 140/204 loss 4.2019 cand_frac 0.0083 L_kd 0.1033 L_s 0.0561 tversky 0.0956 219s
+epoch 23 batch 160/204 loss 4.6407 cand_frac 0.0054 L_kd 0.1063 L_s 0.0299 tversky 0.1891 250s
+epoch 23 batch 180/204 loss 3.7630 cand_frac 0.0084 L_kd 0.1539 L_s 0.0242 tversky 0.1948 280s
+epoch 23 batch 200/204 loss 5.1351 cand_frac 0.0010 L_kd 0.0914 L_s 0.0226 tversky 0.0813 311s
+{"epoch": 23, "train_loss": 4.667644020681288, "val_loss": 0.11691658146975731, "val_iou": 0.5411901322447441, "val_sample_miou": 0.5638821040857833, "val_prec": 0.7716558060862801, "val_rec": 0.6726669731803916, "val_acc": 0.9757555343888022, "val_f1": 0.6681420369581743, "epoch_sec": 385.4, "peak_vram_gib": 5.06, "saved": ""}
+epoch 24 batch 0/204 loss 4.4736 cand_frac 0.0000 L_kd 0.0653 L_s 0.0057 tversky 0.3840 4s
+epoch 24 batch 20/204 loss 3.5900 cand_frac 0.0005 L_kd 0.0656 L_s 0.0058 tversky 0.3115 34s
+epoch 24 batch 40/204 loss 4.1443 cand_frac 0.0028 L_kd 0.0691 L_s 0.0073 tversky 0.3671 65s
+epoch 24 batch 60/204 loss 4.6883 cand_frac 0.0221 L_kd 0.1367 L_s 0.0704 tversky 0.0868 96s
+epoch 24 batch 80/204 loss 4.1007 cand_frac 0.0003 L_kd 0.0657 L_s 0.0204 tversky 0.4757 126s
+epoch 24 batch 100/204 loss 3.5058 cand_frac 0.0034 L_kd 0.0757 L_s 0.0113 tversky 0.1118 156s
+epoch 24 batch 120/204 loss 4.7399 cand_frac 0.0092 L_kd 0.1081 L_s 0.0681 tversky 0.2777 187s
+epoch 24 batch 140/204 loss 5.2571 cand_frac 0.0004 L_kd 0.0697 L_s 0.0124 tversky 0.2766 218s
+epoch 24 batch 160/204 loss 4.1955 cand_frac 0.0016 L_kd 0.0834 L_s 0.0433 tversky 0.1816 249s
+epoch 24 batch 180/204 loss 5.1705 cand_frac 0.0000 L_kd 0.0612 L_s 0.0036 tversky 0.6573 279s
+epoch 24 batch 200/204 loss 5.1014 cand_frac 0.0108 L_kd 0.2079 L_s 0.0399 tversky 0.1578 310s
+{"epoch": 24, "train_loss": 4.63433739659833, "val_loss": 0.13309619344231163, "val_iou": 0.5564811242405664, "val_sample_miou": 0.5678185831586221, "val_prec": 0.7783726873722944, "val_rec": 0.6662839441136881, "val_acc": 0.978575358336622, "val_f1": 0.6794739717786963, "epoch_sec": 384.4, "peak_vram_gib": 5.06, "saved": ""}
+epoch 25 batch 0/204 loss 4.1589 cand_frac 0.0017 L_kd 0.1515 L_s 0.0201 tversky 0.1036 4s
+epoch 25 batch 20/204 loss 4.0791 cand_frac 0.0015 L_kd 0.0899 L_s 0.0370 tversky 0.1443 35s
+epoch 25 batch 40/204 loss 5.1384 cand_frac 0.0005 L_kd 0.1130 L_s 0.0369 tversky 0.1225 65s
+epoch 25 batch 60/204 loss 4.7248 cand_frac 0.0013 L_kd 0.0984 L_s 0.0393 tversky 0.1825 96s
+epoch 25 batch 80/204 loss 5.5744 cand_frac 0.0040 L_kd 0.1050 L_s 0.0951 tversky 0.1917 127s
+epoch 25 batch 100/204 loss 3.4126 cand_frac 0.0017 L_kd 0.0903 L_s 0.0255 tversky 0.0507 158s
+epoch 25 batch 120/204 loss 4.5467 cand_frac 0.0013 L_kd 0.0858 L_s 0.0228 tversky 0.1086 189s
+epoch 25 batch 140/204 loss 3.7211 cand_frac 0.0023 L_kd 0.1079 L_s 0.0319 tversky 0.1700 219s
+epoch 25 batch 160/204 loss 3.7212 cand_frac 0.0002 L_kd 0.0662 L_s 0.0122 tversky 0.5307 249s
+epoch 25 batch 180/204 loss 3.7403 cand_frac 0.0007 L_kd 0.0810 L_s 0.0158 tversky 0.2037 280s
+epoch 25 batch 200/204 loss 5.6647 cand_frac 0.0059 L_kd 0.0929 L_s 0.0159 tversky 0.2030 311s
+{"epoch": 25, "train_loss": 4.602252235891772, "val_loss": 0.14616961073162119, "val_iou": 0.505771127614108, "val_sample_miou": 0.5156315303695262, "val_prec": 0.7560056427663023, "val_rec": 0.6229616370560094, "val_acc": 0.9737707024270837, "val_f1": 0.628113057803024, "epoch_sec": 385.8, "peak_vram_gib": 5.06, "saved": ""}
+epoch 26 batch 0/204 loss 4.4062 cand_frac 0.0157 L_kd 0.1320 L_s 0.0459 tversky 0.1166 4s
+epoch 26 batch 20/204 loss 10.4788 cand_frac 0.0009 L_kd 0.1427 L_s 1.3497 tversky 0.3476 34s
+epoch 26 batch 40/204 loss 3.8112 cand_frac 0.0013 L_kd 0.0700 L_s 0.0077 tversky 0.1497 65s
+epoch 26 batch 60/204 loss 5.6299 cand_frac 0.0089 L_kd 0.1323 L_s 0.0404 tversky 0.2901 96s
+epoch 26 batch 80/204 loss 4.1347 cand_frac 0.0006 L_kd 0.0940 L_s 0.0250 tversky 0.0453 126s
+epoch 26 batch 100/204 loss 4.8539 cand_frac 0.0092 L_kd 0.1161 L_s 0.0215 tversky 0.0975 157s
+epoch 26 batch 120/204 loss 3.9403 cand_frac 0.0027 L_kd 0.1040 L_s 0.0418 tversky 0.1262 187s
+epoch 26 batch 140/204 loss 4.5100 cand_frac 0.0016 L_kd 0.0887 L_s 0.0212 tversky 0.0961 218s
+epoch 26 batch 160/204 loss 5.0719 cand_frac 0.0010 L_kd 0.0745 L_s 0.0144 tversky 0.2081 249s
+epoch 26 batch 180/204 loss 6.4639 cand_frac 0.0004 L_kd 0.0647 L_s 0.0079 tversky 0.1175 279s
+epoch 26 batch 200/204 loss 3.7485 cand_frac 0.0009 L_kd 0.0640 L_s 0.0037 tversky 0.1139 310s
+{"epoch": 26, "train_loss": 4.621413625338498, "val_loss": 0.11251923616906755, "val_iou": 0.5757984261621129, "val_sample_miou": 0.5864977183027087, "val_prec": 0.7405678452077237, "val_rec": 0.7060519224879417, "val_acc": 0.9793162684548985, "val_f1": 0.6984072029590607, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": "best_val_miou"}
+epoch 27 batch 0/204 loss 4.2279 cand_frac 0.0000 L_kd 0.0636 L_s 0.0226 tversky 0.6266 4s
+epoch 27 batch 20/204 loss 3.8532 cand_frac 0.0074 L_kd 0.0875 L_s 0.0311 tversky 0.1929 34s
+epoch 27 batch 40/204 loss 4.5206 cand_frac 0.0044 L_kd 0.0868 L_s 0.0173 tversky 0.3142 65s
+epoch 27 batch 60/204 loss 4.0436 cand_frac 0.0009 L_kd 0.1120 L_s 0.0825 tversky 0.1703 96s
+epoch 27 batch 80/204 loss 4.3491 cand_frac 0.0034 L_kd 0.0918 L_s 0.0220 tversky 0.3150 126s
+epoch 27 batch 100/204 loss 4.0083 cand_frac 0.0004 L_kd 0.0658 L_s 0.0258 tversky 0.2363 157s
+epoch 27 batch 120/204 loss 6.5034 cand_frac 0.0360 L_kd 0.1840 L_s 0.3428 tversky 0.3001 188s
+epoch 27 batch 140/204 loss 4.6693 cand_frac 0.0001 L_kd 0.0651 L_s 0.0536 tversky 0.2353 218s
+epoch 27 batch 160/204 loss 4.0828 cand_frac 0.0033 L_kd 0.0910 L_s 0.0231 tversky 0.0968 249s
+epoch 27 batch 180/204 loss 4.6788 cand_frac 0.0024 L_kd 0.0692 L_s 0.0129 tversky 0.5571 280s
+epoch 27 batch 200/204 loss 11.6764 cand_frac 0.0095 L_kd 0.1459 L_s 0.0715 tversky 0.1284 310s
+{"epoch": 27, "train_loss": 4.615489602381108, "val_loss": 0.12096194791692225, "val_iou": 0.5388214192776517, "val_sample_miou": 0.5528189652530239, "val_prec": 0.7698769098655744, "val_rec": 0.6312603305347941, "val_acc": 0.9777720489285209, "val_f1": 0.6585169436240738, "epoch_sec": 385.3, "peak_vram_gib": 5.06, "saved": ""}
+epoch 28 batch 0/204 loss 4.1637 cand_frac 0.0036 L_kd 0.0987 L_s 0.0331 tversky 0.1816 3s
+epoch 28 batch 20/204 loss 4.2621 cand_frac 0.0056 L_kd 0.1549 L_s 0.0784 tversky 0.1260 34s
+epoch 28 batch 40/204 loss 7.0678 cand_frac 0.0022 L_kd 0.2218 L_s 0.2466 tversky 0.4251 65s
+epoch 28 batch 60/204 loss 5.5487 cand_frac 0.0015 L_kd 0.1200 L_s 0.0191 tversky 0.0632 95s
+epoch 28 batch 80/204 loss 4.5102 cand_frac 0.0102 L_kd 0.1246 L_s 0.0518 tversky 0.1972 126s
+epoch 28 batch 100/204 loss 4.8766 cand_frac 0.0079 L_kd 0.1129 L_s 0.0203 tversky 0.0488 156s
+epoch 28 batch 120/204 loss 4.4772 cand_frac 0.0128 L_kd 0.1206 L_s 0.2227 tversky 0.2138 187s
+epoch 28 batch 140/204 loss 4.4875 cand_frac 0.0016 L_kd 0.1007 L_s 0.0476 tversky 0.3900 218s
+epoch 28 batch 160/204 loss 4.4673 cand_frac 0.0009 L_kd 0.0896 L_s 0.0241 tversky 0.1793 248s
+epoch 28 batch 180/204 loss 5.2860 cand_frac 0.0186 L_kd 0.1326 L_s 0.0709 tversky 0.3341 279s
+epoch 28 batch 200/204 loss 4.7684 cand_frac 0.0000 L_kd 0.0636 L_s 0.0187 tversky 0.3532 309s
+{"epoch": 28, "train_loss": 4.512348207188587, "val_loss": 0.14139184658415616, "val_iou": 0.5101831527426839, "val_sample_miou": 0.5304425732734636, "val_prec": 0.8033869628879157, "val_rec": 0.5976678897542033, "val_acc": 0.9762477332895453, "val_f1": 0.6331146427176215, "epoch_sec": 384.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 29 batch 0/204 loss 4.1126 cand_frac 0.0028 L_kd 0.1094 L_s 0.0288 tversky 0.1913 4s
+epoch 29 batch 20/204 loss 5.9789 cand_frac 0.0022 L_kd 0.1127 L_s 0.3085 tversky 0.1811 34s
+epoch 29 batch 40/204 loss 5.5330 cand_frac 0.0055 L_kd 0.1357 L_s 0.0646 tversky 0.1372 65s
+epoch 29 batch 60/204 loss 4.3680 cand_frac 0.0007 L_kd 0.0968 L_s 0.0458 tversky 0.0784 95s
+epoch 29 batch 80/204 loss 4.5607 cand_frac 0.0055 L_kd 0.0954 L_s 0.0246 tversky 0.1814 126s
+epoch 29 batch 100/204 loss 4.2185 cand_frac 0.0108 L_kd 0.1896 L_s 0.0504 tversky 0.0749 157s
+epoch 29 batch 120/204 loss 4.3138 cand_frac 0.0003 L_kd 0.0766 L_s 0.0278 tversky 0.3838 187s
+epoch 29 batch 140/204 loss 4.0790 cand_frac 0.0025 L_kd 0.0766 L_s 0.0146 tversky 0.3515 218s
+epoch 29 batch 160/204 loss 5.6055 cand_frac 0.0002 L_kd 0.0608 L_s 0.0037 tversky 0.1374 248s
+epoch 29 batch 180/204 loss 3.9103 cand_frac 0.0000 L_kd 0.0601 L_s 0.0022 tversky 0.2727 279s
+epoch 29 batch 200/204 loss 3.9997 cand_frac 0.0099 L_kd 0.0894 L_s 0.0055 tversky 0.1547 309s
+{"epoch": 29, "train_loss": 4.515434450378605, "val_loss": 0.11581385142331287, "val_iou": 0.5584943839772181, "val_sample_miou": 0.5760759174974209, "val_prec": 0.7718719325282357, "val_rec": 0.674933000637049, "val_acc": 0.977341351183978, "val_f1": 0.6820312718098814, "epoch_sec": 384.3, "peak_vram_gib": 5.06, "saved": ""}
+epoch 30 batch 0/204 loss 4.5219 cand_frac 0.0010 L_kd 0.0954 L_s 0.0341 tversky 0.2378 4s
+epoch 30 batch 20/204 loss 4.4951 cand_frac 0.0000 L_kd 0.0601 L_s 0.0024 tversky 0.3579 35s
+epoch 30 batch 40/204 loss 6.2321 cand_frac 0.0002 L_kd 0.0688 L_s 0.0083 tversky 0.1353 65s
+epoch 30 batch 60/204 loss 5.3527 cand_frac 0.0119 L_kd 0.1040 L_s 0.0940 tversky 0.4886 96s
+epoch 30 batch 80/204 loss 5.2780 cand_frac 0.0024 L_kd 0.0827 L_s 0.0299 tversky 0.2733 126s
+epoch 30 batch 100/204 loss 4.1856 cand_frac 0.0002 L_kd 0.0643 L_s 0.0085 tversky 0.3225 157s
+epoch 30 batch 120/204 loss 3.8849 cand_frac 0.0077 L_kd 0.1161 L_s 0.0649 tversky 0.1494 187s
+epoch 30 batch 140/204 loss 3.5670 cand_frac 0.0009 L_kd 0.0934 L_s 0.0424 tversky 0.1456 218s
+epoch 30 batch 160/204 loss 5.3880 cand_frac 0.0021 L_kd 0.0804 L_s 0.0129 tversky 0.1814 249s
+epoch 30 batch 180/204 loss 5.1457 cand_frac 0.0001 L_kd 0.0731 L_s 0.0274 tversky 0.4201 280s
+epoch 30 batch 200/204 loss 3.5179 cand_frac 0.0013 L_kd 0.0629 L_s 0.0027 tversky 0.3817 310s
+{"epoch": 30, "train_loss": 4.417755000147165, "val_loss": 0.13594939722944135, "val_iou": 0.5153231174600396, "val_sample_miou": 0.5287668506909163, "val_prec": 0.7731085683811795, "val_rec": 0.6088750050826506, "val_acc": 0.9767824655229395, "val_f1": 0.6404912011189894, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 31 batch 0/204 loss 4.4051 cand_frac 0.0007 L_kd 0.0653 L_s 0.0094 tversky 0.4195 4s
+epoch 31 batch 20/204 loss 4.9665 cand_frac 0.0001 L_kd 0.0601 L_s 0.0015 tversky 0.2365 35s
+epoch 31 batch 40/204 loss 6.3729 cand_frac 0.0080 L_kd 0.0985 L_s 0.0203 tversky 0.1137 66s
+epoch 31 batch 60/204 loss 4.3841 cand_frac 0.0002 L_kd 0.1699 L_s 0.0117 tversky 0.0408 96s
+epoch 31 batch 80/204 loss 4.2340 cand_frac 0.0021 L_kd 0.1062 L_s 0.0570 tversky 0.0642 127s
+epoch 31 batch 100/204 loss 5.1508 cand_frac 0.0003 L_kd 0.0614 L_s 0.0139 tversky 0.3179 157s
+epoch 31 batch 120/204 loss 3.9729 cand_frac 0.0000 L_kd 0.0600 L_s 0.0062 tversky 0.2426 188s
+epoch 31 batch 140/204 loss 4.0324 cand_frac 0.0042 L_kd 0.0972 L_s 0.0338 tversky 0.1422 219s
+epoch 31 batch 160/204 loss 5.0956 cand_frac 0.0139 L_kd 0.1062 L_s 0.0424 tversky 0.2850 250s
+epoch 31 batch 180/204 loss 6.3603 cand_frac 0.0003 L_kd 0.0750 L_s 0.0205 tversky 0.1386 281s
+epoch 31 batch 200/204 loss 3.6728 cand_frac 0.0004 L_kd 0.0727 L_s 0.0389 tversky 0.1897 311s
+{"epoch": 31, "train_loss": 4.52040892634906, "val_loss": 0.1209681213976265, "val_iou": 0.5037187073718418, "val_sample_miou": 0.5213859440001841, "val_prec": 0.7771227532489733, "val_rec": 0.6047942071137103, "val_acc": 0.9770384173501622, "val_f1": 0.6226666136221453, "epoch_sec": 386.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 32 batch 0/204 loss 8.1900 cand_frac 0.0005 L_kd 0.0641 L_s 0.0121 tversky 0.3327 4s
+epoch 32 batch 20/204 loss 4.2612 cand_frac 0.0009 L_kd 0.0696 L_s 0.0224 tversky 0.2881 34s
+epoch 32 batch 40/204 loss 4.2821 cand_frac 0.0095 L_kd 0.1115 L_s 0.0368 tversky 0.1940 65s
+epoch 32 batch 60/204 loss 3.4541 cand_frac 0.0026 L_kd 0.0982 L_s 0.0459 tversky 0.1212 96s
+epoch 32 batch 80/204 loss 3.3837 cand_frac 0.0072 L_kd 0.0764 L_s 0.0153 tversky 0.2011 126s
+epoch 32 batch 100/204 loss 7.6027 cand_frac 0.0002 L_kd 0.0615 L_s 0.0110 tversky 0.4540 157s
+epoch 32 batch 120/204 loss 5.6756 cand_frac 0.0001 L_kd 0.0613 L_s 0.0025 tversky 0.2921 187s
+epoch 32 batch 140/204 loss 4.0048 cand_frac 0.0002 L_kd 0.0609 L_s 0.0021 tversky 0.1000 218s
+epoch 32 batch 160/204 loss 4.2018 cand_frac 0.0059 L_kd 0.0824 L_s 0.0214 tversky 0.2121 248s
+epoch 32 batch 180/204 loss 4.8650 cand_frac 0.0019 L_kd 0.1099 L_s 0.1208 tversky 0.2219 279s
+epoch 32 batch 200/204 loss 4.9291 cand_frac 0.0038 L_kd 0.1993 L_s 0.2246 tversky 0.3477 310s
+{"epoch": 32, "train_loss": 4.522844572569809, "val_loss": 0.13510997759030116, "val_iou": 0.506098576228727, "val_sample_miou": 0.5157373664498377, "val_prec": 0.767677788707343, "val_rec": 0.6014851234345273, "val_acc": 0.9774967174638401, "val_f1": 0.6198411148718812, "epoch_sec": 384.7, "peak_vram_gib": 5.06, "saved": ""}
+epoch 33 batch 0/204 loss 4.0230 cand_frac 0.0037 L_kd 0.0803 L_s 0.0109 tversky 0.1550 4s
+epoch 33 batch 20/204 loss 3.9156 cand_frac 0.0001 L_kd 0.0655 L_s 0.0205 tversky 0.1029 34s
+epoch 33 batch 40/204 loss 4.1125 cand_frac 0.0015 L_kd 0.1286 L_s 0.0169 tversky 0.1357 65s
+epoch 33 batch 60/204 loss 5.2744 cand_frac 0.0050 L_kd 0.1728 L_s 0.1828 tversky 0.3201 96s
+epoch 33 batch 80/204 loss 3.1860 cand_frac 0.0030 L_kd 0.0670 L_s 0.0035 tversky 0.1288 126s
+epoch 33 batch 100/204 loss 4.7442 cand_frac 0.0002 L_kd 0.0610 L_s 0.0112 tversky 0.3914 157s
+epoch 33 batch 120/204 loss 4.1375 cand_frac 0.0006 L_kd 0.0653 L_s 0.0101 tversky 0.3144 188s
+epoch 33 batch 140/204 loss 3.7528 cand_frac 0.0108 L_kd 0.1034 L_s 0.0478 tversky 0.1562 218s
+epoch 33 batch 160/204 loss 4.7881 cand_frac 0.0001 L_kd 0.0601 L_s 0.0005 tversky 0.1500 249s
+epoch 33 batch 180/204 loss 4.5661 cand_frac 0.0000 L_kd 0.0629 L_s 0.0037 tversky 0.3990 279s
+epoch 33 batch 200/204 loss 3.8797 cand_frac 0.0009 L_kd 0.0686 L_s 0.0027 tversky 0.2225 310s
+{"epoch": 33, "train_loss": 4.398469325081975, "val_loss": 0.1447845043863212, "val_iou": 0.5174340755594048, "val_sample_miou": 0.5254504582312499, "val_prec": 0.7896898327903314, "val_rec": 0.6168591362339529, "val_acc": 0.9770303409207951, "val_f1": 0.6330679778686978, "epoch_sec": 384.7, "peak_vram_gib": 5.06, "saved": ""}
+epoch 34 batch 0/204 loss 4.9247 cand_frac 0.0001 L_kd 0.0618 L_s 0.0107 tversky 0.1694 4s
+epoch 34 batch 20/204 loss 5.1232 cand_frac 0.0007 L_kd 0.0847 L_s 0.0332 tversky 0.5535 35s
+epoch 34 batch 40/204 loss 4.6695 cand_frac 0.0008 L_kd 0.0663 L_s 0.0039 tversky 0.2009 65s
+epoch 34 batch 60/204 loss 4.8356 cand_frac 0.0036 L_kd 0.1014 L_s 0.0615 tversky 0.3192 96s
+epoch 34 batch 80/204 loss 4.5014 cand_frac 0.0019 L_kd 0.0815 L_s 0.0178 tversky 0.2268 126s
+epoch 34 batch 100/204 loss 4.0128 cand_frac 0.0012 L_kd 0.1011 L_s 0.0428 tversky 0.4526 157s
+epoch 34 batch 120/204 loss 3.0512 cand_frac 0.0021 L_kd 0.0767 L_s 0.0065 tversky 0.0772 187s
+epoch 34 batch 140/204 loss 5.2271 cand_frac 0.0044 L_kd 0.1205 L_s 0.2060 tversky 0.2050 218s
+epoch 34 batch 160/204 loss 4.3459 cand_frac 0.0001 L_kd 0.1421 L_s 0.0070 tversky 0.0764 249s
+epoch 34 batch 180/204 loss 4.9605 cand_frac 0.0040 L_kd 0.1076 L_s 0.0346 tversky 0.0873 280s
+epoch 34 batch 200/204 loss 4.1752 cand_frac 0.0000 L_kd 0.0601 L_s 0.0027 tversky 0.3310 310s
+{"epoch": 34, "train_loss": 4.456274178974769, "val_loss": 0.12450698427115144, "val_iou": 0.5236801740036092, "val_sample_miou": 0.5476192070182875, "val_prec": 0.8011327070946043, "val_rec": 0.5872571626889773, "val_acc": 0.9801869920708917, "val_f1": 0.6407873343083669, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 35 batch 0/204 loss 4.2906 cand_frac 0.0011 L_kd 0.0699 L_s 0.0669 tversky 0.4726 4s
+epoch 35 batch 20/204 loss 5.5476 cand_frac 0.0059 L_kd 0.1355 L_s 0.0159 tversky 0.2564 34s
+epoch 35 batch 40/204 loss 5.4125 cand_frac 0.0009 L_kd 0.0731 L_s 0.0186 tversky 0.1025 64s
+epoch 35 batch 60/204 loss 4.1682 cand_frac 0.0001 L_kd 0.0605 L_s 0.0041 tversky 0.4337 95s
+epoch 35 batch 80/204 loss 5.0269 cand_frac 0.0103 L_kd 0.1241 L_s 0.0454 tversky 0.2267 126s
+epoch 35 batch 100/204 loss 3.2653 cand_frac 0.0004 L_kd 0.0672 L_s 0.0058 tversky 0.1031 156s
+epoch 35 batch 120/204 loss 3.6714 cand_frac 0.0011 L_kd 0.0733 L_s 0.0088 tversky 0.1875 187s
+epoch 35 batch 140/204 loss 4.3817 cand_frac 0.0076 L_kd 0.1267 L_s 0.0389 tversky 0.1518 218s
+epoch 35 batch 160/204 loss 6.1042 cand_frac 0.0049 L_kd 0.0859 L_s 0.0242 tversky 0.3263 248s
+epoch 35 batch 180/204 loss 4.0894 cand_frac 0.0007 L_kd 0.1022 L_s 0.0220 tversky 0.1916 279s
+epoch 35 batch 200/204 loss 4.6817 cand_frac 0.0000 L_kd 0.0630 L_s 0.0019 tversky 0.3634 310s
+{"epoch": 35, "train_loss": 4.268144620692029, "val_loss": 0.17498487981687172, "val_iou": 0.5052740707654845, "val_sample_miou": 0.5338595549101207, "val_prec": 0.7202844396233559, "val_rec": 0.6063200632448901, "val_acc": 0.9735962491143834, "val_f1": 0.6255556259473617, "epoch_sec": 384.5, "peak_vram_gib": 5.06, "saved": ""}
+epoch 36 batch 0/204 loss 4.2493 cand_frac 0.0060 L_kd 0.1235 L_s 0.0687 tversky 0.1603 4s
+epoch 36 batch 20/204 loss 3.4774 cand_frac 0.0003 L_kd 0.0686 L_s 0.0343 tversky 0.0977 34s
+epoch 36 batch 40/204 loss 5.5555 cand_frac 0.0001 L_kd 0.1454 L_s 0.1387 tversky 0.2294 65s
+epoch 36 batch 60/204 loss 3.9700 cand_frac 0.0164 L_kd 0.1525 L_s 0.1630 tversky 0.0855 96s
+epoch 36 batch 80/204 loss 4.7289 cand_frac 0.0058 L_kd 0.1349 L_s 0.0659 tversky 0.1019 126s
+epoch 36 batch 100/204 loss 3.4090 cand_frac 0.0003 L_kd 0.0903 L_s 0.0105 tversky 0.1480 157s
+epoch 36 batch 120/204 loss 4.4725 cand_frac 0.0016 L_kd 0.0917 L_s 0.0356 tversky 0.2788 188s
+epoch 36 batch 140/204 loss 4.6419 cand_frac 0.0270 L_kd 0.1128 L_s 0.0324 tversky 0.2024 218s
+epoch 36 batch 160/204 loss 3.5223 cand_frac 0.0000 L_kd 0.0678 L_s 0.0163 tversky 0.3901 249s
+epoch 36 batch 180/204 loss 3.9741 cand_frac 0.0003 L_kd 0.0608 L_s 0.0039 tversky 0.1419 280s
+epoch 36 batch 200/204 loss 4.2326 cand_frac 0.0056 L_kd 0.0987 L_s 0.0225 tversky 0.0555 310s
+{"epoch": 36, "train_loss": 4.404460532700314, "val_loss": 0.12122883402149785, "val_iou": 0.51826020618054, "val_sample_miou": 0.5369525669256359, "val_prec": 0.7849042544310744, "val_rec": 0.6155693847686052, "val_acc": 0.9783850732174787, "val_f1": 0.6376796881244942, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 37 batch 0/204 loss 4.3056 cand_frac 0.0060 L_kd 0.1002 L_s 0.0255 tversky 0.2215 3s
+epoch 37 batch 20/204 loss 3.7923 cand_frac 0.0008 L_kd 0.0630 L_s 0.0061 tversky 0.4341 34s
+epoch 37 batch 40/204 loss 4.1184 cand_frac 0.0001 L_kd 0.0593 L_s 0.0007 tversky 0.1975 65s
+epoch 37 batch 60/204 loss 4.7909 cand_frac 0.0023 L_kd 0.1465 L_s 0.0660 tversky 0.0760 96s
+epoch 37 batch 80/204 loss 3.8800 cand_frac 0.0016 L_kd 0.0765 L_s 0.0098 tversky 0.0944 126s
+epoch 37 batch 100/204 loss 3.5520 cand_frac 0.0004 L_kd 0.0634 L_s 0.0030 tversky 0.3156 156s
+epoch 37 batch 120/204 loss 4.4076 cand_frac 0.0001 L_kd 0.0951 L_s 0.0242 tversky 0.1792 187s
+epoch 37 batch 140/204 loss 6.1661 cand_frac 0.0003 L_kd 0.0630 L_s 0.0055 tversky 0.4810 218s
+epoch 37 batch 160/204 loss 3.9528 cand_frac 0.0004 L_kd 0.0717 L_s 0.0134 tversky 0.3423 248s
+epoch 37 batch 180/204 loss 4.9240 cand_frac 0.0093 L_kd 0.1042 L_s 0.0612 tversky 0.2405 279s
+epoch 37 batch 200/204 loss 4.5691 cand_frac 0.0328 L_kd 0.1696 L_s 0.1450 tversky 0.1344 309s
+{"epoch": 37, "train_loss": 4.343622074699869, "val_loss": 0.2734452177908018, "val_iou": 0.482929357285188, "val_sample_miou": 0.49677317154068074, "val_prec": 0.7677631811662153, "val_rec": 0.5536032168363983, "val_acc": 0.9577786705710671, "val_f1": 0.6101697566495701, "epoch_sec": 384.0, "peak_vram_gib": 5.06, "saved": ""}
+epoch 38 batch 0/204 loss 3.6417 cand_frac 0.0008 L_kd 0.0729 L_s 0.0103 tversky 0.1351 4s
+epoch 38 batch 20/204 loss 3.7664 cand_frac 0.0015 L_kd 0.0769 L_s 0.0516 tversky 0.1766 34s
+epoch 38 batch 40/204 loss 3.3901 cand_frac 0.0006 L_kd 0.0683 L_s 0.0117 tversky 0.2437 65s
+epoch 38 batch 60/204 loss 2.9666 cand_frac 0.0000 L_kd 0.0626 L_s 0.0087 tversky 0.1377 96s
+epoch 38 batch 80/204 loss 3.3662 cand_frac 0.0006 L_kd 0.0623 L_s 0.0030 tversky 0.2037 126s
+epoch 38 batch 100/204 loss 4.3735 cand_frac 0.0019 L_kd 0.0890 L_s 0.0167 tversky 0.1008 157s
+epoch 38 batch 120/204 loss 4.1336 cand_frac 0.0000 L_kd 0.0624 L_s 0.0043 tversky 0.1351 187s
+epoch 38 batch 140/204 loss 3.0294 cand_frac 0.0041 L_kd 0.0864 L_s 0.0267 tversky 0.1261 218s
+epoch 38 batch 160/204 loss 4.4516 cand_frac 0.0005 L_kd 0.1978 L_s 0.0494 tversky 0.1335 249s
+epoch 38 batch 180/204 loss 3.5848 cand_frac 0.0073 L_kd 0.0777 L_s 0.0087 tversky 0.0884 279s
+epoch 38 batch 200/204 loss 4.2176 cand_frac 0.0019 L_kd 0.0787 L_s 0.0167 tversky 0.0977 310s
+{"epoch": 38, "train_loss": 4.30735577379956, "val_loss": 0.5053008804349123, "val_iou": 0.44945514015853405, "val_sample_miou": 0.4710057035343239, "val_prec": 0.7648148878731511, "val_rec": 0.5298995434899222, "val_acc": 0.9287298118526285, "val_f1": 0.5779675054787234, "epoch_sec": 384.7, "peak_vram_gib": 5.06, "saved": ""}
+epoch 39 batch 0/204 loss 3.1810 cand_frac 0.0006 L_kd 0.0637 L_s 0.0026 tversky 0.3529 4s
+epoch 39 batch 20/204 loss 3.5242 cand_frac 0.0006 L_kd 0.0673 L_s 0.0131 tversky 0.1129 34s
+epoch 39 batch 40/204 loss 3.5251 cand_frac 0.0016 L_kd 0.0849 L_s 0.0390 tversky 0.1534 65s
+epoch 39 batch 60/204 loss 3.5947 cand_frac 0.0013 L_kd 0.0745 L_s 0.0311 tversky 0.2351 95s
+epoch 39 batch 80/204 loss 3.9295 cand_frac 0.0004 L_kd 0.0645 L_s 0.0944 tversky 0.3672 126s
+epoch 39 batch 100/204 loss 4.7939 cand_frac 0.0023 L_kd 0.0839 L_s 0.0581 tversky 0.1768 157s
+epoch 39 batch 120/204 loss 5.6376 cand_frac 0.0160 L_kd 0.1266 L_s 0.0780 tversky 0.1045 188s
+epoch 39 batch 140/204 loss 4.2041 cand_frac 0.0010 L_kd 0.1117 L_s 0.0272 tversky 0.2513 219s
+epoch 39 batch 160/204 loss 5.1850 cand_frac 0.0332 L_kd 0.1684 L_s 0.0870 tversky 0.0716 249s
+epoch 39 batch 180/204 loss 3.2983 cand_frac 0.0006 L_kd 0.0701 L_s 0.0173 tversky 0.0643 280s
+epoch 39 batch 200/204 loss 5.7464 cand_frac 0.0173 L_kd 0.1012 L_s 0.0826 tversky 0.2510 310s
+{"epoch": 39, "train_loss": 4.249667735368598, "val_loss": 0.13903383417941353, "val_iou": 0.565314395353198, "val_sample_miou": 0.5820843507657144, "val_prec": 0.7694071731106802, "val_rec": 0.6754911138930104, "val_acc": 0.9774358665401285, "val_f1": 0.6879847567867149, "epoch_sec": 385.2, "peak_vram_gib": 5.06, "saved": ""}
+epoch 40 batch 0/204 loss 3.1602 cand_frac 0.0070 L_kd 0.0936 L_s 0.0170 tversky 0.1548 4s
+epoch 40 batch 20/204 loss 3.6375 cand_frac 0.0001 L_kd 0.0609 L_s 0.0020 tversky 0.1514 35s
+epoch 40 batch 40/204 loss 5.5692 cand_frac 0.0009 L_kd 0.1240 L_s 0.0314 tversky 0.1917 66s
+epoch 40 batch 60/204 loss 4.1953 cand_frac 0.0106 L_kd 0.1089 L_s 0.0363 tversky 0.1133 96s
+epoch 40 batch 80/204 loss 4.4565 cand_frac 0.0072 L_kd 0.1008 L_s 0.0282 tversky 0.1002 127s
+epoch 40 batch 100/204 loss 4.0888 cand_frac 0.0253 L_kd 0.0903 L_s 0.0284 tversky 0.1264 157s
+epoch 40 batch 120/204 loss 4.2066 cand_frac 0.0010 L_kd 0.0865 L_s 0.0162 tversky 0.0928 188s
+epoch 40 batch 140/204 loss 4.4291 cand_frac 0.0090 L_kd 0.0822 L_s 0.0137 tversky 0.1699 218s
+epoch 40 batch 160/204 loss 3.8833 cand_frac 0.0000 L_kd 0.0615 L_s 0.0026 tversky 0.3499 249s
+epoch 40 batch 180/204 loss 3.3683 cand_frac 0.0005 L_kd 0.0670 L_s 0.0081 tversky 0.3417 280s
+epoch 40 batch 200/204 loss 4.6465 cand_frac 0.0057 L_kd 0.1526 L_s 0.0405 tversky 0.0455 311s
+{"epoch": 40, "train_loss": 4.414210959100256, "val_loss": 0.14701583730427295, "val_iou": 0.5437040567736734, "val_sample_miou": 0.5568400799108976, "val_prec": 0.7791864594275301, "val_rec": 0.654754964126782, "val_acc": 0.975714775648984, "val_f1": 0.6661175804382021, "epoch_sec": 385.2, "peak_vram_gib": 5.06, "saved": ""}
+epoch 41 batch 0/204 loss 4.1774 cand_frac 0.0001 L_kd 0.0602 L_s 0.0026 tversky 0.2424 4s
+epoch 41 batch 20/204 loss 3.9249 cand_frac 0.0027 L_kd 0.0772 L_s 0.0318 tversky 0.3680 34s
+epoch 41 batch 40/204 loss 4.1578 cand_frac 0.0051 L_kd 0.1111 L_s 0.0773 tversky 0.0663 65s
+epoch 41 batch 60/204 loss 3.9197 cand_frac 0.0030 L_kd 0.0864 L_s 0.0303 tversky 0.1461 96s
+epoch 41 batch 80/204 loss 6.0522 cand_frac 0.0020 L_kd 0.0730 L_s 0.0070 tversky 0.1488 126s
+epoch 41 batch 100/204 loss 4.0414 cand_frac 0.0037 L_kd 0.0875 L_s 0.0142 tversky 0.0775 157s
+epoch 41 batch 120/204 loss 3.8890 cand_frac 0.0003 L_kd 0.0630 L_s 0.0143 tversky 0.2096 187s
+epoch 41 batch 140/204 loss 4.1376 cand_frac 0.0001 L_kd 0.0649 L_s 0.0038 tversky 0.0994 218s
+epoch 41 batch 160/204 loss 2.9016 cand_frac 0.0008 L_kd 0.0650 L_s 0.0047 tversky 0.1800 249s
+epoch 41 batch 180/204 loss 3.6328 cand_frac 0.0044 L_kd 0.1344 L_s 0.0304 tversky 0.0296 280s
+epoch 41 batch 200/204 loss 4.8354 cand_frac 0.0061 L_kd 0.1441 L_s 0.1514 tversky 0.2188 310s
+{"epoch": 41, "train_loss": 4.302682810846497, "val_loss": 0.1109115097298689, "val_iou": 0.5494258877905932, "val_sample_miou": 0.5602021298066533, "val_prec": 0.786088628186421, "val_rec": 0.6345521081238985, "val_acc": 0.9792973656545986, "val_f1": 0.6679882210764018, "epoch_sec": 384.7, "peak_vram_gib": 5.06, "saved": ""}
+epoch 42 batch 0/204 loss 5.7212 cand_frac 0.0001 L_kd 0.0601 L_s 0.0019 tversky 0.1033 4s
+epoch 42 batch 20/204 loss 3.5425 cand_frac 0.0071 L_kd 0.0819 L_s 0.0152 tversky 0.1603 34s
+epoch 42 batch 40/204 loss 3.2214 cand_frac 0.0011 L_kd 0.0944 L_s 0.0283 tversky 0.0810 65s
+epoch 42 batch 60/204 loss 3.5142 cand_frac 0.0015 L_kd 0.0643 L_s 0.0034 tversky 0.1561 95s
+epoch 42 batch 80/204 loss 4.9819 cand_frac 0.0006 L_kd 0.0712 L_s 0.0091 tversky 0.1096 126s
+epoch 42 batch 100/204 loss 5.7250 cand_frac 0.0027 L_kd 0.1227 L_s 0.1023 tversky 0.3448 156s
+epoch 42 batch 120/204 loss 3.8301 cand_frac 0.0001 L_kd 0.0607 L_s 0.0026 tversky 0.2301 187s
+epoch 42 batch 140/204 loss 4.5592 cand_frac 0.0068 L_kd 0.1868 L_s 0.0299 tversky 0.0418 218s
+epoch 42 batch 160/204 loss 4.4601 cand_frac 0.0012 L_kd 0.0833 L_s 0.0260 tversky 0.1923 248s
+epoch 42 batch 180/204 loss 4.2985 cand_frac 0.0022 L_kd 0.1091 L_s 0.1977 tversky 0.0988 278s
+epoch 42 batch 200/204 loss 3.3016 cand_frac 0.0005 L_kd 0.0617 L_s 0.0027 tversky 0.1695 309s
+{"epoch": 42, "train_loss": 4.203404000868984, "val_loss": 0.1374454131556294, "val_iou": 0.5178975042125041, "val_sample_miou": 0.5342626764362682, "val_prec": 0.7982743649997495, "val_rec": 0.5964480266821656, "val_acc": 0.9778797396204688, "val_f1": 0.6350206578658386, "epoch_sec": 383.6, "peak_vram_gib": 5.06, "saved": ""}
+epoch 43 batch 0/204 loss 4.1997 cand_frac 0.0102 L_kd 0.0773 L_s 0.0127 tversky 0.1821 4s
+epoch 43 batch 20/204 loss 4.1502 cand_frac 0.0064 L_kd 0.0781 L_s 0.0087 tversky 0.5396 35s
+epoch 43 batch 40/204 loss 3.7781 cand_frac 0.0013 L_kd 0.1118 L_s 0.0203 tversky 0.0594 65s
+epoch 43 batch 60/204 loss 3.4059 cand_frac 0.0005 L_kd 0.0722 L_s 0.0099 tversky 0.1276 96s
+epoch 43 batch 80/204 loss 5.9734 cand_frac 0.0068 L_kd 0.0886 L_s 0.0216 tversky 0.0601 127s
+epoch 43 batch 100/204 loss 4.0420 cand_frac 0.0044 L_kd 0.0880 L_s 0.0222 tversky 0.1089 158s
+epoch 43 batch 120/204 loss 3.8244 cand_frac 0.0003 L_kd 0.1172 L_s 0.0171 tversky 0.0738 188s
+epoch 43 batch 140/204 loss 4.8483 cand_frac 0.0105 L_kd 0.1172 L_s 0.0640 tversky 0.2742 219s
+epoch 43 batch 160/204 loss 3.7440 cand_frac 0.0015 L_kd 0.0692 L_s 0.0076 tversky 0.0771 249s
+epoch 43 batch 180/204 loss 4.9358 cand_frac 0.0218 L_kd 0.1218 L_s 0.0402 tversky 0.0756 280s
+epoch 43 batch 200/204 loss 4.1694 cand_frac 0.0079 L_kd 0.1028 L_s 0.0540 tversky 0.2110 310s
+{"epoch": 43, "train_loss": 4.147605860934538, "val_loss": 0.14661407382465602, "val_iou": 0.5142158455935053, "val_sample_miou": 0.5323613444813399, "val_prec": 0.7827699431641535, "val_rec": 0.621157481610267, "val_acc": 0.9729114215482365, "val_f1": 0.6351208484900946, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 44 batch 0/204 loss 4.4974 cand_frac 0.0023 L_kd 0.1458 L_s 0.0221 tversky 0.0914 4s
+epoch 44 batch 20/204 loss 3.7560 cand_frac 0.0070 L_kd 0.0925 L_s 0.0087 tversky 0.2733 35s
+epoch 44 batch 40/204 loss 3.3516 cand_frac 0.0030 L_kd 0.0797 L_s 0.0076 tversky 0.0581 65s
+epoch 44 batch 60/204 loss 4.3934 cand_frac 0.0001 L_kd 0.0602 L_s 0.0028 tversky 0.1568 96s
+epoch 44 batch 80/204 loss 4.1173 cand_frac 0.0000 L_kd 0.0599 L_s 0.0009 tversky 0.2721 127s
+epoch 44 batch 100/204 loss 3.3877 cand_frac 0.0000 L_kd 0.0739 L_s 0.0292 tversky 0.2458 157s
+epoch 44 batch 120/204 loss 4.2996 cand_frac 0.0001 L_kd 0.0722 L_s 0.0105 tversky 0.1617 188s
+epoch 44 batch 140/204 loss 4.5960 cand_frac 0.0149 L_kd 0.1965 L_s 0.0854 tversky 0.0770 219s
+epoch 44 batch 160/204 loss 4.1270 cand_frac 0.0007 L_kd 0.0726 L_s 0.0136 tversky 0.1932 249s
+epoch 44 batch 180/204 loss 4.4065 cand_frac 0.0029 L_kd 0.1803 L_s 0.0276 tversky 0.1545 280s
+epoch 44 batch 200/204 loss 4.7598 cand_frac 0.0025 L_kd 0.0884 L_s 0.0164 tversky 0.1880 310s
+{"epoch": 44, "train_loss": 4.176167506505461, "val_loss": 0.12348102547217753, "val_iou": 0.5489051959646697, "val_sample_miou": 0.5584616763487488, "val_prec": 0.7475652579556812, "val_rec": 0.6740270278162577, "val_acc": 0.9762565344572067, "val_f1": 0.670702319168909, "epoch_sec": 385.1, "peak_vram_gib": 5.06, "saved": ""}
+epoch 45 batch 0/204 loss 4.8565 cand_frac 0.0084 L_kd 0.1404 L_s 0.0948 tversky 0.0732 4s
+epoch 45 batch 20/204 loss 5.3132 cand_frac 0.0053 L_kd 0.1109 L_s 0.0550 tversky 0.0545 35s
+epoch 45 batch 40/204 loss 3.5948 cand_frac 0.0011 L_kd 0.0796 L_s 0.0155 tversky 0.2849 65s
+epoch 45 batch 60/204 loss 4.2545 cand_frac 0.0001 L_kd 0.0759 L_s 0.0315 tversky 0.2838 96s
+epoch 45 batch 80/204 loss 4.4063 cand_frac 0.0155 L_kd 0.2466 L_s 0.0641 tversky 0.0971 126s
+epoch 45 batch 100/204 loss 5.5545 cand_frac 0.0008 L_kd 0.1033 L_s 0.0336 tversky 0.1197 157s
+epoch 45 batch 120/204 loss 4.5456 cand_frac 0.0041 L_kd 0.1549 L_s 0.0285 tversky 0.2078 188s
+epoch 45 batch 140/204 loss 3.9663 cand_frac 0.0008 L_kd 0.0989 L_s 0.0195 tversky 0.1645 218s
+epoch 45 batch 160/204 loss 4.9043 cand_frac 0.0073 L_kd 0.1361 L_s 0.1599 tversky 0.0876 249s
+epoch 45 batch 180/204 loss 4.4574 cand_frac 0.0099 L_kd 0.1908 L_s 0.0503 tversky 0.0913 280s
+epoch 45 batch 200/204 loss 4.6560 cand_frac 0.0135 L_kd 0.0855 L_s 0.0145 tversky 0.1037 310s
+{"epoch": 45, "train_loss": 4.065206594034737, "val_loss": 0.12543131016057238, "val_iou": 0.5322115589779887, "val_sample_miou": 0.5529702769963216, "val_prec": 0.7705382423644717, "val_rec": 0.6189197513528846, "val_acc": 0.977946629578417, "val_f1": 0.6484229947355661, "epoch_sec": 385.0, "peak_vram_gib": 5.06, "saved": ""}
+epoch 46 batch 0/204 loss 3.6227 cand_frac 0.0017 L_kd 0.0765 L_s 0.0213 tversky 0.1775 4s
+epoch 46 batch 20/204 loss 2.9346 cand_frac 0.0005 L_kd 0.0622 L_s 0.0025 tversky 0.0846 34s
+epoch 46 batch 40/204 loss 5.4889 cand_frac 0.0014 L_kd 0.1337 L_s 0.1064 tversky 0.3752 65s
+epoch 46 batch 60/204 loss 4.5876 cand_frac 0.0293 L_kd 0.1435 L_s 0.0848 tversky 0.1022 96s
+epoch 46 batch 80/204 loss 4.5550 cand_frac 0.0023 L_kd 0.0808 L_s 0.0144 tversky 0.1990 126s
+epoch 46 batch 100/204 loss 4.8440 cand_frac 0.0079 L_kd 0.1856 L_s 0.1812 tversky 0.0705 157s
+epoch 46 batch 120/204 loss 3.7373 cand_frac 0.0021 L_kd 0.0719 L_s 0.0413 tversky 0.2170 188s
+epoch 46 batch 140/204 loss 3.7472 cand_frac 0.0010 L_kd 0.0709 L_s 0.0174 tversky 0.3139 218s
+epoch 46 batch 160/204 loss 3.6663 cand_frac 0.0034 L_kd 0.1138 L_s 0.0712 tversky 0.1409 249s
+epoch 46 batch 180/204 loss 5.0038 cand_frac 0.0046 L_kd 0.1075 L_s 0.2190 tversky 0.1604 279s
+epoch 46 batch 200/204 loss 3.9649 cand_frac 0.0070 L_kd 0.1178 L_s 0.0465 tversky 0.0621 310s
+{"epoch": 46, "train_loss": 4.195934557447247, "val_loss": 0.1472889055836607, "val_iou": 0.5295374033633958, "val_sample_miou": 0.5507713258143649, "val_prec": 0.787410240789706, "val_rec": 0.6255247962068428, "val_acc": 0.9776119820096276, "val_f1": 0.6531623705205593, "epoch_sec": 384.3, "peak_vram_gib": 5.06, "saved": ""}
+epoch 47 batch 0/204 loss 3.9819 cand_frac 0.0019 L_kd 0.1559 L_s 0.0231 tversky 0.1034 4s
+epoch 47 batch 20/204 loss 3.8915 cand_frac 0.0003 L_kd 0.0823 L_s 0.0222 tversky 0.0942 34s
+epoch 47 batch 40/204 loss 5.5406 cand_frac 0.0057 L_kd 0.1829 L_s 0.1882 tversky 0.3183 65s
+epoch 47 batch 60/204 loss 3.8743 cand_frac 0.0129 L_kd 0.1297 L_s 0.0558 tversky 0.1995 95s
+epoch 47 batch 80/204 loss 3.6825 cand_frac 0.0130 L_kd 0.1004 L_s 0.0275 tversky 0.1347 126s
+epoch 47 batch 100/204 loss 3.8428 cand_frac 0.0110 L_kd 0.0855 L_s 0.0165 tversky 0.0673 157s
+epoch 47 batch 120/204 loss 3.8272 cand_frac 0.0017 L_kd 0.0681 L_s 0.0055 tversky 0.1608 188s
+epoch 47 batch 140/204 loss 3.5979 cand_frac 0.0017 L_kd 0.0788 L_s 0.0131 tversky 0.1914 218s
+epoch 47 batch 160/204 loss 3.8339 cand_frac 0.0002 L_kd 0.0607 L_s 0.0068 tversky 0.2293 249s
+epoch 47 batch 180/204 loss 4.0177 cand_frac 0.0000 L_kd 0.0593 L_s 0.0040 tversky 0.2133 279s
+epoch 47 batch 200/204 loss 3.9910 cand_frac 0.0008 L_kd 0.0658 L_s 0.0028 tversky 0.0966 310s
+{"epoch": 47, "train_loss": 4.270280112530671, "val_loss": 0.14427996149276046, "val_iou": 0.5178491650995883, "val_sample_miou": 0.5323093997660385, "val_prec": 0.7746030762791634, "val_rec": 0.6176216924901713, "val_acc": 0.9751622284000571, "val_f1": 0.6392184433273294, "epoch_sec": 384.3, "peak_vram_gib": 5.06, "saved": ""}
+epoch 48 batch 0/204 loss 3.8090 cand_frac 0.0020 L_kd 0.0733 L_s 0.0146 tversky 0.0398 4s
+epoch 48 batch 20/204 loss 3.8041 cand_frac 0.0000 L_kd 0.0601 L_s 0.0016 tversky 0.2388 34s
+epoch 48 batch 40/204 loss 5.0015 cand_frac 0.0062 L_kd 0.0823 L_s 0.0258 tversky 0.1022 65s
+epoch 48 batch 60/204 loss 3.9875 cand_frac 0.0049 L_kd 0.1055 L_s 0.0293 tversky 0.4066 96s
+epoch 48 batch 80/204 loss 6.3957 cand_frac 0.0023 L_kd 0.1202 L_s 0.0126 tversky 0.2878 126s
+epoch 48 batch 100/204 loss 3.8375 cand_frac 0.0003 L_kd 0.0928 L_s 0.0132 tversky 0.1274 157s
+epoch 48 batch 120/204 loss 3.9961 cand_frac 0.0093 L_kd 0.0871 L_s 0.0409 tversky 0.0976 187s
+epoch 48 batch 140/204 loss 3.3031 cand_frac 0.0032 L_kd 0.0856 L_s 0.0141 tversky 0.1284 218s
+epoch 48 batch 160/204 loss 5.5758 cand_frac 0.0075 L_kd 0.1195 L_s 0.0788 tversky 0.0951 249s
+epoch 48 batch 180/204 loss 3.7572 cand_frac 0.0075 L_kd 0.1128 L_s 0.0403 tversky 0.1519 279s
+epoch 48 batch 200/204 loss 3.8852 cand_frac 0.0000 L_kd 0.0601 L_s 0.0124 tversky 0.3421 310s
+{"epoch": 48, "train_loss": 4.096236226313255, "val_loss": 0.13638389329240785, "val_iou": 0.5285206458277323, "val_sample_miou": 0.5419034629882875, "val_prec": 0.7907851446758617, "val_rec": 0.6151111165738918, "val_acc": 0.977366638454524, "val_f1": 0.6529490371996706, "epoch_sec": 384.6, "peak_vram_gib": 5.06, "saved": ""}
+epoch 49 batch 0/204 loss 4.1468 cand_frac 0.0064 L_kd 0.0922 L_s 0.0255 tversky 0.1016 4s
+epoch 49 batch 20/204 loss 4.0372 cand_frac 0.0014 L_kd 0.0938 L_s 0.0312 tversky 0.1318 34s
+epoch 49 batch 40/204 loss 3.6477 cand_frac 0.0001 L_kd 0.0597 L_s 0.0014 tversky 0.1114 65s
+epoch 49 batch 60/204 loss 4.3084 cand_frac 0.0069 L_kd 0.1241 L_s 0.0760 tversky 0.0818 95s
+epoch 49 batch 80/204 loss 3.8955 cand_frac 0.0027 L_kd 0.1828 L_s 0.0265 tversky 0.1095 126s
+epoch 49 batch 100/204 loss 5.0553 cand_frac 0.0100 L_kd 0.1261 L_s 0.0642 tversky 0.3213 157s
+epoch 49 batch 120/204 loss 4.9364 cand_frac 0.0015 L_kd 0.0772 L_s 0.0286 tversky 0.2332 187s
+epoch 49 batch 140/204 loss 4.2793 cand_frac 0.0228 L_kd 0.1237 L_s 0.0612 tversky 0.0950 218s
+epoch 49 batch 160/204 loss 3.1004 cand_frac 0.0003 L_kd 0.0650 L_s 0.0071 tversky 0.0968 249s
+epoch 49 batch 180/204 loss 4.2019 cand_frac 0.0005 L_kd 0.0647 L_s 0.0064 tversky 0.2826 279s
+epoch 49 batch 200/204 loss 3.5724 cand_frac 0.0012 L_kd 0.1093 L_s 0.0408 tversky 0.0637 310s
+{"epoch": 49, "train_loss": 4.058984499059472, "val_loss": 0.13761971947811122, "val_iou": 0.5588539681312713, "val_sample_miou": 0.572022321302996, "val_prec": 0.7301928780295632, "val_rec": 0.7159662368622693, "val_acc": 0.9712991931221702, "val_f1": 0.6852563775398515, "epoch_sec": 384.2, "peak_vram_gib": 5.06, "saved": ""}
+{"best_val_loss": 0.10859423209860158, "best_val_iou": 0.5757984261621129, "train_hours": 5.349, "finished": "2026-12-13T06:35:09"}
+
+===== 2026-12-13 06:35:11 EXIT 0

@@ -145,3 +145,9 @@ A0 s42 → A2 s42 → A3 s42 → A4b s42 → (A4a s42 nếu chạy) → A0 s7, A
 **Quy tắc dừng (chỉ vì thời gian).** Nếu một seed chạy quá 24 giờ, dừng các seed A5 còn lại. Không dừng hay chạy tiếp dựa trên giá trị valid.
 
 **Bộ test Việt Nam (bổ sung B11).** Mask đã khóa (SHA-256 bảng danh sách 45d5573cbbda67f1104e58672fe58d498b0910544d94739f000badc9ae2b6502), 40 ảnh, 10 chuỗi, 5 ảnh không có polygon. Chỉ số chính: IoU khói trung bình trên 35 ảnh có khói. Chỉ số phụ: IoU trên cả 40 ảnh theo quy ước Eq. 1 của [1] (ảnh trống và dự đoán rỗng thì IoU = 1), và tỉ lệ pixel dương tính trên 5 ảnh trống. Bootstrap theo chuỗi (10 cụm). So A4b với A0 (và A5 nếu đủ 3 seed, gắn nhãn thăm dò); chỉ mô tả, không dùng để chọn gì.
+
+### Sửa đổi 12/12/2026 (tối, bổ sung, trước khi chạy bất kỳ mô hình nào trên bộ Việt Nam)
+- Script chấm: `research_extension/kd/kd_vn_eval.py` (kiểm thử `test_kd_vn_eval.py`). Chạy một lần, cần file `reports/kd/APPROVE_TEST_EVAL`, và từ chối chạy nếu băm SHA-256 của bảng danh sách mask hoặc của bất kỳ mask nào khác giá trị đã khóa.
+- Tiền xử lý giống pipeline test của [1]: ảnh RGB được đổi kích thước về 1080×1920, chuẩn hóa ImageNet; xác suất của đầu ra chính được đổi kích thước về kích thước gốc của khung hình (640×640) rồi lấy ngưỡng 0,5. Ảnh vuông bị kéo giãn sang 16:9 đúng như mô hình triển khai sẽ thấy; ghi là hạn chế.
+- Đính chính quy ước chỉ số phụ: theo đúng code của [1], ảnh có mask rỗng được tính IoU = 1 bất kể dự đoán; dương tính giả trên 5 ảnh trống được đo riêng bằng tỉ lệ pixel dự đoán là khói.
+- Bootstrap theo chuỗi chạy trên các khung có khói: 35 khung thuộc 9 chuỗi (chuỗi smoke_65 không còn khung có khói), không phải 10 cụm như ghi ở trên.

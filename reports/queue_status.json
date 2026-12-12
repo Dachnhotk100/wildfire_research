@@ -309,7 +309,8 @@
   "[2026-12-09 03:52:27] queue finished",
   "[2026-12-12 19:46:57] queue runner started (pid 17604), 49 jobs",
   "[2026-12-12 19:46:57] train_A5_s42: start attempt 0 (resume)",
-  "[2026-12-13 01:13:24] train_A5_s42: training finished OK"
+  "[2026-12-13 01:13:24] train_A5_s42: training finished OK",
+  "[2026-12-13 01:14:08] train_A5_s7: start attempt 0 (resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -695,15 +696,18 @@
   "train_A5_s42": {
    "status": "trained",
    "attempts": 0
+  },
+  "train_A5_s7": {
+   "status": "running",
+   "attempts": 0
   }
  },
  "runner_pid": 17604,
- "updated": "2026-12-13 01:13:24",
+ "updated": "2026-12-13 01:14:08",
  "pending": [
-  "train_A5_s42",
   "train_A5_s7",
   "train_A5_s2026",
   "kd_val_report_a5"
  ],
- "current_exp": null
+ "current_exp": "A5_mb4_P_pidnet_s_seed7"
 }

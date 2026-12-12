@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--max-vram-gb", default="6")
     ap.add_argument("--kd-lambda", default="20", help="weight of L_KD (pre-registered, B7)")
     ap.add_argument("--with-a4a", action="store_true")
+    ap.add_argument("--with-a5", action="store_true",
+                    help="exploratory arm A5 = A4b + BRRC Tversky (rc-lambda 5), seeds 42, 7, 2026 (amendment 12/12)")
     a = ap.parse_args()
     root = ROOT.as_posix()
     q = json.loads(QUEUE.read_text(encoding="utf-8-sig"))
@@ -96,9 +98,11 @@ def main():
             "A3": kd + ["--kd-box", "1", "--kd-region", "none"],
             "A4b": kd + ["--kd-box", "1", "--kd-region", "adjacency"],
             "A4a": kd + ["--kd-box", "1", "--kd-region", "stability",
-                         "--kd-flip-maps-dir", f"{root}/data/teacher_maps/fosp_oof_K{a.k}_flip"]}
+                         "--kd-flip-maps-dir", f"{root}/data/teacher_maps/fosp_oof_K{a.k}_flip"],
+            "A5": kd + ["--kd-box", "1", "--kd-region", "adjacency", "--rc-lambda", "5"]}
     order = [("A0", 42), ("A2", 42), ("A3", 42), ("A4b", 42)] + ([("A4a", 42)] if a.with_a4a else []) + \
-            [("A0", 7), ("A0", 2026), ("A4b", 7), ("A4b", 2026)]
+            [("A0", 7), ("A0", 2026), ("A4b", 7), ("A4b", 2026)] + \
+            ([("A5", 42), ("A5", 7), ("A5", 2026)] if a.with_a5 else [])
     rep = "research_extension/kd/kd_val_report.py"
     for arm, s in order:
         jobs.append(student(arm, s, arms[arm]))
@@ -107,6 +111,10 @@ def main():
             jobs.append(script("kd_val_report_s42", [rep, "--out", "reports/kd/val_report_s42.json", "--allow-partial",
                                                      "--done-file", "reports/kd/val_report_s42.done.json"],
                                "reports/kd/val_report_s42.done.json", env="wfseg"))
+    if a.with_a5:   # exploratory arm A5: its own valid report (the A0/A4b report above is already done)
+        jobs.append(script("kd_val_report_a5", [rep, "--out", "reports/kd/val_report_a5.json", "--allow-partial",
+                                                "--done-file", "reports/kd/val_report_a5.done.json"],
+                           "reports/kd/val_report_a5.done.json", env="wfseg"))
     jobs += [
         script("kd_val_report_all", [rep, "--out", "reports/kd/val_report_all.json", "--allow-partial",
                                      "--done-file", "reports/kd/val_report_all.done.json"],

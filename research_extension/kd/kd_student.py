@@ -22,6 +22,11 @@ Region rule (arms A4*), per pixel, T = [p_T > 0.5], S = SAM label, inB = inside 
   condition = "stability"  (A4a): |p_T - p_T_flip| < `stab_delta` and both on the same side of 0.5, where
                 p_T_flip is the teacher map of the horizontally flipped image, flipped back (extra channel)
 With lambda_KD = 0 and region = "none" the loss and its gradients equal the upstream FullModel (unit-tested).
+
+Arm A5 (amendment 12/12/2026, exploratory): A4b + the BRRC soft-Tversky term of Stage 2
+    L += rc_lambda * mean_i [1 - (TP+1)/(TP + alpha*FP + beta*FN + 1)]     (main head, SAM labels)
+where the sums skip the A4b candidate pixels (main-BCE weight 0), so the Tversky term never penalises the
+SAM-missed smoke the teacher adds. rc_lambda = 0 (default) leaves every earlier arm unchanged (unit-tested).
 """
 import torch
 import torch.nn.functional as F
@@ -39,6 +44,17 @@ except ImportError:  # unit tests without the upstream repo
             return (p & t).sum().float() / (p | t).sum().clamp(min=1).float()
 
 REGIONS = ("none", "adjacency", "stability")
+
+
+def soft_tversky(prob, labels, alpha=0.3, beta=0.7, weight=None):
+    """Soft Tversky loss per image, averaged; pixels with weight 0 are left out of TP/FP/FN.
+    With weight=None it equals research_extension/methods/brrc.py::soft_tversky."""
+    p, y = prob.flatten(1), labels.flatten(1)
+    w = torch.ones_like(p) if weight is None else weight.flatten(1)
+    tp = (w * p * y).sum(1)
+    fp = (w * p * (1 - y)).sum(1)
+    fn = (w * (1 - p) * y).sum(1)
+    return (1 - (tp + 1) / (tp + alpha * fp + beta * fn + 1)).mean()
 
 
 def logit(p):
@@ -98,9 +114,11 @@ def region_weights(sam, p_t, box, region, p_t_flip=None, thr=0.5, adj_iters=64, 
 
 class KDFullModel(FullModel):
     def __init__(self, model, sem_loss, bd_loss, kd_lambda=0.0, kd_tau=2.0, kd_eps=1e-4, kd_box=True,
-                 kd_region="none", adj_iters=64, adj_empty_frac=0.01, stab_delta=0.1):
+                 kd_region="none", adj_iters=64, adj_empty_frac=0.01, stab_delta=0.1,
+                 rc_lambda=0.0, rc_alpha=0.3, rc_beta=0.7):
         super().__init__(model, sem_loss, bd_loss)
         assert kd_region in REGIONS, kd_region
+        self.rc = dict(lam=rc_lambda, alpha=rc_alpha, beta=rc_beta)
         self.kd = dict(lam=kd_lambda, tau=kd_tau, eps=kd_eps, box=kd_box, region=kd_region,
                        adj_iters=adj_iters, adj_empty_frac=adj_empty_frac, stab_delta=stab_delta)
         self.last_terms = {}
@@ -149,4 +167,8 @@ class KDFullModel(FullModel):
             loss = loss + self.kd["lam"] * l_kd
             self.last_terms["L_kd"] = float(l_kd.detach())
             self.last_terms["L_s"] = float(loss_s.detach())
+        if self.training and self.rc["lam"] > 0:                    # arm A5: + BRRC Tversky (candidates skipped)
+            l_t = soft_tversky(torch.sigmoid(outputs[1]), labels, self.rc["alpha"], self.rc["beta"], bce_w)
+            loss = loss + self.rc["lam"] * l_t
+            self.last_terms["tversky"] = float(l_t.detach())
         return torch.unsqueeze(loss, 0), outputs[:-1], acc, [loss_s, loss_b]

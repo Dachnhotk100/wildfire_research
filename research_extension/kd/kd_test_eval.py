@@ -8,6 +8,9 @@ Rules (fixed in docs/kd_ab/05_PREREG_KD.md before any test number was seen):
   * A4b - A0: paired bootstrap 95 % CI (10 000 image resamples, seed 0) + two-sided Wilcoxon signed-rank, alpha 0.05;
     video-cluster bootstrap CI added as robustness (Boreal test frames share videos with train);
   * descriptive only: AIFM / BFF and smoke size (<1 %, 1-10 %, >10 %).
+  * EXPLORATORY (amendment 12/12/2026): arm A5 (A4b + Tversky) is scored in the same single run if and only if all
+    3 of its checkpoints exist; A5 - A0 and A5 - A4b use the same statistics, are labelled exploratory and do not
+    change the confirmatory A4b - A0 result. A5 missing -> the run is exactly the original one.
 Runs ONCE: refuses if the result file exists. Per-image values stay in memory; only aggregates are written.
 """
 import json
@@ -30,7 +33,8 @@ from kd_common import group_of, source_of, stem_of  # noqa: E402
 from kd_stats import cluster_bootstrap_ci, paired_bootstrap_ci, size_bucket, wilcoxon_signed_rank  # noqa: E402
 
 SEEDS = (42, 7, 2026)
-ARMS = ("A0", "A4b")
+CONFIRMATORY = ("A0", "A4b")
+EXPLORATORY = ("A5",)   # scored only when all 3 seeds exist (rule fixed before the test run)
 METRICS = ("iou", "precision", "recall")
 OUT = ROOT / "reports" / "test_results" / "kd_A4b_vs_A0.json"
 APPROVE = ROOT / "reports" / "kd" / "APPROVE_TEST_EVAL"
@@ -50,11 +54,13 @@ def main():
         sys.exit(f"already evaluated: {OUT} (the test set is scored once)")
     if not APPROVE.exists():
         sys.exit(f"not approved: create {APPROVE} yourself after reading the valid report")
+    ARMS = CONFIRMATORY + tuple(a for a in EXPLORATORY if all(ckpt(a, s).exists() for s in SEEDS))
     missing = [str(ckpt(a, s)) for a in ARMS for s in SEEDS if not ckpt(a, s).exists()]
     if missing:
         sys.exit("missing checkpoints:\n" + "\n".join(missing))
     lock = {"checkpoints": {f"{a}_s{s}": sha256_file(ckpt(a, s)) for a in ARMS for s in SEEDS},
-            "code": {p.name: sha256_file(p) for p in CODE}, "approval": APPROVE.read_text(encoding="utf-8").strip()}
+            "code": {p.name: sha256_file(p) for p in CODE}, "approval": APPROVE.read_text(encoding="utf-8").strip(),
+            "arms_scored": list(ARMS)}
     data_dir = str((ROOT / "data" / "protocol_P").resolve())
     chdir_repo()
     ds, _ = make_dataset(data_dir, "test", manual_masks=True)
@@ -85,11 +91,17 @@ def main():
     res = {"lock": lock, "project_commit": git_commit(ROOT), "evaluated": time.strftime("%Y-%m-%dT%H:%M:%S"),
            "n_images": len(ds), "threshold": 0.5, "per_seed_means": per_seed,
            "arm_means": {a: {k: float(mean[a][k].mean()) for k in METRICS} for a in ARMS},
-           "A4b_minus_A0": {}, "descriptive": {}}
-    for k in METRICS:
-        x, y = mean["A4b"][k], mean["A0"][k]
-        res["A4b_minus_A0"][k] = {"paired_bootstrap": paired_bootstrap_ci(x, y), "wilcoxon": wilcoxon_signed_rank(x, y),
-                                  "video_cluster_bootstrap": cluster_bootstrap_ci(x, y, groups)}
+           "A4b_minus_A0": {}, "exploratory": {}, "descriptive": {}}
+
+    def contrast(a, b):
+        return {k: {"paired_bootstrap": paired_bootstrap_ci(mean[a][k], mean[b][k]),
+                    "wilcoxon": wilcoxon_signed_rank(mean[a][k], mean[b][k]),
+                    "video_cluster_bootstrap": cluster_bootstrap_ci(mean[a][k], mean[b][k], groups)} for k in METRICS}
+    res["A4b_minus_A0"] = contrast("A4b", "A0")
+    if "A5" in ARMS:
+        res["exploratory"] = {"note": "arm A5 added 12/12/2026 after the valid results; not confirmatory, "
+                                      "no multiplicity correction", "A5_minus_A0": contrast("A5", "A0"),
+                              "A5_minus_A4b": contrast("A5", "A4b")}
     for name, keyf in (("source", lambda i: source_of(stems[i])), ("size", lambda i: size_bucket(gts[i]))):
         g = {}
         for i in range(len(ds)):

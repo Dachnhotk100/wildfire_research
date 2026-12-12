@@ -132,3 +132,16 @@ A0 s42 → A2 s42 → A3 s42 → A4b s42 → (A4a s42 nếu chạy) → A0 s7, A
 - Báo cáo valid (`research_extension/kd/kd_val_report.py`): chỉ mô tả; nhãn valid là nhãn SAM nên phần khói SAM bỏ sót bị tính là dương tính giả, tức valid đánh giá thấp đúng thứ KD muốn thêm vào. Không dùng valid để kết luận A4 tốt hơn A0.
 - Chấm test (`research_extension/kd/kd_test_eval.py`): chạy một lần, chỉ khi người thực hiện tự tạo file `reports/kd/APPROVE_TEST_EVAL` sau khi đọc báo cáo valid; không xếp vào hàng đợi tự động.
 - Đo tốc độ (`research_extension/kd/bench_speed.py`) trên GPU máy bàn, ghi rõ là cận trên, không phải số đo trên thiết bị biên.
+
+### Sửa đổi 12/12/2026 (tối, trước khi train A5 và trước khi có bất kỳ số liệu test nào của student)
+**Bối cảnh, ghi trung thực.** Nhánh A5 được đề xuất **sau khi** đã xem báo cáo valid của A0/A4b (`reports/kd/val_report_all`) và kết quả test của giai đoạn 2 (BRRC). Lý do: trên valid, A4b tăng recall (+0,0094) còn BRRC trên test tăng precision (+0,071), nên hai cơ chế có thể bù nhau. Vì vậy A5 là **phân tích thăm dò**; phép so chính duy nhất của B10 (A4b với A0) không đổi.
+
+**Định nghĩa A5.** A4b cộng số hạng soft-Tversky của BRRC E2b: λ_T = 5, α = 0,3, β = 0,7 (giữ nguyên giá trị của giai đoạn 2, không chọn lại), tính trên đầu ra chính với nhãn SAM, **bỏ qua các pixel ứng viên của A4b** (trọng số BCE chính bằng 0) để số hạng này không phạt phần khói SAM bỏ sót mà giáo viên thêm vào. Mọi thiết lập khác giống hệt A4b: λ_KD = 20, τ = 2, luật vùng adjacency, micro-batch 4, giới hạn 7 GB, 50 epoch, checkpoint `<exp>_miou.pt`. Seed 42, 7, 2026. Code: `research_extension/kd/kd_student.py` (tham số `rc_lambda`, hàm `soft_tversky`), `add_kd_jobs.py --with-a5`; ba kiểm thử mới trong `test_kd_student.py` (λ_T = 0 giữ nguyên loss cũ; khớp công thức BRRC; pixel trọng số 0 không ảnh hưởng).
+
+**Không được làm.** Không chạy biến thể A5 nào khác, không đổi λ_T, α, β, không chọn seed.
+
+**Quy tắc chấm test (cố định từ bây giờ).** A5 được chấm trên 80 ảnh test **khi và chỉ khi** đủ 3 checkpoint, trong cùng một lần chạy `kd_test_eval.py` với A0 và A4b, bất kể kết quả valid của A5. Báo cáo A5 − A0 và A5 − A4b bằng cùng thống kê của B10 (bootstrap ghép cặp theo ảnh, bootstrap theo cụm video, Wilcoxon), gắn nhãn "thăm dò", không hiệu chỉnh đa so sánh. Nếu không đủ 3 seed trước 16/12/2026 thì A5 không được chấm test và được báo cáo là chưa hoàn thành; không chấm một phần.
+
+**Quy tắc dừng (chỉ vì thời gian).** Nếu một seed chạy quá 24 giờ, dừng các seed A5 còn lại. Không dừng hay chạy tiếp dựa trên giá trị valid.
+
+**Bộ test Việt Nam (bổ sung B11).** Mask đã khóa (SHA-256 bảng danh sách 45d5573cbbda67f1104e58672fe58d498b0910544d94739f000badc9ae2b6502), 40 ảnh, 10 chuỗi, 5 ảnh không có polygon. Chỉ số chính: IoU khói trung bình trên 35 ảnh có khói. Chỉ số phụ: IoU trên cả 40 ảnh theo quy ước Eq. 1 của [1] (ảnh trống và dự đoán rỗng thì IoU = 1), và tỉ lệ pixel dương tính trên 5 ảnh trống. Bootstrap theo chuỗi (10 cụm). So A4b với A0 (và A5 nếu đủ 3 seed, gắn nhãn thăm dò); chỉ mô tả, không dùng để chọn gì.

@@ -125,19 +125,23 @@ def build_model(a):
         model.load_state_dict(sd, strict=False)
         print(f"ImageNet init: loaded {len(sd)} / {len(own)} tensors from {init}", flush=True)
     sem = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([a.pos_weight]).view(1, 1, 1))
+    if getattr(a, "kd_maps_dir", ""):                                    # KD students (docs/kd_ab/05_PREREG_KD.md B7-B9)
+        # checked BEFORE the BRRC branch: --rc-lambda with KD = arm A5 (A4b + Tversky, amendment 12/12/2026)
+        if getattr(a, "br_rho", 0) > 0:
+            raise SystemExit("--br-rho is not supported together with KD (arm A5 uses --rc-lambda only)")
+        import sys as _sys
+        _sys.path.insert(0, str(ROOT / "research_extension" / "kd"))
+        from kd_student import KDFullModel
+        return KDFullModel(model, sem, BondaryLoss(), kd_lambda=a.kd_lambda, kd_tau=a.kd_tau, kd_box=bool(a.kd_box),
+                           kd_region=a.kd_region, adj_iters=a.kd_adj_iters, adj_empty_frac=a.kd_adj_empty,
+                           stab_delta=a.kd_stab_delta,
+                           rc_lambda=getattr(a, "rc_lambda", 0.0), rc_alpha=a.rc_alpha, rc_beta=a.rc_beta)
     if getattr(a, "br_rho", 0) > 0 or getattr(a, "rc_lambda", 0) > 0:   # BRRC (Stage 2; pre-registered design)
         import sys as _sys
         _sys.path.insert(0, str(ROOT / "research_extension" / "methods"))
         from brrc import BRRCFullModel
         return BRRCFullModel(model, sem, BondaryLoss(), br_rho=a.br_rho, br_rmin=a.br_rmin, br_rmax=a.br_rmax,
                              br_wmin=a.br_wmin, rc_lambda=a.rc_lambda, rc_alpha=a.rc_alpha, rc_beta=a.rc_beta)
-    if getattr(a, "kd_maps_dir", ""):                                    # KD students (docs/kd_ab/05_PREREG_KD.md B7-B9)
-        import sys as _sys
-        _sys.path.insert(0, str(ROOT / "research_extension" / "kd"))
-        from kd_student import KDFullModel
-        return KDFullModel(model, sem, BondaryLoss(), kd_lambda=a.kd_lambda, kd_tau=a.kd_tau, kd_box=bool(a.kd_box),
-                           kd_region=a.kd_region, adj_iters=a.kd_adj_iters, adj_empty_frac=a.kd_adj_empty,
-                           stab_delta=a.kd_stab_delta)
     return FullModel(model, sem, BondaryLoss())
 
 

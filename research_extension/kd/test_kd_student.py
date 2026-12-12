@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from kd_student import KDFullModel, geodesic_reach, kd_target, region_weights  # noqa: E402
+from kd_student import KDFullModel, geodesic_reach, kd_target, region_weights, soft_tversky  # noqa: E402
 
 
 class TinyNet(torch.nn.Module):
@@ -117,6 +117,43 @@ def test_kd_term_runs_and_is_finite():
         loss.sum().backward()
         assert torch.isfinite(loss).all() and "L_kd" in fm.last_terms
         assert all(torch.isfinite(p.grad).all() for p in fm.parameters())
+
+
+def test_a5_tversky_zero_lambda_unchanged():
+    """rc_lambda = 0 (every arm before A5) gives exactly the old loss."""
+    x, y, bd, p_t, box = batch()
+    fm = make(region="adjacency", lam=20.0)
+    l_old, _, _, _ = fm(x, y, bd, kd=dict(p_t=p_t, box=box))
+    fm.rc["lam"] = 0.0
+    l_new, _, _, _ = fm(x, y, bd, kd=dict(p_t=p_t, box=box))
+    assert torch.equal(l_old, l_new) and "tversky" not in fm.last_terms
+
+
+def test_a5_tversky_matches_brrc_and_skips_candidates():
+    torch.manual_seed(3)
+    prob, lab = torch.rand(2, 1, 8, 8), (torch.rand(2, 1, 8, 8) > 0.6).float()
+    a, b = 0.3, 0.7
+    pp, yy = prob.flatten(1), lab.flatten(1)                  # brrc.soft_tversky written out
+    tp, fp, fn = (pp * yy).sum(1), (pp * (1 - yy)).sum(1), ((1 - pp) * yy).sum(1)
+    ref = (1 - (tp + 1) / (tp + a * fp + b * fn + 1)).mean()
+    assert torch.allclose(soft_tversky(prob, lab, a, b), ref)
+    w = torch.ones_like(prob)
+    w[:, :, :4] = 0                                            # zero-weight pixels change nothing when altered
+    p2 = prob.clone()
+    p2[:, :, :4] = 1 - p2[:, :, :4]
+    assert torch.allclose(soft_tversky(prob, lab, a, b, w), soft_tversky(p2, lab, a, b, w))
+
+
+def test_a5_loss_runs_and_is_finite():
+    x, y, bd, p_t, box = batch()
+    torch.manual_seed(0)
+    sem = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor([2.5]).view(1, 1, 1))
+    fm = KDFullModel(TinyNet(), sem, torch.nn.BCEWithLogitsLoss(), kd_lambda=20.0, kd_region="adjacency",
+                     rc_lambda=5.0).train()
+    loss, _, _, _ = fm(x, y, bd, kd=dict(p_t=p_t, box=box))
+    loss.sum().backward()
+    assert torch.isfinite(loss).all() and "tversky" in fm.last_terms and "L_kd" in fm.last_terms
+    assert all(torch.isfinite(q.grad).all() for q in fm.parameters())
 
 
 def test_geodesic_limit():

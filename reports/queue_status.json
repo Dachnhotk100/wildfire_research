@@ -318,7 +318,8 @@
   "[2026-12-13 12:00:56] queue finished",
   "[2026-12-13 18:55:32] queue runner started (pid 18552), 53 jobs",
   "[2026-12-13 18:55:32] train_AT_s42: start attempt 0 (resume)",
-  "[2026-12-13 23:36:23] train_AT_s42: training finished OK"
+  "[2026-12-13 23:36:23] train_AT_s42: training finished OK",
+  "[2026-12-13 23:36:50] train_AT_s7: start attempt 0 (resume)"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -720,15 +721,18 @@
   "train_AT_s42": {
    "status": "trained",
    "attempts": 0
+  },
+  "train_AT_s7": {
+   "status": "running",
+   "attempts": 0
   }
  },
  "runner_pid": 18552,
- "updated": "2026-12-13 23:36:23",
+ "updated": "2026-12-13 23:36:50",
  "pending": [
-  "train_AT_s42",
   "train_AT_s7",
   "train_AT_s2026",
   "kd_val_report_at"
  ],
- "current_exp": null
+ "current_exp": "AT_mb4_P_pidnet_s_seed7"
 }

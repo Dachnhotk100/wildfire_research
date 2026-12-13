@@ -11,6 +11,8 @@ Rules (fixed in docs/kd_ab/05_PREREG_KD.md before any test number was seen):
   * EXPLORATORY (amendment 12/12/2026): arm A5 (A4b + Tversky) is scored in the same single run if and only if all
     3 of its checkpoints exist; A5 - A0 and A5 - A4b use the same statistics, are labelled exploratory and do not
     change the confirmatory A4b - A0 result. A5 missing -> the run is exactly the original one.
+  * EXPLORATORY control (amendment 13/12/2026): arm AT (A0 + the same Tversky term, no KD) follows the same rule
+    (all 3 checkpoints or not scored); contrasts AT - A0 and A5 - AT, labelled exploratory.
 Runs ONCE: refuses if the result file exists. Per-image values stay in memory; only aggregates are written.
 """
 import json
@@ -34,7 +36,7 @@ from kd_stats import cluster_bootstrap_ci, paired_bootstrap_ci, size_bucket, wil
 
 SEEDS = (42, 7, 2026)
 CONFIRMATORY = ("A0", "A4b")
-EXPLORATORY = ("A5",)   # scored only when all 3 seeds exist (rule fixed before the test run)
+EXPLORATORY = ("A5", "AT")   # each scored only when all 3 of its seeds exist (rule fixed before the test run)
 METRICS = ("iou", "precision", "recall")
 OUT = ROOT / "reports" / "test_results" / "kd_A4b_vs_A0.json"
 APPROVE = ROOT / "reports" / "kd" / "APPROVE_TEST_EVAL"
@@ -98,10 +100,15 @@ def main():
                     "wilcoxon": wilcoxon_signed_rank(mean[a][k], mean[b][k]),
                     "video_cluster_bootstrap": cluster_bootstrap_ci(mean[a][k], mean[b][k], groups)} for k in METRICS}
     res["A4b_minus_A0"] = contrast("A4b", "A0")
+    if "A5" in ARMS or "AT" in ARMS:
+        res["exploratory"] = {"note": "arm A5 (A4b + Tversky) added 12/12/2026 and control AT (A0 + Tversky) added "
+                                      "13/12/2026, both after valid results; not confirmatory, no multiplicity correction"}
     if "A5" in ARMS:
-        res["exploratory"] = {"note": "arm A5 added 12/12/2026 after the valid results; not confirmatory, "
-                                      "no multiplicity correction", "A5_minus_A0": contrast("A5", "A0"),
-                              "A5_minus_A4b": contrast("A5", "A4b")}
+        res["exploratory"].update(A5_minus_A0=contrast("A5", "A0"), A5_minus_A4b=contrast("A5", "A4b"))
+    if "AT" in ARMS:
+        res["exploratory"]["AT_minus_A0"] = contrast("AT", "A0")
+        if "A5" in ARMS:
+            res["exploratory"]["A5_minus_AT"] = contrast("A5", "AT")
     for name, keyf in (("source", lambda i: source_of(stems[i])), ("size", lambda i: size_bucket(gts[i]))):
         g = {}
         for i in range(len(ds)):

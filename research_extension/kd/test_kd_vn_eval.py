@@ -66,6 +66,14 @@ def test_summarise_without_a5():
     assert set(r["contrasts"]) == {"A4b-A0"}
 
 
+def test_summarise_with_at():
+    stems, gts, per_arm = _fake()
+    per_arm["AT"] = per_arm["A4b"]
+    r = summarise(per_arm, stems, gts)
+    assert set(r["contrasts"]) == {"A4b-A0", "A5-A0", "A5-A4b", "AT-A0", "A5-AT"}
+    assert r["contrasts"]["AT-A0"]["kind"] == "exploratory"
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

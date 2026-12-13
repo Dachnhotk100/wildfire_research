@@ -34,7 +34,7 @@ sys.path.insert(0, str(ROOT / "research_extension" / "eval"))
 from kd_common import group_of, source_of, stem_of  # noqa: E402
 from kd_stats import cluster_bootstrap_ci, paired_bootstrap_ci, size_bucket, wilcoxon_signed_rank  # noqa: E402
 
-ARMS = ("A0", "A2", "A3", "A4b", "A4a", "A5")   # A5 = A4b + Tversky (exploratory, amendment 12/12/2026)
+ARMS = ("A0", "A2", "A3", "A4b", "A4a", "A5", "AT")   # A5 = A4b + Tversky (exploratory, 12/12); AT = A0 + Tversky (13/12)
 SEEDS = (42, 7, 2026)
 METRICS = ("iou", "precision", "recall", "f1")
 
@@ -153,7 +153,7 @@ def main():
            "caveat": "valid ground truth = SAM pseudo-labels; smoke missed by SAM counts as false positive. "
                      "Descriptive only (prereg B10); the confirmatory A4 vs A0 test is on the locked test set.",
            "best_val_iou_training_log": {}, "per_run": {}, "seed42_vs_A0": {}, "A4b_vs_A0_3seed": None,
-           "A5_vs_A0_3seed": None, "A5_vs_A4b_3seed": None}
+           "A5_vs_A0_3seed": None, "A5_vs_A4b_3seed": None, "AT_vs_A0_3seed": None, "A5_vs_AT_3seed": None}
     for (arm, seed), rows in runs.items():
         exp = exp_name(arm, seed)
         s = json.loads((ROOT / "experiments" / exp / "summary.json").read_text(encoding="utf-8"))
@@ -173,6 +173,13 @@ def main():
         a0 = seed_mean([runs[("A0", s)] for s in SEEDS])
         rep["A5_vs_A0_3seed"] = {"A5": breakdown(a5), "A5-A0": compare(a5, a0, with_wilcoxon=True)}
         rep["A5_vs_A4b_3seed"] = {"A5-A4b": compare(a5, a4, with_wilcoxon=True)}
+    if all((arm, s) in runs for arm in ("A0", "AT") for s in SEEDS):   # exploratory control AT (amendment 13/12)
+        at = seed_mean([runs[("AT", s)] for s in SEEDS])
+        a0 = seed_mean([runs[("A0", s)] for s in SEEDS])
+        rep["AT_vs_A0_3seed"] = {"AT": breakdown(at), "AT-A0": compare(at, a0, with_wilcoxon=True)}
+        if all(("A5", s) in runs for s in SEEDS):
+            a5 = seed_mean([runs[("A5", s)] for s in SEEDS])
+            rep["A5_vs_AT_3seed"] = {"A5-AT": compare(a5, at, with_wilcoxon=True)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8")
     out_path.with_suffix(".md").write_text(to_markdown(rep), encoding="utf-8")
@@ -200,7 +207,9 @@ def to_markdown(rep):
                      f"[{cb['ci95'][0]:+.4f}, {cb['ci95'][1]:+.4f}] |")
     blocks = [("A4b_vs_A0_3seed", "A4b-A0", "A4b vs A0"),
               ("A5_vs_A0_3seed", "A5-A0", "A5 vs A0 (exploratory)"),
-              ("A5_vs_A4b_3seed", "A5-A4b", "A5 vs A4b (exploratory)")]
+              ("A5_vs_A4b_3seed", "A5-A4b", "A5 vs A4b (exploratory)"),
+              ("AT_vs_A0_3seed", "AT-A0", "AT vs A0 (exploratory control: Tversky only)"),
+              ("A5_vs_AT_3seed", "A5-AT", "A5 vs AT (exploratory: what KD adds on top of Tversky)")]
     for key, diff, title in blocks:
         if not rep.get(key):
             continue

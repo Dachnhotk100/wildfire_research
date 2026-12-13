@@ -43,6 +43,9 @@ def main():
     ap.add_argument("--with-a4a", action="store_true")
     ap.add_argument("--with-a5", action="store_true",
                     help="exploratory arm A5 = A4b + BRRC Tversky (rc-lambda 5), seeds 42, 7, 2026 (amendment 12/12)")
+    ap.add_argument("--with-at", action="store_true",
+                    help="exploratory control AT = A0 + the same Tversky term (rc-lambda 5), no KD, seeds 42, 7, 2026 "
+                         "(amendment 13/12): separates the KD part of A5 from its Tversky part")
     a = ap.parse_args()
     root = ROOT.as_posix()
     q = json.loads(QUEUE.read_text(encoding="utf-8-sig"))
@@ -99,10 +102,12 @@ def main():
             "A4b": kd + ["--kd-box", "1", "--kd-region", "adjacency"],
             "A4a": kd + ["--kd-box", "1", "--kd-region", "stability",
                          "--kd-flip-maps-dir", f"{root}/data/teacher_maps/fosp_oof_K{a.k}_flip"],
-            "A5": kd + ["--kd-box", "1", "--kd-region", "adjacency", "--rc-lambda", "5"]}
+            "A5": kd + ["--kd-box", "1", "--kd-region", "adjacency", "--rc-lambda", "5"],
+            "AT": ["--rc-lambda", "5"]}   # BRRC branch of train_repro with br_rho = 0: Tversky only, no KD
     order = [("A0", 42), ("A2", 42), ("A3", 42), ("A4b", 42)] + ([("A4a", 42)] if a.with_a4a else []) + \
             [("A0", 7), ("A0", 2026), ("A4b", 7), ("A4b", 2026)] + \
-            ([("A5", 42), ("A5", 7), ("A5", 2026)] if a.with_a5 else [])
+            ([("A5", 42), ("A5", 7), ("A5", 2026)] if a.with_a5 else []) + \
+            ([("AT", 42), ("AT", 7), ("AT", 2026)] if a.with_at else [])
     rep = "research_extension/kd/kd_val_report.py"
     for arm, s in order:
         jobs.append(student(arm, s, arms[arm]))
@@ -115,6 +120,10 @@ def main():
         jobs.append(script("kd_val_report_a5", [rep, "--out", "reports/kd/val_report_a5.json", "--allow-partial",
                                                 "--done-file", "reports/kd/val_report_a5.done.json"],
                            "reports/kd/val_report_a5.done.json", env="wfseg"))
+    if a.with_at:   # exploratory control AT: its own valid report
+        jobs.append(script("kd_val_report_at", [rep, "--out", "reports/kd/val_report_at.json", "--allow-partial",
+                                                "--done-file", "reports/kd/val_report_at.done.json"],
+                           "reports/kd/val_report_at.done.json", env="wfseg"))
     jobs += [
         script("kd_val_report_all", [rep, "--out", "reports/kd/val_report_all.json", "--allow-partial",
                                      "--done-file", "reports/kd/val_report_all.done.json"],

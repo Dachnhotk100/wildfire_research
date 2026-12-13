@@ -151,3 +151,14 @@ A0 s42 → A2 s42 → A3 s42 → A4b s42 → (A4a s42 nếu chạy) → A0 s7, A
 - Tiền xử lý giống pipeline test của [1]: ảnh RGB được đổi kích thước về 1080×1920, chuẩn hóa ImageNet; xác suất của đầu ra chính được đổi kích thước về kích thước gốc của khung hình (640×640) rồi lấy ngưỡng 0,5. Ảnh vuông bị kéo giãn sang 16:9 đúng như mô hình triển khai sẽ thấy; ghi là hạn chế.
 - Đính chính quy ước chỉ số phụ: theo đúng code của [1], ảnh có mask rỗng được tính IoU = 1 bất kể dự đoán; dương tính giả trên 5 ảnh trống được đo riêng bằng tỉ lệ pixel dự đoán là khói.
 - Bootstrap theo chuỗi chạy trên các khung có khói: 35 khung thuộc 9 chuỗi (chuỗi smoke_65 không còn khung có khói), không phải 10 cụm như ghi ở trên.
+
+### Sửa đổi 13/12/2026 (tối, trước khi train AT và trước khi có bất kỳ số liệu test nào của student)
+**Bối cảnh, ghi trung thực.** Nhánh đối chứng AT được thêm **sau khi** đã xem báo cáo valid của A5 (`reports/kd/val_report_a5`: A5 − A0 = +0,051 IoU trên valid, trung bình 3 seed). Câu hỏi AT trả lời: phần tăng của A5 đến từ chưng cất (KD) hay chỉ từ số hạng Tversky. Không có AT thì không tách được hai phần này. AT là **phân tích thăm dò**; phép so chính của B10 (A4b với A0) không đổi.
+
+**Định nghĩa AT.** A0 cộng đúng số hạng soft-Tversky của A5: λ_T = 5, α = 0,3, β = 0,7, trên đầu ra chính với nhãn SAM, không KD, không luật vùng, không gán lại nhãn biên (BRRC với ρ = 0). Code: nhánh BRRC của `train_repro.py` (`--rc-lambda 5`, `br_rho` = 0), `add_kd_jobs.py --with-at`. Mọi thiết lập khác giống A0: micro-batch 4, giới hạn 7 GB, 50 epoch, checkpoint `<exp>_miou.pt`. Seed 42, 7, 2026. Khác biệt duy nhất với phần Tversky của A5: A5 bỏ qua pixel ứng viên của A4b; AT không có ứng viên nên tính trên mọi pixel.
+
+**Không được làm.** Không chạy biến thể AT nào khác, không đổi λ_T, α, β, không chọn seed.
+
+**Quy tắc chấm test.** Giống A5: AT được chấm trên 80 ảnh test và bộ Việt Nam **khi và chỉ khi** đủ 3 checkpoint, trong cùng một lần chạy với A0, A4b, A5, bất kể kết quả valid của AT. Báo cáo AT − A0 và A5 − AT bằng cùng thống kê của B10, gắn nhãn "thăm dò", không hiệu chỉnh đa so sánh. Thiếu seed trước lần chấm thì AT không được chấm và ghi là chưa hoàn thành.
+
+**Quy tắc dừng (chỉ vì thời gian).** Nếu một seed chạy quá 24 giờ, dừng các seed AT còn lại. Không dừng hay chạy tiếp dựa trên giá trị valid.

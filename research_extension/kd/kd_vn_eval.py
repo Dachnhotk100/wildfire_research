@@ -7,7 +7,7 @@ amendment 12/12/2026). Supplementary generalisation check only: never used to ch
 Rules (fixed before any model was run on these frames):
   * masks: hand-drawn (Labelme, one label `smoke`), no SAM pre-fill; manifest outputs/mask_manifest.csv must hash to
     LOCKED_MANIFEST_SHA256 and every mask file must match its sha256 in the manifest;
-  * checkpoints: <exp>_miou.pt of A0 / A4b (seeds 42, 7, 2026); A5 only if all 3 of its checkpoints exist (exploratory);
+  * checkpoints: <exp>_miou.pt of A0 / A4b (seeds 42, 7, 2026); A5 and AT each only if all 3 of their checkpoints exist (exploratory);
   * preprocessing = the upstream test pipeline: RGB -> resize to 1080x1920 (antialias) -> ImageNet normalisation ->
     main head -> sigmoid -> bilinear resize back to the native frame size -> threshold 0.5 (the 640x640 frames are
     stretched to 16:9 exactly as the deployed model would see them; reported as a limitation);
@@ -39,7 +39,7 @@ from kd_stats import cluster_bootstrap_ci, paired_bootstrap_ci, wilcoxon_signed_
 LOCKED_MANIFEST_SHA256 = "45d5573cbbda67f1104e58672fe58d498b0910544d94739f000badc9ae2b6502"
 SEEDS = (42, 7, 2026)
 CONFIRMATORY = ("A0", "A4b")
-EXPLORATORY = ("A5",)
+EXPLORATORY = ("A5", "AT")
 METRICS = ("iou", "precision", "recall")
 OUT = ROOT / "reports" / "test_results" / "kd_vn_external.json"
 APPROVE = ROOT / "reports" / "kd" / "APPROVE_TEST_EVAL"
@@ -121,6 +121,8 @@ def summarise(per_arm, stems, gts):
     pairs = [("A4b", "A0", "confirmatory_arms")]
     if "A5" in arms:
         pairs += [("A5", "A0", "exploratory"), ("A5", "A4b", "exploratory")]
+    if "AT" in arms:
+        pairs += [("AT", "A0", "exploratory")] + ([("A5", "AT", "exploratory")] if "A5" in arms else [])
     for x, y, kind in pairs:
         res["contrasts"][f"{x}-{y}"] = {"kind": kind, **contrast(x, y)}
     for seq in sorted(np.unique(groups)):
@@ -181,7 +183,7 @@ def main():
                 "mask_manifest_sha256": LOCKED_MANIFEST_SHA256,
                 "checkpoints": {f"{x}_s{s}": sha256(ckpt(x, s)) for x in arms for s in SEEDS},
                 "code_sha256": sha256(Path(__file__)),
-                "note": "supplementary generalisation check (prereg B11); 10 independent scenes; A5 exploratory"})
+                "note": "supplementary generalisation check (prereg B11); 10 independent scenes; A5 and AT exploratory"})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))

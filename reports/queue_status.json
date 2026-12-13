@@ -314,7 +314,8 @@
   "[2026-12-13 06:35:11] train_A5_s7: training finished OK",
   "[2026-12-13 06:35:46] train_A5_s2026: start attempt 0 (resume)",
   "[2026-12-13 11:57:13] train_A5_s2026: training finished OK",
-  "[2026-12-13 12:00:53] kd_val_report_a5: done -> reports/kd/val_report_a5.done.json"
+  "[2026-12-13 12:00:53] kd_val_report_a5: done -> reports/kd/val_report_a5.done.json",
+  "[2026-12-13 12:00:56] queue finished"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -715,9 +716,7 @@
   }
  },
  "runner_pid": 17604,
- "updated": "2026-12-13 12:00:53",
- "pending": [
-  "kd_val_report_a5"
- ],
+ "updated": "2026-12-13 12:00:56",
+ "pending": [],
  "current_exp": null
 }

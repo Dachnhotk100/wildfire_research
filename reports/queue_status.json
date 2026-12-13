@@ -312,7 +312,8 @@
   "[2026-12-13 01:13:24] train_A5_s42: training finished OK",
   "[2026-12-13 01:14:08] train_A5_s7: start attempt 0 (resume)",
   "[2026-12-13 06:35:11] train_A5_s7: training finished OK",
-  "[2026-12-13 06:35:46] train_A5_s2026: start attempt 0 (resume)"
+  "[2026-12-13 06:35:46] train_A5_s2026: start attempt 0 (resume)",
+  "[2026-12-13 11:57:13] train_A5_s2026: training finished OK"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -704,15 +705,15 @@
    "attempts": 0
   },
   "train_A5_s2026": {
-   "status": "running",
+   "status": "trained",
    "attempts": 0
   }
  },
  "runner_pid": 17604,
- "updated": "2026-12-13 06:35:46",
+ "updated": "2026-12-13 11:57:13",
  "pending": [
   "train_A5_s2026",
   "kd_val_report_a5"
  ],
- "current_exp": "A5_mb4_P_pidnet_s_seed2026"
+ "current_exp": null
 }

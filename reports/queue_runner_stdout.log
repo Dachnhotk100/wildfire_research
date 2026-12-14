@@ -3,3 +3,6 @@
 [2026-12-15 00:32:59] train_AT_s2026: training finished OK
 [2026-12-15 00:36:31] kd_val_report_at: done -> reports/kd/val_report_at.done.json
 [2026-12-15 00:39:10] sam_pipeline_check_test: done -> reports/analysis/sam_pipeline_check_test.json
+[2026-12-15 00:39:12] wait_approve: waiting for reports/kd/APPROVE_TEST_EVAL
+[2026-12-15 00:39:12] wait_approve: reports/kd/APPROVE_TEST_EVAL present
+[2026-12-15 00:40:31] kd_test_eval: done -> reports/test_results/kd_A4b_vs_A0.json

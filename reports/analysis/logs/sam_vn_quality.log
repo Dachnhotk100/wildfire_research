@@ -1,0 +1,34 @@
+
+===== 2026-12-15 00:41:25 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe C:\wildfire_research\research_extension\analysis\sam_vn_quality.py --vn-dir D:/wildfire_vn_test
+C:\wildfire_research\envs\wfseg_py38\lib\site-packages\segment_anything\build_sam.py:105: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state_dict = torch.load(f)
+{
+ "label_check": "40 label hashes match vn_test_manifest.csv",
+ "n_frames": 40,
+ "n_smoke_frames": 35,
+ "n_empty_frames": 5,
+ "primary_smoke_frames": {
+  "iou": 0.22458388314446964,
+  "precision": 0.889230048748822,
+  "recall": 0.26771846191705945
+ },
+ "secondary_all_frames_eq1": 0.32151089775141095,
+ "empty_frames_pred_frac": 0.0013310546875,
+ "by_sequence": {
+  "smoke_01": 0.04940542895248912,
+  "smoke_02": 0.060428525177273346,
+  "smoke_08": 0.2373983567290071,
+  "smoke_14": 0.3316886583280628,
+  "smoke_30": 0.30024263354497527,
+  "smoke_45": 0.09743511924111732,
+  "smoke_60": 0.2767848675954395,
+  "smoke_66": 0.3516357639052166,
+  "smoke_67": 0.3479985650168323
+ },
+ "sam_checkpoint_sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+ "evaluated": "2026-12-15T00:42:34",
+ "sam": "vit_h sam_vit_h_4b8939.pth, box prompts, single mask",
+ "note": "analysis only; SAM masks never used as labels or to choose anything"
+}
+
+===== 2026-12-15 00:42:34 EXIT 0

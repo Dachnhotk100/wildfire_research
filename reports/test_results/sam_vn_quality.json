@@ -1,0 +1,430 @@
+{
+ "label_check": "40 label hashes match vn_test_manifest.csv",
+ "n_frames": 40,
+ "n_smoke_frames": 35,
+ "n_empty_frames": 5,
+ "primary_smoke_frames": {
+  "iou": 0.22458388314446964,
+  "precision": 0.889230048748822,
+  "recall": 0.26771846191705945
+ },
+ "secondary_all_frames_eq1": 0.32151089775141095,
+ "empty_frames_pred_frac": 0.0013310546875,
+ "by_sequence": {
+  "smoke_01": 0.04940542895248912,
+  "smoke_02": 0.060428525177273346,
+  "smoke_08": 0.2373983567290071,
+  "smoke_14": 0.3316886583280628,
+  "smoke_30": 0.30024263354497527,
+  "smoke_45": 0.09743511924111732,
+  "smoke_60": 0.2767848675954395,
+  "smoke_66": 0.3516357639052166,
+  "smoke_67": 0.3479985650168323
+ },
+ "per_frame": [
+  {
+   "image": "smoke_01_frame_22",
+   "sequence": "smoke_01",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.02970679012345679,
+   "precision": 1.0,
+   "recall": 0.02970679012345679,
+   "pred_frac": 0.000751953125
+  },
+  {
+   "image": "smoke_01_frame_25",
+   "sequence": "smoke_01",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.05058502683205771,
+   "precision": 0.9631490787269682,
+   "recall": 0.050683120317320404,
+   "pred_frac": 0.00145751953125
+  },
+  {
+   "image": "smoke_01_frame_27",
+   "sequence": "smoke_01",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.04876671060064018,
+   "precision": 0.9628252788104089,
+   "recall": 0.048858705904546315,
+   "pred_frac": 0.0013134765625
+  },
+  {
+   "image": "smoke_01_frame_28",
+   "sequence": "smoke_01",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.06856318825380178,
+   "precision": 0.990530303030303,
+   "recall": 0.06860815951725042,
+   "pred_frac": 0.0012890625
+  },
+  {
+   "image": "smoke_02_frame_32",
+   "sequence": "smoke_02",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.06914085716172488,
+   "precision": 1.0,
+   "recall": 0.06914085716172488,
+   "pred_frac": 0.0051123046875
+  },
+  {
+   "image": "smoke_02_frame_33",
+   "sequence": "smoke_02",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.05538117784752886,
+   "precision": 1.0,
+   "recall": 0.05538117784752886,
+   "pred_frac": 0.0050830078125
+  },
+  {
+   "image": "smoke_02_frame_34",
+   "sequence": "smoke_02",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.0645812024093647,
+   "precision": 1.0,
+   "recall": 0.0645812024093647,
+   "pred_frac": 0.00554931640625
+  },
+  {
+   "image": "smoke_02_frame_39",
+   "sequence": "smoke_02",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.052610863290474943,
+   "precision": 1.0,
+   "recall": 0.052610863290474943,
+   "pred_frac": 0.00489501953125
+  },
+  {
+   "image": "smoke_08_frame_844",
+   "sequence": "smoke_08",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.1865079365079365,
+   "precision": 1.0,
+   "recall": 0.1865079365079365,
+   "pred_frac": 0.00699951171875
+  },
+  {
+   "image": "smoke_08_frame_862",
+   "sequence": "smoke_08",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.2029709748083242,
+   "precision": 1.0,
+   "recall": 0.2029709748083242,
+   "pred_frac": 0.00723876953125
+  },
+  {
+   "image": "smoke_08_frame_866",
+   "sequence": "smoke_08",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.3644114921223355,
+   "precision": 1.0,
+   "recall": 0.3644114921223355,
+   "pred_frac": 0.009599609375
+  },
+  {
+   "image": "smoke_08_frame_879",
+   "sequence": "smoke_08",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.1957030234774322,
+   "precision": 1.0,
+   "recall": 0.1957030234774322,
+   "pred_frac": 0.00551513671875
+  },
+  {
+   "image": "smoke_14_1_frame_2132",
+   "sequence": "smoke_14",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.15517241379310345,
+   "precision": 1.0,
+   "recall": 0.15517241379310345,
+   "pred_frac": 0.0013623046875
+  },
+  {
+   "image": "smoke_14_1_frame_2248",
+   "sequence": "smoke_14",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.6192842942345924,
+   "precision": 0.8887303851640513,
+   "recall": 0.6713362068965517,
+   "pred_frac": 0.0034228515625
+  },
+  {
+   "image": "smoke_14_1_frame_2250",
+   "sequence": "smoke_14",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.18140174072377463,
+   "precision": 1.0,
+   "recall": 0.18140174072377463,
+   "pred_frac": 0.000966796875
+  },
+  {
+   "image": "smoke_14_1_frame_2357",
+   "sequence": "smoke_14",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.37089618456078083,
+   "precision": 1.0,
+   "recall": 0.37089618456078083,
+   "pred_frac": 0.0010205078125
+  },
+  {
+   "image": "smoke_30_frame_camera_4_12_07_2022_15_03_00_1563",
+   "sequence": "smoke_30",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.22019867549668873,
+   "precision": 0.9960059910134798,
+   "recall": 0.22039328325231994,
+   "pred_frac": 0.00489013671875
+  },
+  {
+   "image": "smoke_30_frame_camera_4_12_07_2022_15_03_00_1599",
+   "sequence": "smoke_30",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.26290473955889254,
+   "precision": 0.9730785931393834,
+   "recall": 0.26483100921767905,
+   "pred_frac": 0.00562255859375
+  },
+  {
+   "image": "smoke_30_frame_camera_4_12_07_2022_15_03_00_1602",
+   "sequence": "smoke_30",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.31720741599073,
+   "precision": 0.9327086882453152,
+   "recall": 0.324636821820338,
+   "pred_frac": 0.005732421875
+  },
+  {
+   "image": "smoke_30_frame_camera_4_12_07_2022_15_03_00_1619",
+   "sequence": "smoke_30",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.4006597031335899,
+   "precision": 0.995356459983611,
+   "recall": 0.40141000220312845,
+   "pred_frac": 0.00893798828125
+  },
+  {
+   "image": "smoke_45_frame_camera_4_12_07_2022_15_03_00_4944",
+   "sequence": "smoke_45",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.16648764769065522,
+   "precision": 1.0,
+   "recall": 0.16648764769065522,
+   "pred_frac": 0.00264892578125
+  },
+  {
+   "image": "smoke_45_frame_camera_4_12_07_2022_15_03_00_4955",
+   "sequence": "smoke_45",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.13174683544303797,
+   "precision": 0.9969348659003832,
+   "recall": 0.13180022287508864,
+   "pred_frac": 0.00318603515625
+  },
+  {
+   "image": "smoke_45_frame_camera_4_12_07_2022_15_03_00_4979",
+   "sequence": "smoke_45",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.052593968843790195,
+   "precision": 1.0,
+   "recall": 0.052593968843790195,
+   "pred_frac": 0.0008984375
+  },
+  {
+   "image": "smoke_45_frame_camera_4_12_07_2022_15_03_00_5000",
+   "sequence": "smoke_45",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.03891202498698595,
+   "precision": 1.0,
+   "recall": 0.03891202498698595,
+   "pred_frac": 0.00072998046875
+  },
+  {
+   "image": "smoke_60_frame_camera_4_12_07_2022_15_03_00_8660",
+   "sequence": "smoke_60",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.19620980091883614,
+   "precision": 1.0,
+   "recall": 0.19620980091883614,
+   "pred_frac": 0.00250244140625
+  },
+  {
+   "image": "smoke_60_frame_camera_4_12_07_2022_15_03_00_8669",
+   "sequence": "smoke_60",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.25656877897990726,
+   "precision": 1.0,
+   "recall": 0.25656877897990726,
+   "pred_frac": 0.0028369140625
+  },
+  {
+   "image": "smoke_60_frame_camera_4_12_07_2022_15_03_00_8671",
+   "sequence": "smoke_60",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.35424764019988897,
+   "precision": 0.9853281853281853,
+   "recall": 0.35612615126988556,
+   "pred_frac": 0.00316162109375
+  },
+  {
+   "image": "smoke_60_frame_camera_4_12_07_2022_15_03_00_8672",
+   "sequence": "smoke_60",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.3001132502831257,
+   "precision": 1.0,
+   "recall": 0.3001132502831257,
+   "pred_frac": 0.00323486328125
+  },
+  {
+   "image": "smoke_65_smoke_02785_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_65",
+   "has_smoke": false,
+   "n_boxes": 1,
+   "iou": 1.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "pred_frac": 0.0015771484375
+  },
+  {
+   "image": "smoke_65_smoke_02806_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_65",
+   "has_smoke": false,
+   "n_boxes": 1,
+   "iou": 1.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "pred_frac": 0.00099365234375
+  },
+  {
+   "image": "smoke_65_smoke_02856_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_65",
+   "has_smoke": false,
+   "n_boxes": 1,
+   "iou": 1.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "pred_frac": 0.00136474609375
+  },
+  {
+   "image": "smoke_65_smoke_02881_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_65",
+   "has_smoke": false,
+   "n_boxes": 1,
+   "iou": 1.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "pred_frac": 0.00095947265625
+  },
+  {
+   "image": "smoke_66_smoke_03460_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_66",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.5127942681678608,
+   "precision": 0.5805330243337196,
+   "recall": 0.8146341463414634,
+   "pred_frac": 0.00210693359375
+  },
+  {
+   "image": "smoke_66_smoke_03492_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_66",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.35228251507321273,
+   "precision": 0.39364773820981713,
+   "recall": 0.7702448210922788,
+   "pred_frac": 0.00253662109375
+  },
+  {
+   "image": "smoke_66_smoke_03520_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_66",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.18983050847457628,
+   "precision": 0.24633431085043989,
+   "recall": 0.4528301886792453,
+   "pred_frac": 0.0016650390625
+  },
+  {
+   "image": "smoke_66_smoke_03541_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_66",
+   "has_smoke": false,
+   "n_boxes": 1,
+   "iou": 1.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "pred_frac": 0.00176025390625
+  },
+  {
+   "image": "smoke_67_smoke_05753_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_67",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.4901758014477766,
+   "precision": 0.664796633941094,
+   "recall": 0.6510989010989011,
+   "pred_frac": 0.00174072265625
+  },
+  {
+   "image": "smoke_67_smoke_05798_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_67",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.45081967213114754,
+   "precision": 0.7454819277108434,
+   "recall": 0.5328310010764262,
+   "pred_frac": 0.00162109375
+  },
+  {
+   "image": "smoke_67_smoke_05846_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_67",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.2760223048327137,
+   "precision": 0.5016891891891891,
+   "recall": 0.38028169014084506,
+   "pred_frac": 0.0014453125
+  },
+  {
+   "image": "smoke_67_smoke_05848_camera_16preset_2_08-15-2022-11h19m40s",
+   "sequence": "smoke_67",
+   "has_smoke": true,
+   "n_boxes": 1,
+   "iou": 0.17497648165569143,
+   "precision": 0.3059210526315789,
+   "recall": 0.29017160686427457,
+   "pred_frac": 0.001484375
+  }
+ ],
+ "sam_checkpoint_sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+ "evaluated": "2026-12-15T00:42:34",
+ "sam": "vit_h sam_vit_h_4b8939.pth, box prompts, single mask",
+ "note": "analysis only; SAM masks never used as labels or to choose anything"
+}

@@ -49,6 +49,8 @@ def parse():
     ap.add_argument("--manifest", required=True, help="manifest CSV whose hash is logged")
     ap.add_argument("--model-size", default="s")
     ap.add_argument("--init-imagenet", default="", help="converted PIDNet ImageNet state dict (official key names)")
+    ap.add_argument("--init-checkpoint", default="",
+                    help="start from a full trained checkpoint (<exp>_miou.pt, FullModel state dict); part B arm B2")
     ap.add_argument("--arch", default="pidnet", choices=["pidnet", "pidnet_mit_hybrid"],
                      help="pidnet_mit_hybrid: I-branch replaced by a MiT-B1 encoder (methods/pidnet_mit_hybrid.py)")
     ap.add_argument("--mit-variant", default="nvidia/mit-b1", help="HF hub id of the MiT encoder (arch=pidnet_mit_hybrid)")
@@ -254,6 +256,11 @@ def main():
     valloader = loader(valset, False, a.val_num_workers)
 
     fm = build_model(a).to(device)
+    if getattr(a, "init_checkpoint", ""):
+        sd = torch.load(a.init_checkpoint, map_location="cpu")
+        miss, extra = fm.load_state_dict(sd, strict=False)
+        assert not [k for k in miss if k.startswith("model.")] and not extra, (miss[:5], extra[:5])
+        print(f"init from checkpoint {a.init_checkpoint}: {len(sd)} tensors", flush=True)
     aux, feats = None, {}
     if a.aux == "dsa":
         import sys as _sys

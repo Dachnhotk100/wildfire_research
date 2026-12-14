@@ -14,3 +14,21 @@ kết quả ở `reports/vn_b/`, báo cáo riêng. Kết luận phần A không 
   có lựa chọn thiết kế nào; nhãn SAM không bao giờ được cho người vẽ xem và không dùng làm hay điền sẵn mask test.
 - Chưa train mô hình nào. Thiết kế train (nhóm bản ghi, tập loại trừ, valid tách theo bản ghi, lấy mẫu khung, B1/B2, lịch học, chọn
   checkpoint) sẽ được ghi ở mục sau **trước khi** train, sau khi thống nhất với giảng viên hướng dẫn.
+
+## 15/12/2026 02:00 — thiết kế phần B (cố định trước khi train)
+Tác giả giao cho Claude chốt thiết kế và chạy phần B trong đêm (tin nhắn 01:28). Ghi trung thực: lúc viết mục này đã có kết quả
+chấm phần A trên VN-40 (00:41), trong đó nhãn SAM từ hộp WSDataset đạt IoU 0,225 so với mask vẽ tay (recall 0,27). Thiết kế dưới đây
+**giữ nguyên** kế hoạch đã viết trong tài liệu quy trình lúc 00:15 (trước khi có các số đó); không có lựa chọn nào được đổi theo số VN.
+
+- **Tập dữ liệu** (`research_extension/vn/build_vnb.py`, docstring là đặc tả): khóa bản ghi gốc theo mã camera + ngày giờ, luồng
+  vlc-record, toàn bộ tệp `frame_N` là một bản ghi; loại mọi bản ghi xuất hiện trong tập test WSDataset, trong VN-40 hoặc trong 60 ảnh
+  mới; loại mọi khung có dHash ≤ 10 so với bất kỳ khung test WSDataset, VN-40 hay 60 ảnh mới; lấy 1/5 khung theo thứ tự tên, tối đa
+  300 khung mỗi bản ghi; khung không khói = 20 % tập; valid = 15 % số bản ghi có khói (seed 2026). Nhãn = mask SAM ViT-H từ hộp.
+  Dừng phần B nếu còn < 300 khung có khói để train.
+- **60 ảnh test mới** được chọn trong cùng script, đúng quy tắc sửa đổi 14/12 21:50, trước khi train; danh sách ghi ở
+  `reports/vn_b/vn_new60_manifest.csv`. Ảnh được vẽ tay sau; chưa mô hình nào chạy trên chúng.
+- **Nhánh:** B2 = khởi tạo từ checkpoint E0-IN-m3 `_miou.pt` cùng seed; B1 = khởi tạo ImageNet. Cả hai dùng đúng công thức E0-IN-m3:
+  lr 1e-4, weight decay 1e-2, pos-weight 2,5, 50 epoch, batch 16, micro-batch 4, ngưỡng 0,5. Seed 42, 7, 2026; thứ tự chạy B2-42,
+  B1-42, B2-7, B1-7, B2-2026, B1-2026. Checkpoint chấm = `_miou.pt` (IoU valid cao nhất, nhãn SAM), như phần A.
+- **Chấm:** một lần, cần `reports/vn_b/APPROVE_B_TEST`; VN-40 là chính, VN-100 bổ sung khi 60 ảnh mới đã khóa. Chỉ số và bootstrap
+  theo chuỗi/bản ghi như B11. Phép so: B2 − BASE (chính), B1 − BASE, B2 − B1. Báo cáo mọi seed đã xong; không chọn seed theo kết quả.

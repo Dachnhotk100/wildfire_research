@@ -74,6 +74,24 @@ def test_summarise_with_at():
     assert r["contrasts"]["AT-A0"]["kind"] == "exploratory"
 
 
+def test_summarise_with_stage2():
+    stems, gts, per_arm = _fake()
+    per_arm["BASE"] = per_arm["A0"]
+    per_arm["BRRC"] = per_arm["A4b"]
+    r = summarise(per_arm, stems, gts)
+    assert r["contrasts"]["BRRC-BASE"]["kind"] == "stage2_method"
+    assert "BRRC" in r["primary_35_smoke_frames"] and "BASE" in r["by_sequence"]["smoke_01"]
+
+
+def test_stage2_checkpoint_paths():
+    from kd_vn_eval import ckpt
+    assert ckpt("BASE", 7).name == "E0IN_m3_P_pidnet_s_seed7_miou.pt"
+    assert ckpt("BRRC", 42).name == "BRRC_E2b_lam5_P_pidnet_s_seed42_miou.pt"
+    assert ckpt("BRRC", 2026).name == "BRRC_best_P_pidnet_s_seed2026_miou.pt"
+    assert ckpt("A0", 42).name == "A0_mb4_P_pidnet_s_seed42_miou.pt"
+    assert all(ckpt(a, s).exists() for a in ("BASE", "BRRC") for s in (42, 7, 2026))
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for t in tests:

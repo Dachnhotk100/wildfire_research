@@ -8,13 +8,16 @@ Rules (fixed before any model was run on these frames):
   * masks: hand-drawn (Labelme, one label `smoke`), no SAM pre-fill; manifest outputs/mask_manifest.csv must hash to
     LOCKED_MANIFEST_SHA256 and every mask file must match its sha256 in the manifest;
   * checkpoints: <exp>_miou.pt of A0 / A4b (seeds 42, 7, 2026); A5 and AT each only if all 3 of their checkpoints exist (exploratory);
+    stage-2 models (amendment 14/12/2026, added before any model was run on these frames): BASE = baseline E0-IN-m3
+    (seeds 42, 7, 2026) and BRRC = the locked BRRC configuration (E2b lambda=5 seed 42, BRRC-best seeds 7, 2026);
   * preprocessing = the upstream test pipeline: RGB -> resize to 1080x1920 (antialias) -> ImageNet normalisation ->
     main head -> sigmoid -> bilinear resize back to the native frame size -> threshold 0.5 (the 640x640 frames are
     stretched to 16:9 exactly as the deployed model would see them; reported as a limitation);
   * primary: mean smoke IoU over the 35 frames with a non-empty mask (per frame: mean over the 3 seeds of an arm);
   * secondary: IoU over all 40 frames with the convention of [1] (IoU = 1 when the mask is empty) and the predicted
     smoke-pixel fraction on the 5 empty frames;
-  * contrasts A4b - A0 (and A5 - A0, A5 - A4b, exploratory): sequence-cluster bootstrap 95 % CI (10 000 resamples,
+  * contrasts A4b - A0 (and A5 - A0, A5 - A4b, AT - A0, A5 - AT exploratory; BRRC - BASE stage-2 method):
+    sequence-cluster bootstrap 95 % CI (10 000 resamples,
     seed 0; 10 clusters), image bootstrap and Wilcoxon reported beside it; descriptive only.
 Runs ONCE: refuses if the result file exists.
 """
@@ -40,6 +43,10 @@ LOCKED_MANIFEST_SHA256 = "45d5573cbbda67f1104e58672fe58d498b0910544d94739f000bad
 SEEDS = (42, 7, 2026)
 CONFIRMATORY = ("A0", "A4b")
 EXPLORATORY = ("A5", "AT")
+STAGE2 = ("BASE", "BRRC")   # amendment 14/12/2026: stage-2 baseline and BRRC (3 seeds each), required arms
+STAGE2_EXP = {"BASE": {s: f"E0IN_m3_P_pidnet_s_seed{s}" for s in (42, 7, 2026)},
+              "BRRC": {42: "BRRC_E2b_lam5_P_pidnet_s_seed42", 7: "BRRC_best_P_pidnet_s_seed7",
+                       2026: "BRRC_best_P_pidnet_s_seed2026"}}
 METRICS = ("iou", "precision", "recall")
 OUT = ROOT / "reports" / "test_results" / "kd_vn_external.json"
 APPROVE = ROOT / "reports" / "kd" / "APPROVE_TEST_EVAL"
@@ -123,6 +130,8 @@ def summarise(per_arm, stems, gts):
         pairs += [("A5", "A0", "exploratory"), ("A5", "A4b", "exploratory")]
     if "AT" in arms:
         pairs += [("AT", "A0", "exploratory")] + ([("A5", "AT", "exploratory")] if "A5" in arms else [])
+    if "BASE" in arms and "BRRC" in arms:
+        pairs += [("BRRC", "BASE", "stage2_method")]
     for x, y, kind in pairs:
         res["contrasts"][f"{x}-{y}"] = {"kind": kind, **contrast(x, y)}
     for seq in sorted(np.unique(groups)):
@@ -133,7 +142,7 @@ def summarise(per_arm, stems, gts):
 
 
 def ckpt(arm, seed):
-    exp = f"{arm}_mb4_P_pidnet_s_seed{seed}"
+    exp = STAGE2_EXP[arm][seed] if arm in STAGE2_EXP else f"{arm}_mb4_P_pidnet_s_seed{seed}"
     return ROOT / "experiments" / exp / "checkpoints" / f"{exp}_miou.pt"
 
 
@@ -172,7 +181,7 @@ def main():
         sys.exit(f"already evaluated: {OUT} (the external set is scored once)")
     if not APPROVE.exists():
         sys.exit(f"not approved: create {APPROVE} yourself after reading the valid report")
-    arms = CONFIRMATORY + tuple(x for x in EXPLORATORY if all(ckpt(x, s).exists() for s in SEEDS))
+    arms = CONFIRMATORY + tuple(x for x in EXPLORATORY if all(ckpt(x, s).exists() for s in SEEDS)) + STAGE2
     missing = [str(ckpt(x, s)) for x in arms for s in SEEDS if not ckpt(x, s).exists()]
     if missing:
         sys.exit("missing checkpoints:\n" + "\n".join(missing))
@@ -183,7 +192,7 @@ def main():
                 "mask_manifest_sha256": LOCKED_MANIFEST_SHA256,
                 "checkpoints": {f"{x}_s{s}": sha256(ckpt(x, s)) for x in arms for s in SEEDS},
                 "code_sha256": sha256(Path(__file__)),
-                "note": "supplementary generalisation check (prereg B11); 10 independent scenes; A5 and AT exploratory"})
+                "note": "supplementary generalisation check (prereg B11); 10 independent scenes; A5 and AT exploratory; BASE and BRRC = stage-2 models (amendment 14/12)"})
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))

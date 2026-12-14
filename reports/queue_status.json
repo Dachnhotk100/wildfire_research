@@ -321,7 +321,10 @@
   "[2026-12-13 23:36:23] train_AT_s42: training finished OK",
   "[2026-12-13 23:36:50] train_AT_s7: start attempt 0 (resume)",
   "[2026-12-14 04:17:34] train_AT_s7: training finished OK",
-  "[2026-12-14 04:18:21] train_AT_s2026: start attempt 0 (resume)"
+  "[2026-12-14 04:18:21] train_AT_s2026: start attempt 0 (resume)",
+  "[2026-12-14 19:37:07] queue runner started (pid 10112), 55 jobs",
+  "[2026-12-14 19:37:07] train_AT_s2026: start attempt 0 (resume)",
+  "[2026-12-14 19:37:09] train_AT_s2026: CRASH exit 1 (attempt 1/3); log tail saved"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -730,14 +733,23 @@
   },
   "train_AT_s2026": {
    "status": "running",
-   "attempts": 0
+   "attempts": 1,
+   "errors": [
+    {
+     "time": "2026-12-14 19:37:09",
+     "exit": 1,
+     "tail": "\n===== 2026-12-14 19:37:07 START C:\\wildfire_research\\envs\\wfseg_py38\\Scripts\\python.exe research_extension/repro/train_repro.py --exp AT_mb4_P_pidnet_s_seed2026 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 4 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 2026 --max-vram-gb 7 --cpu-threads 2 --rc-lambda 5 --resume\nTraceback (most recent call last):\n  File \"C:\\wildfire_research\\research_extension\\repro\\train_repro.py\", line 36, in <module>\n    from datasets.segmentation_data import WFSeg  # noqa: E402  (upstream, read-only)\nModuleNotFoundError: No module named 'datasets'\n\n===== 2026-12-14 19:37:09 EXIT 1"
+    }
+   ]
   }
  },
- "runner_pid": 18552,
- "updated": "2026-12-14 04:18:21",
+ "runner_pid": 10112,
+ "updated": "2026-12-14 19:37:09",
  "pending": [
   "train_AT_s2026",
-  "kd_val_report_at"
+  "kd_val_report_at",
+  "kd_test_eval",
+  "kd_vn_eval"
  ],
- "current_exp": "AT_mb4_P_pidnet_s_seed2026"
+ "current_exp": null
 }

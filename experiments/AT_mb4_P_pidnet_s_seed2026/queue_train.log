@@ -1,0 +1,8 @@
+
+===== 2026-12-14 19:37:07 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe research_extension/repro/train_repro.py --exp AT_mb4_P_pidnet_s_seed2026 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 4 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 2026 --max-vram-gb 7 --cpu-threads 2 --rc-lambda 5 --resume
+Traceback (most recent call last):
+  File "C:\wildfire_research\research_extension\repro\train_repro.py", line 36, in <module>
+    from datasets.segmentation_data import WFSeg  # noqa: E402  (upstream, read-only)
+ModuleNotFoundError: No module named 'datasets'
+
+===== 2026-12-14 19:37:09 EXIT 1

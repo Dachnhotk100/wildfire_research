@@ -1866,30 +1866,6 @@
    "log": "reports/kd/logs/kd_val_report_at.log"
   },
   {
-   "id": "kd_test_eval",
-   "kind": "script",
-   "env": "wfseg",
-   "cmd": [
-    "research_extension/kd/kd_test_eval.py"
-   ],
-   "done_file": "reports/test_results/kd_A4b_vs_A0.json",
-   "needs": "ext:reports/kd/APPROVE_TEST_EVAL",
-   "log": "reports/kd/logs/kd_test_eval.log"
-  },
-  {
-   "id": "kd_vn_eval",
-   "kind": "script",
-   "env": "wfseg",
-   "cmd": [
-    "research_extension/kd/kd_vn_eval.py",
-    "--vn-dir",
-    "D:/wildfire_vn_test"
-   ],
-   "done_file": "reports/test_results/kd_vn_external.json",
-   "needs": "ext:reports/kd/APPROVE_TEST_EVAL",
-   "log": "reports/kd/logs/kd_vn_eval.log"
-  },
-  {
    "id": "kd_val_report_all",
    "kind": "script",
    "env": "wfseg",
@@ -1919,6 +1895,83 @@
    ],
    "done_file": "reports/kd/speed_bench.done.json",
    "log": "reports/kd/logs/kd_bench_speed.log"
+  },
+  {
+   "id": "sam_label_error_test",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/analysis/sam_label_error_test.py"
+   ],
+   "done_file": "reports/analysis/sam_label_error_test.json",
+   "log": "reports/analysis/logs/sam_label_error_test.log"
+  },
+  {
+   "id": "sam_pipeline_check_test",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/analysis/sam_vn_quality.py",
+    "--check-test"
+   ],
+   "done_file": "reports/analysis/sam_pipeline_check_test.json",
+   "log": "reports/analysis/logs/sam_pipeline_check_test.log"
+  },
+  {
+   "id": "wait_approve",
+   "kind": "wait",
+   "file": "reports/kd/APPROVE_TEST_EVAL",
+   "timeout_hours": 72
+  },
+  {
+   "id": "kd_test_eval",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_test_eval.py"
+   ],
+   "done_file": "reports/test_results/kd_A4b_vs_A0.json",
+   "needs": "wait_approve",
+   "log": "reports/kd/logs/kd_test_eval.log"
+  },
+  {
+   "id": "kd_vn_eval",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_vn_eval.py",
+    "--vn-dir",
+    "D:/wildfire_vn_test"
+   ],
+   "done_file": "reports/test_results/kd_vn_external.json",
+   "needs": "wait_approve",
+   "log": "reports/kd/logs/kd_vn_eval.log"
+  },
+  {
+   "id": "sam_vn_quality",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/analysis/sam_vn_quality.py",
+    "--vn-dir",
+    "D:/wildfire_vn_test"
+   ],
+   "done_file": "reports/test_results/sam_vn_quality.json",
+   "log": "reports/analysis/logs/sam_vn_quality.log",
+   "needs": "wait_approve"
+  },
+  {
+   "id": "fosp_vn_eval",
+   "kind": "script",
+   "env": "cmp",
+   "cmd": [
+    "research_extension/analysis/fosp_vn_eval.py",
+    "--vn-dir",
+    "D:/wildfire_vn_test"
+   ],
+   "done_file": "reports/test_results/fosp_vn_external.json",
+   "log": "reports/analysis/logs/fosp_vn_eval.log",
+   "needs": "wait_approve"
   }
  ]
 }

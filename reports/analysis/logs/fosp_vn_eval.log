@@ -1,0 +1,110 @@
+
+===== 2026-12-15 00:42:37 START C:\wildfire_research\envs\cmp_py38\Scripts\python.exe C:\wildfire_research\research_extension\analysis\fosp_vn_eval.py --vn-dir D:/wildfire_vn_test
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\cnn\bricks\transformer.py:33: UserWarning: Fail to import ``MultiScaleDeformableAttention`` from ``mmcv.ops.multi_scale_deform_attn``, You should install ``mmcv-full`` if you need this module. 
+  warnings.warn('Fail to import ``MultiScaleDeformableAttention`` from '
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+load checkpoint from local path: C:\wildfire_research\experiments\FoSp_P_oof_f1_seed2077\best_mf_beta_iter_57000.pth
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py:334: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(filename, map_location=map_location)
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+load checkpoint from local path: C:\wildfire_research\experiments\FoSp_P_oof_f2_seed2077\best_mf_beta_iter_69000.pth
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py:334: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(filename, map_location=map_location)
+C:\wildfire_research\third_party\FoSp\mmseg\models\losses\cross_entropy_loss.py:235: UserWarning: Default ``avg_non_ignore`` is False, if you would like to ignore the certain label and average loss over non-ignore labels, which is the same with PyTorch official cross_entropy, set ``avg_non_ignore=True``.
+  warnings.warn(
+load checkpoint from local path: C:\wildfire_research\experiments\FoSp_P_oof_f3_seed2077\best_mf_beta_iter_66000.pth
+C:\wildfire_research\envs\cmp_py38\lib\site-packages\mmcv\runner\checkpoint.py:334: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(filename, map_location=map_location)
+{
+ "teachers": {
+  "f1": "experiments\\FoSp_P_oof_f1_seed2077\\best_mf_beta_iter_57000.pth",
+  "f2": "experiments\\FoSp_P_oof_f2_seed2077\\best_mf_beta_iter_69000.pth",
+  "f3": "experiments\\FoSp_P_oof_f3_seed2077\\best_mf_beta_iter_66000.pth"
+ },
+ "n_frames": 40,
+ "ensemble": {
+  "threshold_0.5": {
+   "primary_smoke_frames": {
+    "iou": 0.3305040218089188,
+    "precision": 0.7004390903149124,
+    "recall": 0.34589463929566094
+   },
+   "secondary_all_frames_eq1": 0.41419101908280387,
+   "empty_frames_pred_frac": 0.0
+  },
+  "threshold_0.4_fosp_config": {
+   "primary_smoke_frames": {
+    "iou": 0.38153921908409694,
+    "precision": 0.7113729690796526,
+    "recall": 0.4230200630282598
+   },
+   "secondary_all_frames_eq1": 0.4588468166985848,
+   "empty_frames_pred_frac": 0.0
+  }
+ },
+ "f1": {
+  "threshold_0.5": {
+   "primary_smoke_frames": {
+    "iou": 0.31410737074030726,
+    "precision": 0.7364349904863123,
+    "recall": 0.3288757062584504
+   },
+   "secondary_all_frames_eq1": 0.39984394939776885,
+   "empty_frames_pred_frac": 0.0029028320312499997
+  },
+  "threshold_0.4_fosp_config": {
+   "primary_smoke_frames": {
+    "iou": 0.34311684070598364,
+    "precision": 0.6981536176653063,
+    "recall": 0.3753103785491586
+   },
+   "secondary_all_frames_eq1": 0.4252272356177357,
+   "empty_frames_pred_frac": 0.00743896484375
+  }
+ },
+ "f2": {
+  "threshold_0.5": {
+   "primary_smoke_frames": {
+    "iou": 0.2224412721103434,
+    "precision": 0.7209668303277478,
+    "recall": 0.22700786239717854
+   },
+   "secondary_all_frames_eq1": 0.3196361130965505,
+   "empty_frames_pred_frac": 0.0
+  },
+  "threshold_0.4_fosp_config": {
+   "primary_smoke_frames": {
+    "iou": 0.2646978437987256,
+    "precision": 0.7229851932752089,
+    "recall": 0.2778545788396744
+   },
+   "secondary_all_frames_eq1": 0.3566106133238849,
+   "empty_frames_pred_frac": 0.0
+  }
+ },
+ "f3": {
+  "threshold_0.5": {
+   "primary_smoke_frames": {
+    "iou": 0.3414011309669564,
+    "precision": 0.5133343923482335,
+    "recall": 0.5125420426716826
+   },
+   "secondary_all_frames_eq1": 0.42372598959608687,
+   "empty_frames_pred_frac": 0.0
+  },
+  "threshold_0.4_fosp_config": {
+   "primary_smoke_frames": {
+    "iou": 0.3403749593687841,
+    "precision": 0.499120543602903,
+    "recall": 0.5543881962324159
+   },
+   "secondary_all_frames_eq1": 0.422828089447686,
+   "empty_frames_pred_frac": 0.0
+  }
+ },
+ "evaluated": "2026-12-15T00:43:16"
+}
+
+===== 2026-12-15 00:43:16 EXIT 0

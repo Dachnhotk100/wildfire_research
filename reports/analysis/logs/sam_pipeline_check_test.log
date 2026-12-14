@@ -1,0 +1,36 @@
+
+===== 2026-12-15 00:36:33 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe C:\wildfire_research\research_extension\analysis\sam_vn_quality.py --check-test
+C:\wildfire_research\envs\wfseg_py38\lib\site-packages\segment_anything\build_sam.py:105: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state_dict = torch.load(f)
+{
+ "n": 80,
+ "mean": {
+  "iou": 0.6401093359243621,
+  "precision": 0.9107010657102963,
+  "recall": 0.7007036601829109,
+  "shipped_iou": 0.6355595914269664,
+  "ours_vs_shipped_iou": 0.9879489093518938
+ },
+ "by_source": {
+  "BFF": {
+   "iou": 0.6462378458538505,
+   "precision": 0.9805647707718984,
+   "recall": 0.659611889589427,
+   "shipped_iou": 0.645877887078911,
+   "ours_vs_shipped_iou": 0.9988780815702156
+  },
+  "AIFM": {
+   "iou": 0.6339808259948738,
+   "precision": 0.8408373606486942,
+   "recall": 0.7417954307763948,
+   "shipped_iou": 0.6252412957750215,
+   "ours_vs_shipped_iou": 0.9770197371335716
+  }
+ },
+ "sam_checkpoint_sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+ "evaluated": "2026-12-15T00:39:09",
+ "sam": "vit_h sam_vit_h_4b8939.pth, box prompts, single mask",
+ "note": "analysis only; SAM masks never used as labels or to choose anything"
+}
+
+===== 2026-12-15 00:39:10 EXIT 0

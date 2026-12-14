@@ -1,0 +1,832 @@
+{
+ "n": 80,
+ "mean": {
+  "iou": 0.6401093359243621,
+  "precision": 0.9107010657102963,
+  "recall": 0.7007036601829109,
+  "shipped_iou": 0.6355595914269664,
+  "ours_vs_shipped_iou": 0.9879489093518938
+ },
+ "by_source": {
+  "BFF": {
+   "iou": 0.6462378458538505,
+   "precision": 0.9805647707718984,
+   "recall": 0.659611889589427,
+   "shipped_iou": 0.645877887078911,
+   "ours_vs_shipped_iou": 0.9988780815702156
+  },
+  "AIFM": {
+   "iou": 0.6339808259948738,
+   "precision": 0.8408373606486942,
+   "recall": 0.7417954307763948,
+   "shipped_iou": 0.6252412957750215,
+   "ours_vs_shipped_iou": 0.9770197371335716
+  }
+ },
+ "per_image": [
+  {
+   "image": "15_2161",
+   "source": "AIFM",
+   "iou": 0.7163120567375887,
+   "precision": 0.9805825242718447,
+   "recall": 0.7266187050359713,
+   "pred_frac": 0.0003352864583333333,
+   "shipped_iou": 0.7163120567375887,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "15_2162",
+   "source": "AIFM",
+   "iou": 0.7831325301204819,
+   "precision": 0.8904109589041096,
+   "recall": 0.8666666666666667,
+   "pred_frac": 0.00023763020833333335,
+   "shipped_iou": 0.7831325301204819,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "15_2514",
+   "source": "AIFM",
+   "iou": 0.8149010477299186,
+   "precision": 0.9776536312849162,
+   "recall": 0.830367734282325,
+   "pred_frac": 0.0023307291666666667,
+   "shipped_iou": 0.8149010477299186,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "15_2523",
+   "source": "AIFM",
+   "iou": 0.6962676962676962,
+   "precision": 0.9981549815498155,
+   "recall": 0.6971649484536082,
+   "pred_frac": 0.0017643229166666666,
+   "shipped_iou": 0.6962676962676962,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "15_2526",
+   "source": "AIFM",
+   "iou": 0.6470588235294118,
+   "precision": 0.6875,
+   "recall": 0.9166666666666666,
+   "pred_frac": 0.0005729166666666667,
+   "shipped_iou": 0.6470588235294118,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "15_2545",
+   "source": "AIFM",
+   "iou": 0.6361301369863014,
+   "precision": 0.6983082706766918,
+   "recall": 0.8772136953955135,
+   "pred_frac": 0.003463541666666667,
+   "shipped_iou": 0.6361301369863014,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_115",
+   "source": "AIFM",
+   "iou": 0.8402777777777778,
+   "precision": 0.9721878862793573,
+   "recall": 0.8609742747673782,
+   "pred_frac": 0.0052669270833333335,
+   "shipped_iou": 0.8402777777777778,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_152",
+   "source": "AIFM",
+   "iou": 0.5396039603960396,
+   "precision": 0.5491183879093199,
+   "recall": 0.9688888888888889,
+   "pred_frac": 0.0012923177083333333,
+   "shipped_iou": 0.5396039603960396,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_224",
+   "source": "AIFM",
+   "iou": 0.45241935483870965,
+   "precision": 0.5404624277456648,
+   "recall": 0.7352555701179554,
+   "pred_frac": 0.0067578125,
+   "shipped_iou": 0.45241935483870965,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_24",
+   "source": "AIFM",
+   "iou": 0.8096264367816092,
+   "precision": 0.9851398601398601,
+   "recall": 0.8196363636363636,
+   "pred_frac": 0.0037239583333333335,
+   "shipped_iou": 0.8096264367816092,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_302",
+   "source": "AIFM",
+   "iou": 0.7460791635548917,
+   "precision": 1.0,
+   "recall": 0.7460791635548917,
+   "pred_frac": 0.003251953125,
+   "shipped_iou": 0.7460791635548917,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_36",
+   "source": "AIFM",
+   "iou": 0.7746870653685675,
+   "precision": 0.9670138888888888,
+   "recall": 0.7957142857142857,
+   "pred_frac": 0.001875,
+   "shipped_iou": 0.7746870653685675,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "17_428",
+   "source": "AIFM",
+   "iou": 0.6466165413533834,
+   "precision": 0.9136786188579017,
+   "recall": 0.6886886886886887,
+   "pred_frac": 0.002451171875,
+   "shipped_iou": 0.6466165413533834,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1860",
+   "source": "AIFM",
+   "iou": 0.7207872078720787,
+   "precision": 0.9982964224872232,
+   "recall": 0.7216748768472906,
+   "pred_frac": 0.0019108072916666668,
+   "shipped_iou": 0.7207872078720787,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1874",
+   "source": "AIFM",
+   "iou": 0.6641162968630452,
+   "precision": 1.0,
+   "recall": 0.6641162968630452,
+   "pred_frac": 0.0028255208333333335,
+   "shipped_iou": 0.6641162968630452,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1925",
+   "source": "AIFM",
+   "iou": 0.784688995215311,
+   "precision": 0.9879518072289156,
+   "recall": 0.7922705314009661,
+   "pred_frac": 0.0005403645833333333,
+   "shipped_iou": 0.784688995215311,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1932",
+   "source": "AIFM",
+   "iou": 0.7692307692307693,
+   "precision": 1.0,
+   "recall": 0.7692307692307693,
+   "pred_frac": 0.0008138020833333334,
+   "shipped_iou": 0.7692307692307693,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1942",
+   "source": "AIFM",
+   "iou": 0.5897435897435898,
+   "precision": 1.0,
+   "recall": 0.5897435897435898,
+   "pred_frac": 0.00029947916666666664,
+   "shipped_iou": 0.5897435897435898,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_1944",
+   "source": "AIFM",
+   "iou": 0.6756756756756757,
+   "precision": 0.7692307692307693,
+   "recall": 0.847457627118644,
+   "pred_frac": 0.00021158854166666667,
+   "shipped_iou": 0.6756756756756757,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_2344",
+   "source": "AIFM",
+   "iou": 0.19948849104859334,
+   "precision": 0.20580474934036938,
+   "recall": 0.8666666666666667,
+   "pred_frac": 0.0012337239583333334,
+   "shipped_iou": 0.19948849104859334,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_2352",
+   "source": "AIFM",
+   "iou": 0.47572815533980584,
+   "precision": 0.9671052631578947,
+   "recall": 0.48355263157894735,
+   "pred_frac": 0.0004947916666666667,
+   "shipped_iou": 0.47572815533980584,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_785",
+   "source": "AIFM",
+   "iou": 0.6835130813458987,
+   "precision": 0.9996019603452994,
+   "recall": 0.6836991662412796,
+   "pred_frac": 0.130849609375,
+   "shipped_iou": 0.6834790596400504,
+   "ours_vs_shipped_iou": 0.9999502450431624
+  },
+  {
+   "image": "23_787",
+   "source": "AIFM",
+   "iou": 0.8859344894026975,
+   "precision": 0.9991308126901347,
+   "recall": 0.8866178172001543,
+   "pred_frac": 0.022470703125,
+   "shipped_iou": 0.8859344894026975,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_794",
+   "source": "AIFM",
+   "iou": 0.754119793250228,
+   "precision": 0.9997581522834456,
+   "recall": 0.7542573896119693,
+   "pred_frac": 0.08075846354166667,
+   "shipped_iou": 0.754119793250228,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_805",
+   "source": "AIFM",
+   "iou": 0.7338168385963332,
+   "precision": 1.0,
+   "recall": 0.7338168385963332,
+   "pred_frac": 0.05302734375,
+   "shipped_iou": 0.7338168385963332,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "23_811",
+   "source": "AIFM",
+   "iou": 0.8523725834797891,
+   "precision": 0.9837728194726166,
+   "recall": 0.8645276292335116,
+   "pred_frac": 0.0016048177083333333,
+   "shipped_iou": 0.8506151142355008,
+   "ours_vs_shipped_iou": 0.9979716024340771
+  },
+  {
+   "image": "23_815",
+   "source": "AIFM",
+   "iou": 0.8649640992167101,
+   "precision": 0.9989634376177912,
+   "recall": 0.8657411188240098,
+   "pred_frac": 0.034544270833333335,
+   "shipped_iou": 0.8649640992167101,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_2457",
+   "source": "AIFM",
+   "iou": 0.5976422347514095,
+   "precision": 0.6427783902976847,
+   "recall": 0.8948580199539524,
+   "pred_frac": 0.011809895833333334,
+   "shipped_iou": 0.24939383443020435,
+   "ours_vs_shipped_iou": 0.275909592061742
+  },
+  {
+   "image": "27_2461",
+   "source": "AIFM",
+   "iou": 0.8093645484949833,
+   "precision": 0.9942481511914544,
+   "recall": 0.8131720430107527,
+   "pred_frac": 0.003961588541666667,
+   "shipped_iou": 0.8093645484949833,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_2466",
+   "source": "AIFM",
+   "iou": 0.0062356416147029865,
+   "precision": 0.015181781861765881,
+   "recall": 0.010471204188481676,
+   "pred_frac": 0.008147786458333334,
+   "shipped_iou": 0.0067712045616536,
+   "ours_vs_shipped_iou": 0.8074310827007591
+  },
+  {
+   "image": "27_2487",
+   "source": "AIFM",
+   "iou": 0.8032987171655467,
+   "precision": 0.9984813971146546,
+   "recall": 0.8042813455657493,
+   "pred_frac": 0.004287109375,
+   "shipped_iou": 0.8032987171655467,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_2539",
+   "source": "AIFM",
+   "iou": 0.7046130952380952,
+   "precision": 0.9498495486459378,
+   "recall": 0.731839258114374,
+   "pred_frac": 0.0032454427083333333,
+   "shipped_iou": 0.7046130952380952,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_826",
+   "source": "AIFM",
+   "iou": 0.5515923566878981,
+   "precision": 0.7556719022687609,
+   "recall": 0.6713178294573643,
+   "pred_frac": 0.001865234375,
+   "shipped_iou": 0.5515923566878981,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_834",
+   "source": "AIFM",
+   "iou": 0.3660377358490566,
+   "precision": 0.9282296650717703,
+   "recall": 0.3766990291262136,
+   "pred_frac": 0.0006803385416666667,
+   "shipped_iou": 0.3660377358490566,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_869",
+   "source": "AIFM",
+   "iou": 0.37876830318690785,
+   "precision": 0.9943470887507067,
+   "recall": 0.37958567112645664,
+   "pred_frac": 0.0057584635416666665,
+   "shipped_iou": 0.37876830318690785,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_885",
+   "source": "AIFM",
+   "iou": 0.46425636811832377,
+   "precision": 0.4700499168053245,
+   "recall": 0.9741379310344828,
+   "pred_frac": 0.003912760416666667,
+   "shipped_iou": 0.46425636811832377,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "27_889",
+   "source": "AIFM",
+   "iou": 0.6769996172981247,
+   "precision": 0.7827433628318584,
+   "recall": 0.8336475023562677,
+   "pred_frac": 0.007356770833333333,
+   "shipped_iou": 0.6769996172981247,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "8_1761",
+   "source": "AIFM",
+   "iou": 0.31157894736842107,
+   "precision": 0.9736842105263158,
+   "recall": 0.31422505307855625,
+   "pred_frac": 0.001484375,
+   "shipped_iou": 0.31157894736842107,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "8_1783",
+   "source": "AIFM",
+   "iou": 0.16337099811676084,
+   "precision": 0.16422148603880737,
+   "recall": 0.9692737430167597,
+   "pred_frac": 0.006878255208333333,
+   "shipped_iou": 0.1632941176470588,
+   "ours_vs_shipped_iou": 0.9995269631031221
+  },
+  {
+   "image": "8_981",
+   "source": "AIFM",
+   "iou": 0.7681818181818182,
+   "precision": 0.8941798941798942,
+   "recall": 0.845,
+   "pred_frac": 0.000615234375,
+   "shipped_iou": 0.7681818181818182,
+   "ours_vs_shipped_iou": 1.0
+  },
+  {
+   "image": "evoDJI_0001_frame123",
+   "source": "BFF",
+   "iou": 0.7192277125894068,
+   "precision": 0.9992122536459457,
+   "recall": 0.7196357573425677,
+   "pred_frac": 0.21579815899884258,
+   "shipped_iou": 0.7191869960384304,
+   "ours_vs_shipped_iou": 0.9998931541115764
+  },
+  {
+   "image": "evoDJI_0001_frame128",
+   "source": "BFF",
+   "iou": 0.8129717988343477,
+   "precision": 1.0,
+   "recall": 0.8129717988343477,
+   "pred_frac": 0.23926549840856481,
+   "shipped_iou": 0.8129149602283375,
+   "ours_vs_shipped_iou": 0.9999225273469018
+  },
+  {
+   "image": "evoDJI_0001_frame136",
+   "source": "BFF",
+   "iou": 0.7354170536875348,
+   "precision": 0.9995638725819317,
+   "recall": 0.7356531067337906,
+   "pred_frac": 0.07878553602430556,
+   "shipped_iou": 0.7353410568625133,
+   "ours_vs_shipped_iou": 0.9998852302854323
+  },
+  {
+   "image": "evoDJI_0001_frame143",
+   "source": "BFF",
+   "iou": 0.8263024968296764,
+   "precision": 0.9999974206727917,
+   "recall": 0.8263042579402123,
+   "pred_frac": 0.1752830222800926,
+   "shipped_iou": 0.826249214079434,
+   "ours_vs_shipped_iou": 0.9999355168197928
+  },
+  {
+   "image": "evoDJI_0007_frame138",
+   "source": "BFF",
+   "iou": 0.8472183617346435,
+   "precision": 0.9931112429241652,
+   "recall": 0.8522266978423824,
+   "pred_frac": 0.3788189923321759,
+   "shipped_iou": 0.8470898474288944,
+   "ours_vs_shipped_iou": 0.9997983055277413
+  },
+  {
+   "image": "evoDJI_0007_frame148",
+   "source": "BFF",
+   "iou": 0.7812169277864945,
+   "precision": 1.0,
+   "recall": 0.7812169277864945,
+   "pred_frac": 0.35409523292824074,
+   "shipped_iou": 0.781111196449821,
+   "ours_vs_shipped_iou": 0.9998518910071028
+  },
+  {
+   "image": "evoDJI_0007_frame149",
+   "source": "BFF",
+   "iou": 0.737744957843799,
+   "precision": 0.9981658334236229,
+   "recall": 0.7387464273236,
+   "pred_frac": 0.17525770399305557,
+   "shipped_iou": 0.7376921962231917,
+   "ours_vs_shipped_iou": 0.9997110959780433
+  },
+  {
+   "image": "evoDJI_0007_frame151",
+   "source": "BFF",
+   "iou": 0.40157640823537405,
+   "precision": 0.997590805162122,
+   "recall": 0.40196624002967907,
+   "pred_frac": 0.029462800202546297,
+   "shipped_iou": 0.40156035728846223,
+   "ours_vs_shipped_iou": 0.9997544995627023
+  },
+  {
+   "image": "evoDJI_0007_frame155",
+   "source": "BFF",
+   "iou": 0.4500075042231213,
+   "precision": 0.9986464844026816,
+   "recall": 0.45028213927391475,
+   "pred_frac": 0.06379937065972222,
+   "shipped_iou": 0.4498663592556993,
+   "ours_vs_shipped_iou": 0.9996456765452045
+  },
+  {
+   "image": "evoDJI_0007_frame163",
+   "source": "BFF",
+   "iou": 0.8175378182265404,
+   "precision": 0.9392142708512622,
+   "recall": 0.8632110553119754,
+   "pred_frac": 0.17599329065393518,
+   "shipped_iou": 0.8166264914624893,
+   "ours_vs_shipped_iou": 0.9966199990240119
+  },
+  {
+   "image": "evoDJI_0009_frame113",
+   "source": "BFF",
+   "iou": 0.3371148872803211,
+   "precision": 0.9985840407691856,
+   "recall": 0.337276111261711,
+   "pred_frac": 0.06928756148726851,
+   "shipped_iou": 0.33700474493235055,
+   "ours_vs_shipped_iou": 0.9995432687602357
+  },
+  {
+   "image": "evoDJI_0009_frame116",
+   "source": "BFF",
+   "iou": 0.31558125312227675,
+   "precision": 0.9981011761371688,
+   "recall": 0.3157708334734299,
+   "pred_frac": 0.0638111255787037,
+   "shipped_iou": 0.31525418413088135,
+   "ours_vs_shipped_iou": 0.998965566104577
+  },
+  {
+   "image": "evoDJI_0009_frame132",
+   "source": "BFF",
+   "iou": 0.3963311738231682,
+   "precision": 0.9976110160826397,
+   "recall": 0.39670768757231856,
+   "pred_frac": 0.09462438512731482,
+   "shipped_iou": 0.3957897134613377,
+   "ours_vs_shipped_iou": 0.9983947331960575
+  },
+  {
+   "image": "evoDJI_0009_frame208",
+   "source": "BFF",
+   "iou": 0.7505717392737099,
+   "precision": 0.9996730204570691,
+   "recall": 0.7507560512944752,
+   "pred_frac": 0.20602123119212962,
+   "shipped_iou": 0.7502001917886766,
+   "ours_vs_shipped_iou": 0.9994491954083525
+  },
+  {
+   "image": "evoDJI_0009_frame217",
+   "source": "BFF",
+   "iou": 0.701504049865308,
+   "precision": 0.9994144092389915,
+   "recall": 0.7017925111421972,
+   "pred_frac": 0.24397153501157406,
+   "shipped_iou": 0.7015313654816459,
+   "ours_vs_shipped_iou": 0.9999277317402196
+  },
+  {
+   "image": "heinola_DJI_0025_frame140",
+   "source": "BFF",
+   "iou": 0.2776424287856072,
+   "precision": 0.9961024089423975,
+   "recall": 0.2779443794649008,
+   "pred_frac": 0.04303521050347222,
+   "shipped_iou": 0.2775737770203396,
+   "ours_vs_shipped_iou": 0.9996848375337486
+  },
+  {
+   "image": "heinola_DJI_0025_frame154",
+   "source": "BFF",
+   "iou": 0.354410876875712,
+   "precision": 0.9966046490190354,
+   "recall": 0.35483932727784934,
+   "pred_frac": 0.058855070891203703,
+   "shipped_iou": 0.3542551651227528,
+   "ours_vs_shipped_iou": 0.9995467778981248
+  },
+  {
+   "image": "heinola_DJI_0025_frame156",
+   "source": "BFF",
+   "iou": 0.31968647052141314,
+   "precision": 0.996365095475252,
+   "recall": 0.3200597463056615,
+   "pred_frac": 0.057463921440972225,
+   "shipped_iou": 0.31963002324976714,
+   "ours_vs_shipped_iou": 0.9992527686886484
+  },
+  {
+   "image": "heinola_DJI_0028_frame166",
+   "source": "BFF",
+   "iou": 0.6593844717737627,
+   "precision": 0.9921186558987397,
+   "recall": 0.6628565937156408,
+   "pred_frac": 0.10687075014467592,
+   "shipped_iou": 0.6598592974997469,
+   "ours_vs_shipped_iou": 0.9988545391527817
+  },
+  {
+   "image": "heinola_DJI_0028_frame170",
+   "source": "BFF",
+   "iou": 0.5544359840010206,
+   "precision": 0.9986255494610707,
+   "recall": 0.5548593936929311,
+   "pred_frac": 0.10624773943865741,
+   "shipped_iou": 0.5483343571327317,
+   "ours_vs_shipped_iou": 0.9888641614930619
+  },
+  {
+   "image": "heinola_DJI_0028_frame182",
+   "source": "BFF",
+   "iou": 0.4831966187608234,
+   "precision": 1.0,
+   "recall": 0.4831966187608234,
+   "pred_frac": 0.0881786205150463,
+   "shipped_iou": 0.48328085244488267,
+   "ours_vs_shipped_iou": 0.9994567083702789
+  },
+  {
+   "image": "heinola_DJI_0033_frame157",
+   "source": "BFF",
+   "iou": 0.30049912158497893,
+   "precision": 0.9973916230140766,
+   "recall": 0.3007354590037667,
+   "pred_frac": 0.04194607204861111,
+   "shipped_iou": 0.3005302998321096,
+   "ours_vs_shipped_iou": 0.9996228407633703
+  },
+  {
+   "image": "karkkila_DJI_0004_frame147",
+   "source": "BFF",
+   "iou": 0.7056345612476512,
+   "precision": 0.999452911796509,
+   "recall": 0.7059072219077946,
+   "pred_frac": 0.1498533950617284,
+   "shipped_iou": 0.7055118682731872,
+   "ours_vs_shipped_iou": 0.9997876051515405
+  },
+  {
+   "image": "karkkila_DJI_0004_frame161",
+   "source": "BFF",
+   "iou": 0.6170156602826796,
+   "precision": 0.9993142770066922,
+   "recall": 0.6172770105265359,
+   "pred_frac": 0.1139308449074074,
+   "shipped_iou": 0.6170235008781467,
+   "ours_vs_shipped_iou": 0.9999449747095299
+  },
+  {
+   "image": "karkkila_DJI_0005_frame142",
+   "source": "BFF",
+   "iou": 0.8729123118910548,
+   "precision": 0.999161393914343,
+   "recall": 0.8735523147327711,
+   "pred_frac": 0.12133873456790123,
+   "shipped_iou": 0.8728602281960292,
+   "ours_vs_shipped_iou": 0.9999403834536262
+  },
+  {
+   "image": "karkkila_DJI_0005_frame160",
+   "source": "BFF",
+   "iou": 0.8442176802808391,
+   "precision": 0.9997664104080426,
+   "recall": 0.8443842321475395,
+   "pred_frac": 0.1630979938271605,
+   "shipped_iou": 0.8441902155729887,
+   "ours_vs_shipped_iou": 0.9999497343311562
+  },
+  {
+   "image": "karkkila_DJI_0005_frame22",
+   "source": "BFF",
+   "iou": 0.29789497545168386,
+   "precision": 0.9951039443794314,
+   "recall": 0.2983322369693921,
+   "pred_frac": 0.056045524691358026,
+   "shipped_iou": 0.29792999701194195,
+   "ours_vs_shipped_iou": 0.9994408794536102
+  },
+  {
+   "image": "karkkila_DJI_0005_frame35",
+   "source": "BFF",
+   "iou": 0.3859134087545945,
+   "precision": 0.9968908540022547,
+   "recall": 0.3863784551416194,
+   "pred_frac": 0.054753086419753086,
+   "shipped_iou": 0.38593045696010037,
+   "ours_vs_shipped_iou": 0.9999207348757739
+  },
+  {
+   "image": "karkkila_DJI_0008_frame48",
+   "source": "BFF",
+   "iou": 0.7763311788242536,
+   "precision": 0.9971299356409811,
+   "recall": 0.778069802019903,
+   "pred_frac": 0.06099440586419753,
+   "shipped_iou": 0.7762388427208372,
+   "ours_vs_shipped_iou": 0.9998814022992141
+  },
+  {
+   "image": "karkkila_DJI_0008_frame75",
+   "source": "BFF",
+   "iou": 0.7971830245005852,
+   "precision": 0.9981064348284265,
+   "recall": 0.7983904957589169,
+   "pred_frac": 0.058576388888888886,
+   "shipped_iou": 0.7971501466352793,
+   "ours_vs_shipped_iou": 0.9999588355397484
+  },
+  {
+   "image": "karkkila_DJI_0020_frame120",
+   "source": "BFF",
+   "iou": 0.6402615205947967,
+   "precision": 0.9006874501745994,
+   "recall": 0.6888956161510112,
+   "pred_frac": 0.34359953703703705,
+   "shipped_iou": 0.6389299241761243,
+   "ours_vs_shipped_iou": 0.9924251674757997
+  },
+  {
+   "image": "karkkila_DJI_0020_frame132",
+   "source": "BFF",
+   "iou": 0.8328751721419139,
+   "precision": 0.9997347508249249,
+   "recall": 0.8330592599665454,
+   "pred_frac": 0.22726417824074074,
+   "shipped_iou": 0.832584952958106,
+   "ours_vs_shipped_iou": 0.9996350194585556
+  },
+  {
+   "image": "karkkila_DJI_0020_frame36",
+   "source": "BFF",
+   "iou": 0.6752443900402121,
+   "precision": 0.7502665376481449,
+   "recall": 0.8710151664397788,
+   "pred_frac": 0.30351417824074073,
+   "shipped_iou": 0.6743696187181735,
+   "ours_vs_shipped_iou": 0.9988656295279493
+  },
+  {
+   "image": "karkkila_DJI_0020_frame53",
+   "source": "BFF",
+   "iou": 0.7138118693029798,
+   "precision": 0.7884325243350463,
+   "recall": 0.882932043144011,
+   "pred_frac": 0.5037538580246913,
+   "shipped_iou": 0.7153689203080822,
+   "ours_vs_shipped_iou": 0.9961077458435366
+  },
+  {
+   "image": "ruokolahti_DJI_0080_frame153",
+   "source": "BFF",
+   "iou": 0.6946727499327436,
+   "precision": 0.9075191461816121,
+   "recall": 0.7475955750604523,
+   "pred_frac": 0.252135326244213,
+   "shipped_iou": 0.6948468163595486,
+   "ours_vs_shipped_iou": 0.9983758318035796
+  },
+  {
+   "image": "ruokolahti_DJI_0082_frame69",
+   "source": "BFF",
+   "iou": 0.7894812310295009,
+   "precision": 0.999992368754016,
+   "recall": 0.7894859875021388,
+   "pred_frac": 0.3159727044753086,
+   "shipped_iou": 0.7893089225660225,
+   "ours_vs_shipped_iou": 0.999781746364856
+  },
+  {
+   "image": "ruokolahti_DJI_0084_frame7",
+   "source": "BFF",
+   "iou": 0.78778215715586,
+   "precision": 0.9967026308126953,
+   "recall": 0.7898406415911727,
+   "pred_frac": 0.36768229166666666,
+   "shipped_iou": 0.7878433816005416,
+   "ours_vs_shipped_iou": 0.9995515177583232
+  },
+  {
+   "image": "ruokolahti_DJI_0086_frame152",
+   "source": "BFF",
+   "iou": 0.9482602645228587,
+   "precision": 0.9999991609344505,
+   "recall": 0.9482610190097611,
+   "pred_frac": 0.5388283058449074,
+   "shipped_iou": 0.948234007967671,
+   "ours_vs_shipped_iou": 0.9999404272957096
+  },
+  {
+   "image": "ruokolahti_DJI_0087_frame134",
+   "source": "BFF",
+   "iou": 0.917029050448786,
+   "precision": 0.9997399610693162,
+   "recall": 0.9172478372455756,
+   "pred_frac": 0.6015670211226852,
+   "shipped_iou": 0.9124999741481113,
+   "ours_vs_shipped_iou": 0.9950494900681662
+  },
+  {
+   "image": "ruokolahti_DJI_0087_frame269",
+   "source": "BFF",
+   "iou": 0.973412512091984,
+   "precision": 0.9984963100043026,
+   "recall": 0.9748415468774869,
+   "pred_frac": 0.6073504412615741,
+   "shipped_iou": 0.9734110606910555,
+   "ours_vs_shipped_iou": 0.9999851120799839
+  }
+ ],
+ "sam_checkpoint_sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e",
+ "evaluated": "2026-12-15T00:39:09",
+ "sam": "vit_h sam_vit_h_4b8939.pth, box prompts, single mask",
+ "note": "analysis only; SAM masks never used as labels or to choose anything"
+}

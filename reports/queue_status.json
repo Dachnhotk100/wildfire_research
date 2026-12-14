@@ -328,7 +328,8 @@
   "[2026-12-14 19:52:54] queue runner started (pid 7180), 55 jobs",
   "[2026-12-14 19:52:54] train_AT_s2026: start attempt 1 (resume)",
   "[2026-12-15 00:32:59] train_AT_s2026: training finished OK",
-  "[2026-12-15 00:36:31] kd_val_report_at: done -> reports/kd/val_report_at.done.json"
+  "[2026-12-15 00:36:31] kd_val_report_at: done -> reports/kd/val_report_at.done.json",
+  "[2026-12-15 00:39:10] sam_pipeline_check_test: done -> reports/analysis/sam_pipeline_check_test.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -749,13 +750,19 @@
   "kd_val_report_at": {
    "status": "done",
    "attempts": 0
+  },
+  "sam_label_error_test": {
+   "status": "done",
+   "attempts": 0
+  },
+  "sam_pipeline_check_test": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 00:36:31",
+ "updated": "2026-12-15 00:39:10",
  "pending": [
-  "kd_val_report_at",
-  "sam_label_error_test",
   "sam_pipeline_check_test",
   "wait_approve",
   "kd_test_eval",

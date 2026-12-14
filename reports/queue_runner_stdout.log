@@ -9,3 +9,4 @@
 [2026-12-15 00:41:23] kd_vn_eval: done -> reports/test_results/kd_vn_external.json
 [2026-12-15 00:42:34] sam_vn_quality: done -> reports/test_results/sam_vn_quality.json
 [2026-12-15 00:43:16] fosp_vn_eval: done -> reports/test_results/fosp_vn_external.json
+[2026-12-15 05:11:24] vnb_sam_labels_train: done -> reports/vn_b/sam_labels_train.done.json

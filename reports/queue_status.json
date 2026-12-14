@@ -335,7 +335,8 @@
   "[2026-12-15 00:40:31] kd_test_eval: done -> reports/test_results/kd_A4b_vs_A0.json",
   "[2026-12-15 00:41:23] kd_vn_eval: done -> reports/test_results/kd_vn_external.json",
   "[2026-12-15 00:42:34] sam_vn_quality: done -> reports/test_results/sam_vn_quality.json",
-  "[2026-12-15 00:43:16] fosp_vn_eval: done -> reports/test_results/fosp_vn_external.json"
+  "[2026-12-15 00:43:16] fosp_vn_eval: done -> reports/test_results/fosp_vn_external.json",
+  "[2026-12-15 05:11:24] vnb_sam_labels_train: done -> reports/vn_b/sam_labels_train.done.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -784,12 +785,15 @@
   "fosp_vn_eval": {
    "status": "done",
    "attempts": 0
+  },
+  "vnb_sam_labels_train": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 00:43:16",
+ "updated": "2026-12-15 05:11:24",
  "pending": [
-  "fosp_vn_eval",
   "vnb_sam_labels_train"
  ],
  "current_exp": null

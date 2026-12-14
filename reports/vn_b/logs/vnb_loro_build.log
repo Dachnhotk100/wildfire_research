@@ -1,0 +1,78 @@
+
+===== 2026-12-15 05:11:26 START C:\wildfire_research\envs\wfseg_py38\Scripts\python.exe C:\wildfire_research\research_extension\vn\build_vnb_loro.py --ws C:/wsd/data --sam C:/wsd/sam_masks/train --root C:/wsd/vnb_loro --vn-dir D:/wildfire_vn_test --report reports/vn_b/loro_build_summary.json
+hashing 12280 train frames
+cam16 {"held_out_recording": "camera_16preset_2_08-15-2022-11h19m40s", "removed_by_dhash_le10": 0, "train_smoke": 722, "valid_smoke": 62, "train_nonsmoke": 196, "train_recordings": ["camera_4_12_07_2022_15_03_00", "frameseq", "vlc-record-2024-01-21-15h05m23s-rtsp___14.241.197.248_1518_profile1_media.smp-.avi"], "valid_segments": ["smoke_11", "smoke_13", "smoke_24", "smoke_34", "smoke_36", "smoke_44"], "manifest_sha256": "3851a7da0a84fa738272889605fbd41a35be7321df86dddf258bf7ced35c4d3c"}
+cam4 {"held_out_recording": "camera_4_12_07_2022_15_03_00", "removed_by_dhash_le10": 0, "train_smoke": 612, "valid_smoke": 86, "train_nonsmoke": 174, "train_recordings": ["camera_16preset_2_08-15-2022-11h19m40s", "frameseq", "vlc-record-2024-01-21-15h05m23s-rtsp___14.241.197.248_1518_profile1_media.smp-.avi"], "valid_segments": ["smoke_13", "smoke_14"], "manifest_sha256": "e151438fe2ae8249fca4561274edc000d9dbd8803163d004777cc20463d77e6d"}
+frameseq {"held_out_recording": "frameseq", "removed_by_dhash_le10": 1, "train_smoke": 646, "valid_smoke": 52, "train_nonsmoke": 174, "train_recordings": ["camera_16preset_2_08-15-2022-11h19m40s", "camera_4_12_07_2022_15_03_00", "vlc-record-2024-01-21-15h05m23s-rtsp___14.241.197.248_1518_profile1_media.smp-.avi"], "valid_segments": ["smoke_24", "smoke_28", "smoke_31", "smoke_38"], "manifest_sha256": "6c4ea8f0e98f39a7f7ef30e5d817e733963c897bd1c038c8da1c984e34c6e52d"}
+C:\wildfire_research\research_extension\repro\train_repro.py:123: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  sd = torch.load(init, map_location="cpu")
+ImageNet init: loaded 302 / 479 tensors from C:\wildfire_research\checkpoints\pidnet_imagenet_converted\PIDNet_S_ImageNet_official_keys.pt
+{
+ "argv": {
+  "exp": "VNB_smoketest",
+  "protocol": "P",
+  "data_dir": "C:\\wsd\\vnb_loro\\fold_cam16",
+  "manifest": "C:\\wsd\\vnb_loro\\fold_cam16\\manifest.csv",
+  "model_size": "s",
+  "init_imagenet": "C:\\wildfire_research\\checkpoints\\pidnet_imagenet_converted\\PIDNet_S_ImageNet_official_keys.pt",
+  "init_checkpoint": "",
+  "arch": "pidnet",
+  "mit_variant": "nvidia/mit-b1",
+  "mit_no_pretrained": false,
+  "mit_lr": null,
+  "mit_warmup_epochs": 0,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "pos_weight": 2.5,
+  "epochs": 1,
+  "batch_size": 16,
+  "micro_batch": 4,
+  "num_workers": 0,
+  "val_num_workers": 0,
+  "prefetch_factor": 1,
+  "resume": false,
+  "aux": "none",
+  "dsa_lambda": 0.4,
+  "dsa_k": 5,
+  "dsa_eps": 0.05,
+  "br_rho": 0.0,
+  "br_rmin": 3,
+  "br_rmax": 40,
+  "br_wmin": 0.0,
+  "rc_lambda": 0.0,
+  "rc_alpha": 0.3,
+  "rc_beta": 0.7,
+  "kd_maps_dir": "",
+  "kd_flip_maps_dir": "",
+  "kd_lambda": 0.0,
+  "kd_tau": 2.0,
+  "kd_box": 1,
+  "kd_region": "none",
+  "kd_adj_iters": 64,
+  "kd_adj_empty": 0.01,
+  "kd_stab_delta": 0.1,
+  "max_vram_gb": 7.0,
+  "cpu_threads": 2,
+  "seed": 42,
+  "max_train_batches": 2,
+  "max_val_batches": 2,
+  "out_root": "C:\\wsd\\vnb_loro\\smoke_runs"
+ },
+ "repo_commit": "unknown",
+ "project_commit": "unknown",
+ "manifest_sha256": "3851a7da0a84fa738272889605fbd41a35be7321df86dddf258bf7ced35c4d3c",
+ "n_train": 918,
+ "n_valid": 62,
+ "torch": "2.7.1+cu128",
+ "cuda": "12.8",
+ "cudnn": 90701,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "started": "2026-12-15T05:11:47",
+ "init_imagenet_sha256": "d25c0323f11dd2b021cbdd3e3206c9e3978344072614b6748a263d838c932231",
+ "config_sha256": "a14bc36f77d0d18c820c67c6867ecbf99a2cd2116df3893df39ac38c1fa567cc"
+}
+epoch 0 batch 0/58 loss 42.0455 2s
+{"epoch": 0, "train_loss": 38.69827938079834, "val_loss": 0.9345665872097015, "val_iou": 0.0075143862050026655, "val_sample_miou": 0.007578623948375608, "val_prec": 0.007670265389606357, "val_rec": 0.293999046087265, "val_acc": 0.649251401424408, "val_f1": 0.014890843071043491, "epoch_sec": 8.6, "peak_vram_gib": 4.79, "saved": "best_val_loss+best_val_miou"}
+{"best_val_loss": 0.9345665872097015, "best_val_iou": 0.0075143862050026655, "train_hours": 0.002, "finished": "2026-12-15T05:11:55"}
+
+===== 2026-12-15 05:11:56 EXIT 0

@@ -336,7 +336,8 @@
   "[2026-12-15 00:41:23] kd_vn_eval: done -> reports/test_results/kd_vn_external.json",
   "[2026-12-15 00:42:34] sam_vn_quality: done -> reports/test_results/sam_vn_quality.json",
   "[2026-12-15 00:43:16] fosp_vn_eval: done -> reports/test_results/fosp_vn_external.json",
-  "[2026-12-15 05:11:24] vnb_sam_labels_train: done -> reports/vn_b/sam_labels_train.done.json"
+  "[2026-12-15 05:11:24] vnb_sam_labels_train: done -> reports/vn_b/sam_labels_train.done.json",
+  "[2026-12-15 05:11:56] vnb_loro_build: done -> reports/vn_b/loro_build.done.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -789,12 +790,34 @@
   "vnb_sam_labels_train": {
    "status": "done",
    "attempts": 0
+  },
+  "vnb_loro_build": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 05:11:24",
+ "updated": "2026-12-15 05:11:56",
  "pending": [
-  "vnb_sam_labels_train"
+  "vnb_loro_build",
+  "train_VNB2_cam16_pidnet_s_seed42",
+  "train_VNB2_cam4_pidnet_s_seed42",
+  "train_VNB2_frameseq_pidnet_s_seed42",
+  "train_VNB1_cam16_pidnet_s_seed42",
+  "train_VNB1_cam4_pidnet_s_seed42",
+  "train_VNB1_frameseq_pidnet_s_seed42",
+  "train_VNB2_cam16_pidnet_s_seed7",
+  "train_VNB2_cam4_pidnet_s_seed7",
+  "train_VNB2_frameseq_pidnet_s_seed7",
+  "train_VNB1_cam16_pidnet_s_seed7",
+  "train_VNB1_cam4_pidnet_s_seed7",
+  "train_VNB1_frameseq_pidnet_s_seed7",
+  "train_VNB2_cam16_pidnet_s_seed2026",
+  "train_VNB2_cam4_pidnet_s_seed2026",
+  "train_VNB2_frameseq_pidnet_s_seed2026",
+  "train_VNB1_cam16_pidnet_s_seed2026",
+  "train_VNB1_cam4_pidnet_s_seed2026",
+  "train_VNB1_frameseq_pidnet_s_seed2026"
  ],
  "current_exp": null
 }

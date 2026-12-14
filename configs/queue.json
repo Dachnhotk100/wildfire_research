@@ -1866,6 +1866,30 @@
    "log": "reports/kd/logs/kd_val_report_at.log"
   },
   {
+   "id": "kd_test_eval",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_test_eval.py"
+   ],
+   "done_file": "reports/test_results/kd_A4b_vs_A0.json",
+   "needs": "ext:reports/kd/APPROVE_TEST_EVAL",
+   "log": "reports/kd/logs/kd_test_eval.log"
+  },
+  {
+   "id": "kd_vn_eval",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/kd/kd_vn_eval.py",
+    "--vn-dir",
+    "D:/wildfire_vn_test"
+   ],
+   "done_file": "reports/test_results/kd_vn_external.json",
+   "needs": "ext:reports/kd/APPROVE_TEST_EVAL",
+   "log": "reports/kd/logs/kd_vn_eval.log"
+  },
+  {
    "id": "kd_val_report_all",
    "kind": "script",
    "env": "wfseg",

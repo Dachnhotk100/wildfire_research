@@ -39,7 +39,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 from kd_stats import cluster_bootstrap_ci, paired_bootstrap_ci, wilcoxon_signed_rank  # noqa: E402
 
-LOCKED_MANIFEST_SHA256 = "45d5573cbbda67f1104e58672fe58d498b0910544d94739f000badc9ae2b6502"
+LOCKED_MANIFEST_SHA256 = "2abfb868008b11e33b8b770477a7a92dbb4baad504a30fe846aed4bf02a86861"
 SEEDS = (42, 7, 2026)
 CONFIRMATORY = ("A0", "A4b")
 EXPLORATORY = ("A5", "AT")

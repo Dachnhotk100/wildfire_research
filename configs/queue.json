@@ -1972,6 +1972,22 @@
    "done_file": "reports/test_results/fosp_vn_external.json",
    "log": "reports/analysis/logs/fosp_vn_eval.log",
    "needs": "wait_approve"
+  },
+  {
+   "id": "vnb_sam_labels_train",
+   "kind": "script",
+   "env": "wfseg",
+   "cmd": [
+    "research_extension/vn/sam_label_wsdataset.py",
+    "--root",
+    "C:/wsd/data",
+    "--out",
+    "C:/wsd/sam_masks/train",
+    "--done-file",
+    "reports/vn_b/sam_labels_train.done.json"
+   ],
+   "done_file": "reports/vn_b/sam_labels_train.done.json",
+   "log": "reports/vn_b/logs/vnb_sam_labels_train.log"
   }
  ]
 }

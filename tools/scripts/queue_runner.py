@@ -340,7 +340,12 @@ def main():
                 continue
             r = do_eval(st, job)
         elif job["kind"] == "script":
-            if needs and st["jobs"].get(needs, {}).get("status") not in ("trained", "done"):
+            if needs and needs.startswith("ext:"):
+                if not (ROOT / needs[4:]).exists():
+                    js["status"] = "skipped"
+                    event(st, f"{job['id']}: skipped, prerequisite file {needs[4:]} missing")
+                    continue
+            elif needs and st["jobs"].get(needs, {}).get("status") not in ("trained", "done"):
                 js["status"] = "skipped"
                 event(st, f"{job['id']}: skipped because prerequisite {needs} did not succeed")
                 continue

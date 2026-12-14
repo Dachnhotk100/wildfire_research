@@ -327,7 +327,8 @@
   "[2026-12-14 19:37:09] train_AT_s2026: CRASH exit 1 (attempt 1/3); log tail saved",
   "[2026-12-14 19:52:54] queue runner started (pid 7180), 55 jobs",
   "[2026-12-14 19:52:54] train_AT_s2026: start attempt 1 (resume)",
-  "[2026-12-15 00:32:59] train_AT_s2026: training finished OK"
+  "[2026-12-15 00:32:59] train_AT_s2026: training finished OK",
+  "[2026-12-15 00:36:31] kd_val_report_at: done -> reports/kd/val_report_at.done.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -744,15 +745,24 @@
      "tail": "\n===== 2026-12-14 19:37:07 START C:\\wildfire_research\\envs\\wfseg_py38\\Scripts\\python.exe research_extension/repro/train_repro.py --exp AT_mb4_P_pidnet_s_seed2026 --protocol P --data-dir C:/wildfire_research/data/protocol_P --manifest C:/wildfire_research/data/manifests/protocol_P_manifest.csv --model-size s --init-imagenet C:/wildfire_research/checkpoints/pidnet_imagenet_converted/PIDNet_S_ImageNet_official_keys.pt --lr 1e-4 --weight-decay 1e-2 --pos-weight 2.5 --epochs 50 --batch-size 16 --micro-batch 4 --num-workers 2 --val-num-workers 1 --prefetch-factor 1 --seed 2026 --max-vram-gb 7 --cpu-threads 2 --rc-lambda 5 --resume\nTraceback (most recent call last):\n  File \"C:\\wildfire_research\\research_extension\\repro\\train_repro.py\", line 36, in <module>\n    from datasets.segmentation_data import WFSeg  # noqa: E402  (upstream, read-only)\nModuleNotFoundError: No module named 'datasets'\n\n===== 2026-12-14 19:37:09 EXIT 1"
     }
    ]
+  },
+  "kd_val_report_at": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 00:32:59",
+ "updated": "2026-12-15 00:36:31",
  "pending": [
-  "train_AT_s2026",
   "kd_val_report_at",
+  "sam_label_error_test",
+  "sam_pipeline_check_test",
+  "wait_approve",
   "kd_test_eval",
-  "kd_vn_eval"
+  "kd_vn_eval",
+  "sam_vn_quality",
+  "fosp_vn_eval",
+  "vnb_sam_labels_train"
  ],
  "current_exp": null
 }

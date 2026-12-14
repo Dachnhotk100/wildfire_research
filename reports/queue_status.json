@@ -332,7 +332,8 @@
   "[2026-12-15 00:39:10] sam_pipeline_check_test: done -> reports/analysis/sam_pipeline_check_test.json",
   "[2026-12-15 00:39:12] wait_approve: waiting for reports/kd/APPROVE_TEST_EVAL",
   "[2026-12-15 00:39:12] wait_approve: reports/kd/APPROVE_TEST_EVAL present",
-  "[2026-12-15 00:40:31] kd_test_eval: done -> reports/test_results/kd_A4b_vs_A0.json"
+  "[2026-12-15 00:40:31] kd_test_eval: done -> reports/test_results/kd_A4b_vs_A0.json",
+  "[2026-12-15 00:41:23] kd_vn_eval: done -> reports/test_results/kd_vn_external.json"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -769,12 +770,15 @@
   "kd_test_eval": {
    "status": "done",
    "attempts": 0
+  },
+  "kd_vn_eval": {
+   "status": "done",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 00:40:31",
+ "updated": "2026-12-15 00:41:23",
  "pending": [
-  "kd_test_eval",
   "kd_vn_eval",
   "sam_vn_quality",
   "fosp_vn_eval",

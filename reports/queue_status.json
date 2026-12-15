@@ -341,7 +341,9 @@
   "[2026-12-15 05:11:58] train_VNB2_cam16_pidnet_s_seed42: start attempt 0 (resume)",
   "[2026-12-15 06:19:09] train_VNB2_cam16_pidnet_s_seed42: training finished OK",
   "[2026-12-15 06:19:54] train_VNB2_cam4_pidnet_s_seed42: start attempt 0 (resume)",
-  "[2026-12-15 07:20:50] train_VNB2_cam4_pidnet_s_seed42: training finished OK"
+  "[2026-12-15 07:20:50] train_VNB2_cam4_pidnet_s_seed42: training finished OK",
+  "[2026-12-15 07:21:24] train_VNB2_frameseq_pidnet_s_seed42: start attempt 0 (resume)",
+  "[2026-12-15 08:21:14] train_VNB2_frameseq_pidnet_s_seed42: training finished OK"
  ],
  "jobs": {
   "wait_E0IN": {
@@ -806,12 +808,15 @@
   "train_VNB2_cam4_pidnet_s_seed42": {
    "status": "trained",
    "attempts": 0
+  },
+  "train_VNB2_frameseq_pidnet_s_seed42": {
+   "status": "trained",
+   "attempts": 0
   }
  },
  "runner_pid": 7180,
- "updated": "2026-12-15 07:20:50",
+ "updated": "2026-12-15 08:21:14",
  "pending": [
-  "train_VNB2_cam4_pidnet_s_seed42",
   "train_VNB2_frameseq_pidnet_s_seed42",
   "train_VNB1_cam16_pidnet_s_seed42",
   "train_VNB1_cam4_pidnet_s_seed42",

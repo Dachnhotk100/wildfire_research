@@ -19,3 +19,5 @@
 [2026-12-15 08:21:14] train_VNB2_frameseq_pidnet_s_seed42: training finished OK
 [2026-12-15 08:21:50] train_VNB1_cam16_pidnet_s_seed42: start attempt 0 (resume)
 [2026-12-15 09:29:04] train_VNB1_cam16_pidnet_s_seed42: training finished OK
+[2026-12-15 09:29:44] train_VNB1_cam4_pidnet_s_seed42: start attempt 0 (resume)
+[2026-12-15 10:30:08] train_VNB1_cam4_pidnet_s_seed42: training finished OK

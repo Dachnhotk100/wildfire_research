@@ -47,3 +47,4 @@
 [2026-12-15 23:02:57] train_VNB1_cam4_pidnet_s_seed2026: training finished OK
 [2026-12-15 23:03:22] train_VNB1_frameseq_pidnet_s_seed2026: start attempt 0 (resume)
 [2026-12-16 00:03:18] train_VNB1_frameseq_pidnet_s_seed2026: training finished OK
+[2026-12-16 00:04:35] vnb_vn_eval: done -> reports/vn_b/vnb_vn_external.json

@@ -13,3 +13,5 @@
 [2026-12-15 05:11:56] vnb_loro_build: done -> reports/vn_b/loro_build.done.json
 [2026-12-15 05:11:58] train_VNB2_cam16_pidnet_s_seed42: start attempt 0 (resume)
 [2026-12-15 06:19:09] train_VNB2_cam16_pidnet_s_seed42: training finished OK
+[2026-12-15 06:19:54] train_VNB2_cam4_pidnet_s_seed42: start attempt 0 (resume)
+[2026-12-15 07:20:50] train_VNB2_cam4_pidnet_s_seed42: training finished OK

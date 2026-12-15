@@ -1,0 +1,7 @@
+Ho ten nguoi ve: (chua ghi - nguoi ve B)
+Ngay ve: 13/12/2026, khoang 20:00-21:00 (theo nguoi ve A thuat lai)
+Anh de trong (khong thay ro khoi): khong co - nguoi ve B ve khoi tren ca 40 anh
+Cong cu: Labelme 7.11.1, chi Create Polygons
+Co dung AI (AI-Points, AI-Box, AI-Assisted, AI Text to Annotation): KHONG (nguoi ve B xac nhan qua nguoi ve A, 14/12/2026)
+Ghi chu: nhan dat ten smokeB / smokeA thay vi smoke; khi do do khop da quy ve smoke.
+Nguoi ve B da xem mot buoi lam mau thao tac cua nguoi ve A tren 1 khung du phong cua canh smoke_30 (co 1 polygon khoi mau).

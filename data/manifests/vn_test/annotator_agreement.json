@@ -1,0 +1,27 @@
+{
+ "n_images": 40,
+ "both_smoke": 35,
+ "both_empty": 0,
+ "disagree_empty": [
+  "smoke_65_smoke_02785_camera_16preset_2_08-15-2022-11h19m40s.jpg",
+  "smoke_65_smoke_02806_camera_16preset_2_08-15-2022-11h19m40s.jpg",
+  "smoke_65_smoke_02856_camera_16preset_2_08-15-2022-11h19m40s.jpg",
+  "smoke_65_smoke_02881_camera_16preset_2_08-15-2022-11h19m40s.jpg",
+  "smoke_66_smoke_03541_camera_16preset_2_08-15-2022-11h19m40s.jpg"
+ ],
+ "mean_iou_both_smoke": 0.4835,
+ "median_iou_both_smoke": 0.518,
+ "mean_dice_both_smoke": 0.6228,
+ "mean_iou_by_sequence": {
+  "smoke_01": 0.6515,
+  "smoke_02": 0.7284,
+  "smoke_08": 0.6406,
+  "smoke_14": 0.5619,
+  "smoke_30": 0.3631,
+  "smoke_45": 0.2525,
+  "smoke_60": 0.1909,
+  "smoke_65": null,
+  "smoke_66": 0.3559,
+  "smoke_67": 0.5748
+ }
+}
